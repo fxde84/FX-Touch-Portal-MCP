@@ -104,7 +104,7 @@ async function transport() {
       command:process.execPath, args:[path.join(root,'mcp.cjs'),'--ausrichtung-live'],
       env:{LOCALAPPDATA:base}, stderr:'pipe'
     }), {timeout:5000});
-    assert.deepEqual((await client.listTools()).tools.map(t=>t.name), ['get_orientation']);
+    assert.deepEqual((await client.listTools()).tools.map(t=>t.name), ['get_orientation','get_capabilities']);
     async function call(args, name='get_orientation') {
       const result = await client.callTool({name, arguments:args});
       assert.ok(!JSON.stringify(result).includes('Testinstanz'));

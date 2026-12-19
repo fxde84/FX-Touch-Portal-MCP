@@ -19,7 +19,7 @@ async function compare() {
   try {
     const list = await server.client.listTools();
     data.tools = list.tools.map(t=>t.name);
-    assert.equal(data.tools.length,5);
+    assert.equal(data.tools.length,7);
     async function both(name,args) {
       const result = await server.call(name,args);
       if (result.report) {
@@ -31,7 +31,9 @@ async function compare() {
       assert.deepEqual(mcp,stable(cli(name,args)));
       return mcp;
     }
-    data.status = await both('get_status',{roundtrip:true});
+    data.capabilities = await both('get_capabilities',{});
+    data.connection = await both('get_status',{});
+    data.status = await both('run_connection_test',{});
     const {profiles,tests} = await both('list_profiles',{});
     for (const {profile} of profiles) data.states[profile] = (await both('get_states',{profile})).state;
     for (const testId of tests) {

@@ -7,8 +7,8 @@ const {reports,limits} = require('./reports.cjs');
 const {version} = require('../package.json');
 
 const definitions = {
-  get_status: ['Kopplung und optional den simulierten Rundlauf prüfen.',
-    z.strictObject({roundtrip:z.boolean().optional()})],
+  get_status: ['Simulierte Kopplung lesen.',z.strictObject({})],
+  run_connection_test: ['Rundlauf ausschließlich simulieren.',z.strictObject({})],
   list_profiles: ['Erlaubte Leseprofile, Grenzen und Testfälle anzeigen.',z.strictObject({})],
   get_states: ['Genau ein simuliertes Leseprofil abfragen.',z.strictObject({profile:z.enum(readable)})],
   run_test: ['Einen festen Offline-Test ausführen.',z.strictObject({testId:z.enum([...cases.keys()])})],
@@ -16,7 +16,7 @@ const definitions = {
 };
 const tools = Object.entries(definitions).map(([name,[description,schema]]) => ({
   name, description, inputSchema:z.toJSONSchema(schema),
-  annotations:{readOnlyHint:true,openWorldHint:false}
+  annotations:{readOnlyHint:!['run_connection_test','run_test'].includes(name),destructiveHint:false,openWorldHint:false}
 }));
 
 function validate(name,args) {
@@ -69,12 +69,12 @@ async function createService(mode,fault,now) {
       return normalize.has(profile) ? normalize.get(profile)(state) : state;
     }
     try {
-      if (name === 'get_status') {
+      if (name === 'get_status' || name === 'run_connection_test') {
         const status = {mode:'simulation',component:id,version,revision:'r004',manifest:2,api:10,
           paired:false,roundtrip:'untested',target:'untested',installation:'untested',tablet:'untested'};
         try {
           status.paired = (await read('health')).paired === true;
-          if (args.roundtrip) status.roundtrip = (await read('ping')).reply ? 'passed' : 'failed';
+          if (name === 'run_connection_test') status.roundtrip = (await read('ping')).reply ? 'passed' : 'failed';
           return respond(status);
         } catch (e) {
           if (status.paired) status.roundtrip = 'failed';

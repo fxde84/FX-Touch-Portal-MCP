@@ -6,12 +6,12 @@ const {spawnSync}=require('node:child_process');
 
 async function run(){
   assert.deepEqual(process.argv.slice(2),['--check']);
-  assert.deepEqual(tools.map(x=>x.name),['get_status']);
+  assert.deepEqual(tools.map(x=>x.name),['get_status','run_connection_test']);
   const sim=await simulate();
   let time=0,opens=0;
   const make=()=>createHostService(()=>{opens++;return sim.read;},()=>time);
   const api=await make();
-  const status=svc=>svc.call('get_status',{roundtrip:true});
+  const status=svc=>svc.call('run_connection_test',{});
   try {
     assert.equal((await api.call('get_states',{profile:'discord.target'})).error,'permission-denied');
     assert.equal((await api.call('get_status',{roundtrip:true,confirm:true})).error,'invalid-input');

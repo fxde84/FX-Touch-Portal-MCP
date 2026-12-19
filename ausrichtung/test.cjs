@@ -25,7 +25,7 @@ async function test() {
   const go = (seq, page, device='phone') => call('simulate_native_switch', { device, seq, page })
   try {
     assert.deepEqual((await client.listTools()).tools.map(t=>t.name),
-      ['get_orientation','simulate_orientation','simulate_native_switch'])
+      ['get_orientation','simulate_orientation','simulate_native_switch','get_capabilities'])
     assert.equal((await read('phone')).reason, 'missing')
     assert.equal((await put(1,'portrait','hoch')).valid, true)
     assert.equal((await put(1,'landscape','quer','tablet')).valid, true)

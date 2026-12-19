@@ -23,6 +23,9 @@ function select(args) {
 }
 
 function start(args) {
-  serve({name,version},select(args));
+  const service = select(args);
+  const {catalog} = require('../../packages/protocol/capabilities.cjs');
+  const inventory = catalog(args[0].slice(2),service.source,service.tools);
+  serve({name,version},{...service,...inventory});
 }
 module.exports = {start,select};

@@ -10,7 +10,7 @@ const {createService} = require('../offline/service.cjs');
 const {reports,limits} = require('../offline/reports.cjs');
 const {connect,cli} = require('./client.cjs');
 
-const names = ['get_status','list_profiles','get_states','run_test','get_test_report'];
+const names = ['get_status','run_connection_test','list_profiles','get_states','run_test','get_test_report','get_capabilities'];
 test('MCP04 · CLI liest eigenen Bericht in einer Sitzung', {timeout:5000}, async t=>{
   const proc = spawn(process.execPath,['cli.cjs','--simulation','--session'],{windowsHide:true});
   t.after(()=>proc.stdin.end());
@@ -25,15 +25,15 @@ test('MCP04 · CLI liest eigenen Bericht in einer Sitzung', {timeout:5000}, asyn
   assert.equal((await once(proc,'close'))[0],0);
 });
 for (const modern of [false,true]) {
-  test('MCP01/02 · fünf Werkzeuge, Kopplung und Rundlauf · '+(modern?'discover':'initialize'),async t=>{
+  test('MCP01/02 · Werkzeugliste, Kopplung und Rundlauf · '+(modern?'discover':'initialize'),async t=>{
     const {client,call,close} = await connect('ok',modern);
     t.after(close);
     assert.equal(client.getProtocolEra(),modern?'modern':'legacy');
     const {tools} = await client.listTools();
     assert.deepEqual(tools.map(tool=>tool.name),names);
-    assert.ok(tools.every(tool=>tool.inputSchema.additionalProperties===false && tool.annotations.readOnlyHint));
+    assert.ok(tools.every(tool=>tool.inputSchema.additionalProperties===false && tool.annotations.readOnlyHint===!["run_test","run_connection_test"].includes(tool.name)));
     assert.equal((await call('get_status')).roundtrip,'untested');
-    const status = await call('get_status',{roundtrip:true});
+    const status = await call('run_connection_test',{});
     assert.ok(status.paired);
     assert.equal(status.roundtrip,'passed');
     assert.equal(status.target,'untested');
@@ -42,7 +42,7 @@ for (const modern of [false,true]) {
     assert.deepEqual(catalog.profiles,cli('list_profiles').profiles);
     assert.ok(catalog.profiles.every(p=>p.device==='untested' && p.access==='read'));
     assert.ok(catalog.profiles.some(p=>p.event==='de.fxde84.fxtest.discord.cards.start'));
-    assert.equal(cli('get_status',{roundtrip:true}).roundtrip,'passed');
+    assert.equal(cli('run_connection_test',{}).roundtrip,'passed');
   });
 }
 
@@ -107,6 +107,7 @@ test('MCP05 · vor jedem Brückenaufruf sperren, auch in Ketten und Fehlerausgab
     ['get_states',{profile:'discord.status',url:'PRIVATE_MARKER'},'invalid-input'],
     ['get_states',{profile:['discord.target']},'invalid-input'],
     ['get_states',{profile:{toString:'PRIVATE_MARKER'}},'invalid-input'],
+    ['get_status',{roundtrip:true},'invalid-input'],
     ['get_status',{roundtrip:'true'},'invalid-input'],
     ['run_test',{testId:'D01',tests:[{profile:'discord.target'}]},'invalid-input'],
     ['run_test',{testId:'discord.return'},'invalid-input'],
@@ -126,7 +127,7 @@ test('MCP05 · vor jedem Brückenaufruf sperren, auch in Ketten und Fehlerausgab
 test('MCP06 · fehlende Sitzung und fester Startmodus',async t=>{
   const server = await connect('offline');
   t.after(server.close);
-  const status = await server.call('get_status',{roundtrip:true});
+  const status = await server.call('run_connection_test',{});
   assert.equal(status.error,'bridge-offline');
   assert.equal(status.paired,false);
   assert.equal(status.roundtrip,'untested');

@@ -45,8 +45,8 @@ async function run(){
   assert.ok(process.argv.length===3 && (check || process.argv[2]==='--simulation'));
   const rows=[];
   const pass=name=>rows.push(name);
-  const args={roundtrip:true};
-  const get=client=>client.call('get_status',args);
+  const args={};
+  const get=client=>client.call('run_connection_test',args);
   const ping={name:'ping',reply:true,values:{}};
   const ok=async name=>name==='health'?{paired:true}:ping;
   let time=0;
@@ -83,7 +83,7 @@ async function run(){
       await wait(500,null,{signal});
       return ping;
     });
-    const first=api.call('get_status',args,controller.signal);
+    const first=api.call('run_connection_test',args,controller.signal);
     assert.equal((await get(api)).error,'busy');
     if(abort==='caller')controller.abort();else api.close();
     assert.equal((await first).error,'cancelled');
@@ -102,13 +102,13 @@ async function run(){
     pass('reject-seven-starts');
     const client=connection(env);
     try {
-      assert.deepEqual((await client.init()).tools,['get_status']);
+      assert.deepEqual((await client.init()).tools,['get_status','run_connection_test','get_capabilities']);
       for(const name of ['get_states','list_profiles','run_test','get_test_report','trigger_action']){
         const denied=await client.call(name,{profile:'discord.target'});
         assert.equal(denied.error,'permission-denied');
         clean(denied);
       }
-      for(const bad of [{roundtrip:1},{...args,confirm:true},{...args,profile:'PRIVATE_MARKER'}]){
+      for(const bad of [{roundtrip:true},{roundtrip:1},{...args,confirm:true},{...args,profile:'PRIVATE_MARKER'}]){
         const invalid=await client.call('get_status',bad);
         assert.equal(invalid.error,'invalid-input');
         clean(invalid);
@@ -171,9 +171,10 @@ async function run(){
     pass('stdio-five-answers-and-close');
   });
   const result={test:'MCP-L01',source:'isolated-simulation',installed:false,
-    transport:'stdio',protocol:'initialize',tools:['get_status'],policy,rows};
+    transport:'stdio',protocol:'initialize',tools:['get_status','run_connection_test','get_capabilities'],policy,rows};
   if(check){
-    assert.deepEqual(result,require('../pruefnachweise/mcp-live-r001/offline.json'));
+    const historical=require('../pruefnachweise/mcp-live-r001/offline.json');
+    assert.deepEqual(result,{...historical,tools:['get_status','run_connection_test','get_capabilities']});
     console.log(rows.length+' isolierte Fälle bestanden.');
   }else console.log(JSON.stringify(result,null,2));
 }

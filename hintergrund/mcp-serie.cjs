@@ -21,13 +21,13 @@ function connection(env) {
     if (!transport.pid || client.getProtocolEra()!=='legacy' ||
         server?.name!=='fx-touch-portal-mcp' || server.version!==version) throw Error();
     const list=await client.listTools({},{timeout:5000});
-    const [tool]=list.tools;
-    if (list.tools.length!==1 || list.nextCursor || tool.name!=='get_status' ||
-        tool.inputSchema.additionalProperties!==false ||
-        !same(Object.keys(tool.inputSchema.properties),['roundtrip']) ||
-        tool.inputSchema.properties.roundtrip.type!=='boolean') throw Error();
+    const names=list.tools.map(t=>t.name);
+    if (list.nextCursor || !same(names,['get_status','run_connection_test','get_capabilities']) ||
+        !list.tools.every(t=>t.inputSchema.additionalProperties===false &&
+          same(Object.keys(t.inputSchema.properties),[]) &&
+          t.annotations.readOnlyHint===(t.name!=='run_connection_test'))) throw Error();
     return {server:server.name,version:server.version,transport:'stdio',
-      handshake:'initialize',tools:[tool.name]};
+      handshake:'initialize',tools:names};
   }
   async function call(name,args,options={timeout:7500}) {
     const result=await client.callTool({name,arguments:args},options);
@@ -53,9 +53,9 @@ async function series(env) {
     report.protocol=await probe.init();
     for (let i=1;i<=5;i++) {
       if (i>1) await wait(5000);
-      stage='get_status';
+      stage='run_connection_test';
       report.toolCalls++;
-      const status=await probe.call('get_status',{roundtrip:true});
+      const status=await probe.call('run_connection_test',{});
       const {receivedAt,...rest}=status;
       if (status.error) {
         const accepted=['busy','timeout','stale-ticket','invalid-state','bridge-offline','cancelled','rate-limit','limit'];

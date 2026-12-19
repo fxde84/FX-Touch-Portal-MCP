@@ -7,18 +7,20 @@ const {localClient} = require('../../hintergrund/probe.cjs');
 const {version} = require('../../package.json');
 
 const policy = Object.freeze({calls:5, pauseMs:5000, callMs:6500, lifetimeMs:60000});
-const schema = z.strictObject({roundtrip:z.boolean().optional()});
-const tools = [{
-  name:'get_status',
-  description:'Lokale r002-Kopplung prüfen. Bei roundtrip=true einmal „FX Rundlauf“ auslösen.',
-  inputSchema:z.toJSONSchema(schema),
-  annotations:{readOnlyHint:true,openWorldHint:false}
-}];
+const schema = z.strictObject({});
 const hostSchema = schema.extend({series:z.number().int().positive().optional()});
-const hostTools = [{...tools[0],inputSchema:z.toJSONSchema(hostSchema),
-  description:'r002-Kopplung lesen. roundtrip=true löst einmal FX Rundlauf aus. '+
-    'series beginnt bei 1 (Standard). Erst nach 60 s die nächste Nummer angeben. '+
-    'Höchstens fünf Aufrufe je 60 s, mindestens fünf Sekunden Pause nach der Antwort.'}];
+function connectionTools(input, hint='') {
+  return [
+    ['get_status','Lokale r002-Kopplung lesen.',true],
+    ['run_connection_test','Einmal das Ereignis FX Rundlauf in Touch Portal auslösen.',false]
+  ].map(([name,description,readOnlyHint])=>({
+    name, description:description+hint, inputSchema:z.toJSONSchema(input),
+    annotations:{readOnlyHint,destructiveHint:false,openWorldHint:false}
+  }));
+}
+const tools = connectionTools(schema);
+const hostTools = connectionTools(hostSchema,
+  ' series beginnt bei 1. Höchstens fünf Aufrufe je 60 s, mindestens fünf Sekunden Pause.');
 const source = 'r002';
 const known = new Set(['busy','timeout','stale-ticket','invalid-state','bridge-offline','cancelled']);
 
@@ -40,7 +42,7 @@ async function build(open,now,host) {
       revision:host?'host-r002':'mcp-live-r001',...(host?{series}:{}),
       receivedAt:new Date().toISOString(),...data});
     const fail = (error,status) => respond({...status,valid:false,error});
-    if (name!=='get_status') return fail('permission-denied');
+    if (name!=='get_status' && name!=='run_connection_test') return fail('permission-denied');
     const input = (host?hostSchema:schema).safeParse(args);
     if (!input.success) return fail('invalid-input');
     if (abort?.aborted || end.signal.aborted) return fail('cancelled');
@@ -94,7 +96,7 @@ async function build(open,now,host) {
       if (now()>=expires) return stop('timeout');
       if (!same(health,{paired:true})) return stop(failure(health));
       status.paired=true;
-      if (input.data.roundtrip) {
+      if (name==='run_connection_test') {
         status.roundtrip='failed';
         const ping=await query('ping',signal);
         signal.throwIfAborted();

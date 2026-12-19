@@ -9,7 +9,7 @@ const {StdioClientTransport}=require('@modelcontextprotocol/client/stdio');
 const {createHostService,createService,hostTools,tools}=require('./mcp-dienst.cjs');
 const {fixture}=require('./mcp-test.cjs');
 
-const get=(svc,series=1)=>svc.call('get_status',{series,roundtrip:true});
+const get=(svc,series=1)=>svc.call('run_connection_test',{series});
 const ping={name:'ping',reply:true,values:{}};
 
 async function boundaries(){
@@ -22,8 +22,8 @@ async function boundaries(){
   const svc=await createHostService(open,()=>time);
   const old=await createService(open,()=>time);
   try{
-    assert.deepEqual(Object.keys(tools[0].inputSchema.properties),['roundtrip']);
-    assert.deepEqual(Object.keys(hostTools[0].inputSchema.properties),['roundtrip','series']);
+    assert.deepEqual(Object.keys(tools[0].inputSchema.properties),[]);
+    assert.deepEqual(Object.keys(hostTools[0].inputSchema.properties),['series']);
     assert.equal((await get(old)).error,'invalid-input');
     for(const n of [0,-1,'1',null,1.5,Number.MAX_SAFE_INTEGER+1])
       assert.equal((await get(svc,n)).error,'invalid-input');
@@ -47,7 +47,7 @@ async function boundaries(){
     const early=await get(svc,2);
     assert.equal(early.error,'rate-limit');
     assert.equal(early.retryAfterMs,5000);
-    assert.equal((await svc.call('get_status',{roundtrip:true})).error,'invalid-series');
+    assert.equal((await svc.call('run_connection_test',{})).error,'invalid-series');
     time=70000;
     assert.equal((await get(svc,2)).sequence,2);
     time=119000;
@@ -109,7 +109,7 @@ async function stdio(){
     client.onerror=()=>errors++;
     const order=[];
     const send=async args=>{
-      const r=await client.callTool({name:'get_status',arguments:args},{timeout:8000});
+      const r=await client.callTool({name:'run_connection_test',arguments:args},{timeout:8000});
       const data=r.structuredContent;
       assert.deepEqual(JSON.parse(r.content[0].text),data);
       assert.equal(Boolean(r.isError),Boolean(data.error));
@@ -121,12 +121,12 @@ async function stdio(){
       await client.connect(transport,{timeout:5000});
       pid=transport.pid;
       assert.ok(pid);
-      assert.deepEqual((await client.listTools()).tools.map(t=>t.name),['get_status']);
+      assert.deepEqual((await client.listTools()).tools.map(t=>t.name),['get_status','run_connection_test','get_capabilities']);
       let first;
       for(let i=1;i<=7;i++){
         if(i>1)await wait(i===6?Math.max(5150,first+61000-performance.now()):5150);
         const second=i>5;
-        const data=await send(second?{series:2,roundtrip:true}:{roundtrip:true});
+        const data=await send(second?{series:2}:{});
         if(i===1)first=performance.now();
         assert.equal(data.revision,'host-r002');
         assert.equal(data.paired,true);
@@ -137,10 +137,10 @@ async function stdio(){
         order.push([data.series,data.sequence]);
         assert.equal(transport.pid,pid);
         if(i===5){
-          assert.equal((await send({roundtrip:true})).error,'limit');
-          assert.equal((await send({roundtrip:true,series:2})).error,'rate-limit');
+          assert.equal((await send({})).error,'limit');
+          assert.equal((await send({series:2})).error,'rate-limit');
         }
-        if(i===6)assert.equal((await send({roundtrip:true,series:1})).error,'invalid-series');
+        if(i===6)assert.equal((await send({series:1})).error,'invalid-series');
         assert.equal(sim.calls,i);
       }
     }finally{await client.close();}
