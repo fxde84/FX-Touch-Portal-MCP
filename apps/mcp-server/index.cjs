@@ -1,0 +1,28 @@
+'use strict';
+const {name,version} = require('../../package.json');
+const {serve} = require('../../packages/protocol/stdio.cjs');
+
+function select(args) {
+  const [mode,fault='ok',...other] = args;
+  if (args.length===1 && mode==='--ausrichtung-live') {
+    return require('../../modules/orientation/live.cjs');
+  }
+  if (args.length===1 && mode==='--ausrichtung-simulation') {
+    return require('../../modules/orientation/simulation.cjs');
+  }
+  if (args.length===1 && (mode==='--live-rundlauf' || mode==='--host-rundlauf')) {
+    const live=require('../../modules/connection/service.cjs');
+    if (mode==='--live-rundlauf') return live;
+    // Host startet stdio bereits zur Werkzeugerkennung. Die Prüfung beginnt erst beim Aufruf.
+    return {source:live.source,tools:live.hostTools,createService:live.createHostService};
+  }
+  if (mode!=='--simulation' || other.length || !require('../../offline/simulation.cjs').faults.includes(fault))
+    throw Error('mode');
+  const sim=require('../../offline/service.cjs');
+  return {source:'simulation',tools:sim.tools,createService:()=>sim.createService(mode,fault)};
+}
+
+function start(args) {
+  serve({name,version},select(args));
+}
+module.exports = {start,select};

@@ -19,7 +19,7 @@ function connection(env) {
     await client.connect(transport,{timeout:5000});
     const server=client.getServerVersion();
     if (!transport.pid || client.getProtocolEra()!=='legacy' ||
-        server?.name!=='fx-testbruecke' || server.version!==version) throw Error();
+        server?.name!=='fx-touch-portal-mcp' || server.version!==version) throw Error();
     const list=await client.listTools({},{timeout:5000});
     const [tool]=list.tools;
     if (list.tools.length!==1 || list.nextCursor || tool.name!=='get_status' ||
