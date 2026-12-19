@@ -1,0 +1,35 @@
+{
+  "test": "MCP-L01",
+  "source": "isolated-simulation",
+  "installed": false,
+  "transport": "stdio",
+  "protocol": "initialize",
+  "tools": [
+    "get_status"
+  ],
+  "policy": {
+    "calls": 5,
+    "pauseMs": 5000,
+    "callMs": 6500,
+    "lifetimeMs": 60000
+  },
+  "rows": [
+    "limit-five-and-spacing",
+    "lifetime",
+    "reply-busy",
+    "reply-unknown",
+    "reply-extra",
+    "abort-caller",
+    "abort-close",
+    "reject-seven-starts",
+    "reject-tools-and-fields",
+    "health-no-ping",
+    "no-retry-old",
+    "no-retry-missing",
+    "guard-session",
+    "guard-manifest",
+    "guard-events",
+    "guard-missing-session",
+    "stdio-five-answers-and-close"
+  ]
+}

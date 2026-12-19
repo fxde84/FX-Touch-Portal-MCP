@@ -1,0 +1,197 @@
+{
+  "revision": "werkbank-r001",
+  "tests": {
+    "offline": 6,
+    "regressionHG01HG02": 18,
+    "syntheticOnly": true
+  },
+  "simulation": {
+    "appearance": {
+      "buttons": [
+        "Alt",
+        "Neu",
+        "Test"
+      ],
+      "flash": "Gedrückt",
+      "restoreAfterMs": 350
+    },
+    "stateValues": [
+      "Hallo",
+      "Bereit"
+    ],
+    "negativeGroups": [
+      "input",
+      "output",
+      "installed",
+      "device",
+      "plugin",
+      "context",
+      "step"
+    ]
+  },
+  "deviceReadBefore": {
+    "windows": {
+      "sampleStart": "2026-12-16T19:03:06.749+00:00",
+      "phases": {
+        "before": {
+          "samples": 38,
+          "missing": 0,
+          "otherActive": 0,
+          "otherFocus": 0,
+          "maxGapMs": 32
+        },
+        "during": {
+          "samples": 21,
+          "missing": 0,
+          "otherActive": 0,
+          "otherFocus": 0,
+          "maxGapMs": 46
+        },
+        "after": {
+          "samples": 37,
+          "missing": 0,
+          "otherActive": 0,
+          "otherFocus": 0,
+          "maxGapMs": 32
+        }
+      },
+      "focusDeviationIntervals": 0,
+      "firstOtherFocusMs": null,
+      "lastOtherFocusMs": null,
+      "durationMs": 1890,
+      "samples": 96,
+      "missing": 0,
+      "otherActive": 0,
+      "otherFocus": 0,
+      "maxGapMs": 46,
+      "stable": true
+    },
+    "result": {
+      "primary": "main",
+      "secondaryCount": 1,
+      "secondary": "lab",
+      "secondaryMatchesA1": true
+    }
+  },
+  "create": {
+    "step": "create",
+    "windows": {
+      "sampleStart": "2026-12-16T19:05:19.822+00:00",
+      "phases": {
+        "before": {
+          "samples": 38,
+          "missing": 0,
+          "otherActive": 0,
+          "otherFocus": 0,
+          "maxGapMs": 32
+        },
+        "during": {
+          "samples": 6,
+          "missing": 0,
+          "otherActive": 0,
+          "otherFocus": 0,
+          "maxGapMs": 47
+        },
+        "after": {
+          "samples": 37,
+          "missing": 0,
+          "otherActive": 0,
+          "otherFocus": 0,
+          "maxGapMs": 32
+        }
+      },
+      "focusDeviationIntervals": 0,
+      "firstOtherFocusMs": null,
+      "lastOtherFocusMs": null,
+      "durationMs": 1578,
+      "samples": 81,
+      "missing": 0,
+      "otherActive": 0,
+      "otherFocus": 0,
+      "maxGapMs": 47,
+      "stable": true
+    },
+    "result": {
+      "draft": {
+        "bytes": 2805,
+        "sha256": "1116f4ff44e3dfda8eebbaad2045c6b1d740ba308dfe9decaab7322a1140d788"
+      }
+    }
+  },
+  "edit": {
+    "step": "edit",
+    "windows": {
+      "sampleStart": "2026-12-16T19:05:26.286+00:00",
+      "phases": {
+        "before": {
+          "samples": 38,
+          "missing": 0,
+          "otherActive": 0,
+          "otherFocus": 0,
+          "maxGapMs": 32
+        },
+        "during": {
+          "samples": 7,
+          "missing": 0,
+          "otherActive": 0,
+          "otherFocus": 0,
+          "maxGapMs": 46
+        },
+        "after": {
+          "samples": 37,
+          "missing": 0,
+          "otherActive": 0,
+          "otherFocus": 0,
+          "maxGapMs": 32
+        }
+      },
+      "focusDeviationIntervals": 0,
+      "firstOtherFocusMs": null,
+      "lastOtherFocusMs": null,
+      "durationMs": 1625,
+      "samples": 82,
+      "missing": 0,
+      "otherActive": 0,
+      "otherFocus": 0,
+      "maxGapMs": 46,
+      "stable": true
+    },
+    "result": {
+      "page": {
+        "bytes": 4920,
+        "sha256": "f8708a8eb54db1736885827eabfe441fc6142715eed6929e5b0b9637b7ffad88"
+      },
+      "plugin": {
+        "bytes": 410,
+        "sha256": "a114063f0e5186b721bdbaeacef6dd089aef7ec9e61bfc098635937915e194d3"
+      }
+    }
+  },
+  "unchangedBeforeSetup": {
+    "time": "2026-12-16T20:05:37.8475405+01:00",
+    "pages": 66,
+    "manifests": 9,
+    "addon": true,
+    "r002": [
+      true,
+      true,
+      true
+    ],
+    "same": {
+      "pages": true,
+      "plugins": true,
+      "values": true,
+      "events": true,
+      "flows": true,
+      "bridge": true,
+      "open": true,
+      "allPages": true,
+      "otherPlugins": true
+    }
+  },
+  "backup": {
+    "encrypted": true,
+    "verified": 69,
+    "collisions": 0
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "revision": "hg09-r001",
+  "base": "9e08264",
+  "archive": {
+    "bytes": 3407,
+    "sha256": "5e47743066a02579b8b3f93f7886826ced47f8f34d47cfd42a6dfdf2e03f081b"
+  },
+  "archiveKind": "passive-webview-probe",
+  "controlTypeAssumed": 3,
+  "controlTypeConfirmedByArchiveOnly": false,
+  "simulation": {
+    "tests": 5,
+    "cssChecks": 14,
+    "browser": "Chrome offline",
+    "forcedBranch": "A",
+    "unmodifiedBranch": "B",
+    "documentRequests": 0,
+    "deviceVerified": false
+  },
+  "preflight": {
+    "pages": 69,
+    "manifests": 12,
+    "collisions": false,
+    "encryptedPagesAndValuesVerified": true,
+    "readOnly": {
+      "profile": "HG08",
+      "target": null,
+      "step": "inspect",
+      "windows": {
+        "sampleStart": "2026-12-16T21:46:26.342+00:00",
+        "phases": {
+          "before": {
+            "samples": 38,
+            "missing": 0,
+            "otherActive": 0,
+            "otherFocus": 0,
+            "maxGapMs": 32
+          },
+          "during": {
+            "samples": 24,
+            "missing": 0,
+            "otherActive": 0,
+            "otherFocus": 0,
+            "maxGapMs": 47
+          },
+          "after": {
+            "samples": 38,
+            "missing": 0,
+            "otherActive": 0,
+            "otherFocus": 0,
+            "maxGapMs": 32
+          }
+        },
+        "focusDeviationIntervals": 0,
+        "firstOtherFocusMs": null,
+        "lastOtherFocusMs": null,
+        "durationMs": 1969,
+        "samples": 100,
+        "missing": 0,
+        "otherActive": 0,
+        "otherFocus": 0,
+        "maxGapMs": 47,
+        "stable": true
+      },
+      "result": {
+        "attempted": false,
+        "sent": false,
+        "before": {
+          "primary": "solo",
+          "secondary": "solo"
+        }
+      }
+    }
+  },
+  "localQrReadBack": true
+}

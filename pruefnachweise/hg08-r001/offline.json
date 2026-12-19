@@ -1,0 +1,27 @@
+{
+  "revision": "hg08-r001",
+  "base": "0226190",
+  "archives": [
+    "../anzeige-r001/offline.json",
+    "../hg07-r001/offline.json"
+  ],
+  "archiveBytesUnchanged": true,
+  "simulation": {
+    "tests": 6,
+    "regressions": 20,
+    "syntheticOnly": true,
+    "sharedPage": "FX Anzeige A r001",
+    "sequence": [
+      "solo color",
+      "display icon",
+      "solo reset",
+      "display reset",
+      "display color",
+      "solo icon",
+      "display reset",
+      "solo reset"
+    ],
+    "devicesDifferInModel": false
+  },
+  "qrPayloadVerified": true
+}

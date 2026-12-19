@@ -1,0 +1,368 @@
+{
+  "date": "2026-12-16",
+  "code": "788a6ae",
+  "app": "Touch Portal 4.7 build 2",
+  "roles": {
+    "primary": "phone-portrait",
+    "secondary": "tablet-landscape"
+  },
+  "pages": {
+    "main": "(main)",
+    "lab": "FX Sichtprobe r001"
+  },
+  "initial": {
+    "primary": "main",
+    "secondary": "lab"
+  },
+  "read": {
+    "windows": {
+      "sampleStart": "2026-12-16T17:51:07.349+00:00",
+      "phases": {
+        "before": {
+          "samples": 38,
+          "missing": 0,
+          "otherActive": 0,
+          "otherFocus": 0,
+          "maxGapMs": 32
+        },
+        "during": {
+          "samples": 20,
+          "missing": 0,
+          "otherActive": 0,
+          "otherFocus": 0,
+          "maxGapMs": 47
+        },
+        "after": {
+          "samples": 37,
+          "missing": 0,
+          "otherActive": 0,
+          "otherFocus": 0,
+          "maxGapMs": 32
+        }
+      },
+      "focusDeviationIntervals": 0,
+      "firstOtherFocusMs": null,
+      "lastOtherFocusMs": null,
+      "durationMs": 1891,
+      "samples": 95,
+      "missing": 0,
+      "otherActive": 0,
+      "otherFocus": 0,
+      "maxGapMs": 47,
+      "stable": true
+    },
+    "result": {
+      "pages": {
+        "primary": "main",
+        "secondary": "lab"
+      },
+      "secondaryMatchesA1": true
+    }
+  },
+  "runs": [
+    {
+      "navigationTime": "18:53:35+01:00",
+      "role": "primary",
+      "observed": {
+        "primary": "lab",
+        "secondary": "lab"
+      },
+      "mouseUndisturbed": true,
+      "windows": {
+        "sampleStart": "2026-12-16T17:53:33.274+00:00",
+        "phases": {
+          "before": {
+            "samples": 38,
+            "missing": 0,
+            "otherActive": 0,
+            "otherFocus": 0,
+            "maxGapMs": 32
+          },
+          "during": {
+            "samples": 94,
+            "missing": 0,
+            "otherActive": 0,
+            "otherFocus": 0,
+            "maxGapMs": 32
+          },
+          "after": {
+            "samples": 37,
+            "missing": 0,
+            "otherActive": 0,
+            "otherFocus": 0,
+            "maxGapMs": 32
+          }
+        },
+        "focusDeviationIntervals": 0,
+        "firstOtherFocusMs": null,
+        "lastOtherFocusMs": null,
+        "durationMs": 3375,
+        "samples": 169,
+        "missing": 0,
+        "otherActive": 0,
+        "otherFocus": 0,
+        "maxGapMs": 32,
+        "stable": true
+      },
+      "result": {
+        "attempted": true,
+        "broadcast": true,
+        "verified": true,
+        "before": {
+          "primary": "main",
+          "secondary": "lab"
+        },
+        "pageChange": {
+          "hasDevice": true,
+          "matchesSecondary": false,
+          "source": "main",
+          "target": "lab",
+          "matchesPrimary": true
+        },
+        "after": {
+          "primary": "lab",
+          "secondary": "lab"
+        }
+      },
+      "motion": {
+        "samples": 92,
+        "missing": 0,
+        "comparisons": 91,
+        "changed": 39
+      }
+    },
+    {
+      "navigationTime": "18:54:12+01:00",
+      "role": "primary",
+      "observed": {
+        "primary": "main",
+        "secondary": "lab"
+      },
+      "mouseUndisturbed": true,
+      "windows": {
+        "sampleStart": "2026-12-16T17:54:10.468+00:00",
+        "phases": {
+          "before": {
+            "samples": 38,
+            "missing": 0,
+            "otherActive": 0,
+            "otherFocus": 0,
+            "maxGapMs": 32
+          },
+          "during": {
+            "samples": 94,
+            "missing": 0,
+            "otherActive": 0,
+            "otherFocus": 0,
+            "maxGapMs": 47
+          },
+          "after": {
+            "samples": 37,
+            "missing": 0,
+            "otherActive": 0,
+            "otherFocus": 0,
+            "maxGapMs": 32
+          }
+        },
+        "focusDeviationIntervals": 0,
+        "firstOtherFocusMs": null,
+        "lastOtherFocusMs": null,
+        "durationMs": 3391,
+        "samples": 169,
+        "missing": 0,
+        "otherActive": 0,
+        "otherFocus": 0,
+        "maxGapMs": 47,
+        "stable": true
+      },
+      "result": {
+        "attempted": true,
+        "broadcast": true,
+        "verified": true,
+        "before": {
+          "primary": "lab",
+          "secondary": "lab"
+        },
+        "pageChange": {
+          "hasDevice": true,
+          "matchesSecondary": false,
+          "source": "lab",
+          "target": "main",
+          "matchesPrimary": true
+        },
+        "after": {
+          "primary": "main",
+          "secondary": "lab"
+        }
+      },
+      "motion": {
+        "samples": 92,
+        "missing": 0,
+        "comparisons": 91,
+        "changed": 37
+      }
+    },
+    {
+      "navigationTime": "18:55:33+01:00",
+      "role": "secondary",
+      "observed": {
+        "primary": "main",
+        "secondary": "main"
+      },
+      "mouseUndisturbed": true,
+      "windows": {
+        "sampleStart": "2026-12-16T17:55:32.225+00:00",
+        "phases": {
+          "before": {
+            "samples": 38,
+            "missing": 0,
+            "otherActive": 0,
+            "otherFocus": 0,
+            "maxGapMs": 32
+          },
+          "during": {
+            "samples": 95,
+            "missing": 0,
+            "otherActive": 0,
+            "otherFocus": 0,
+            "maxGapMs": 32
+          },
+          "after": {
+            "samples": 37,
+            "missing": 0,
+            "otherActive": 0,
+            "otherFocus": 0,
+            "maxGapMs": 32
+          }
+        },
+        "focusDeviationIntervals": 0,
+        "firstOtherFocusMs": null,
+        "lastOtherFocusMs": null,
+        "durationMs": 3407,
+        "samples": 170,
+        "missing": 0,
+        "otherActive": 0,
+        "otherFocus": 0,
+        "maxGapMs": 32,
+        "stable": true
+      },
+      "result": {
+        "attempted": true,
+        "broadcast": true,
+        "verified": true,
+        "before": {
+          "primary": "main",
+          "secondary": "lab"
+        },
+        "pageChange": {
+          "hasDevice": true,
+          "matchesSecondary": true,
+          "source": "lab",
+          "target": "main"
+        },
+        "after": {
+          "primary": "main",
+          "secondary": "main"
+        }
+      },
+      "motion": {
+        "samples": 93,
+        "missing": 0,
+        "comparisons": 92,
+        "changed": 0
+      },
+      "userActivity": "scroll-or-click"
+    },
+    {
+      "navigationTime": "18:57:01+01:00",
+      "role": "secondary",
+      "observed": {
+        "primary": "main",
+        "secondary": "lab"
+      },
+      "mouseUndisturbed": true,
+      "windows": {
+        "sampleStart": "2026-12-16T17:56:59.496+00:00",
+        "phases": {
+          "before": {
+            "samples": 38,
+            "missing": 0,
+            "otherActive": 0,
+            "otherFocus": 0,
+            "maxGapMs": 32
+          },
+          "during": {
+            "samples": 94,
+            "missing": 0,
+            "otherActive": 0,
+            "otherFocus": 0,
+            "maxGapMs": 47
+          },
+          "after": {
+            "samples": 37,
+            "missing": 0,
+            "otherActive": 0,
+            "otherFocus": 0,
+            "maxGapMs": 32
+          }
+        },
+        "focusDeviationIntervals": 0,
+        "firstOtherFocusMs": null,
+        "lastOtherFocusMs": null,
+        "durationMs": 3375,
+        "samples": 169,
+        "missing": 0,
+        "otherActive": 0,
+        "otherFocus": 0,
+        "maxGapMs": 47,
+        "stable": true
+      },
+      "result": {
+        "attempted": true,
+        "broadcast": true,
+        "verified": true,
+        "before": {
+          "primary": "main",
+          "secondary": "main"
+        },
+        "pageChange": {
+          "hasDevice": true,
+          "matchesSecondary": true,
+          "source": "main",
+          "target": "lab"
+        },
+        "after": {
+          "primary": "main",
+          "secondary": "lab"
+        }
+      },
+      "motion": {
+        "samples": 92,
+        "missing": 0,
+        "comparisons": 91,
+        "changed": 70
+      }
+    }
+  ],
+  "focus": {
+    "total": 677,
+    "largestGapMs": 47,
+    "missing": 0,
+    "deviations": 0
+  },
+  "motionTotals": {
+    "samples": 369,
+    "missing": 0,
+    "comparisons": 365,
+    "changed": 146
+  },
+  "unchanged": {
+    "pages": 54,
+    "pluginManifests": 9,
+    "bridgeFiles": 3,
+    "events": true,
+    "flows": true,
+    "values": true,
+    "unrelatedFiles": 10
+  }
+}

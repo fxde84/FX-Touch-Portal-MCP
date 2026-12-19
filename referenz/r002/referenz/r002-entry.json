@@ -1,0 +1,489 @@
+{
+  "api": 10,
+  "version": 2,
+  "id": "de.fxde84.fxtest",
+  "name": "FX Testbrücke",
+  "plugin_start_cmd_windows": "\"C:\\Program Files\\nodejs\\node.exe\" \"%TP_PLUGIN_FOLDER%fxtest\\core.cjs\"",
+  "categories": [
+    {
+      "id": "de.fxde84.fxtest.category",
+      "name": "FX Testbrücke",
+      "events": [
+        {
+          "id": "de.fxde84.fxtest.ping.start",
+          "name": "Rundlauf starten",
+          "format": "Rundlauf starten",
+          "type": "communicate",
+          "valueStateId": "",
+          "valueType": "choice",
+          "valueChoices": [],
+          "localstates": [
+            {
+              "id": "de.fxde84.fxtest.ping.ticket",
+              "name": "Testnummer"
+            }
+          ]
+        },
+        {
+          "id": "de.fxde84.fxtest.discord.status.start",
+          "name": "Discord Status starten",
+          "format": "Discord Status starten",
+          "type": "communicate",
+          "valueStateId": "",
+          "valueType": "choice",
+          "valueChoices": [],
+          "localstates": [
+            {
+              "id": "de.fxde84.fxtest.discord.status.ticket",
+              "name": "Testnummer"
+            }
+          ]
+        },
+        {
+          "id": "de.fxde84.fxtest.discord.target.start",
+          "name": "Discord Textkanal Ziel starten",
+          "format": "Discord Textkanal Ziel starten",
+          "type": "communicate",
+          "valueStateId": "",
+          "valueType": "choice",
+          "valueChoices": [],
+          "localstates": [
+            {
+              "id": "de.fxde84.fxtest.discord.target.ticket",
+              "name": "Testnummer"
+            }
+          ]
+        },
+        {
+          "id": "de.fxde84.fxtest.discord.return.start",
+          "name": "Discord Textkanal zurück starten",
+          "format": "Discord Textkanal zurück starten",
+          "type": "communicate",
+          "valueStateId": "",
+          "valueType": "choice",
+          "valueChoices": [],
+          "localstates": [
+            {
+              "id": "de.fxde84.fxtest.discord.return.ticket",
+              "name": "Testnummer"
+            }
+          ]
+        },
+        {
+          "id": "de.fxde84.fxtest.discord.cards.start",
+          "name": "Discord Karten starten",
+          "format": "Discord Karten starten",
+          "type": "communicate",
+          "valueStateId": "",
+          "valueType": "choice",
+          "valueChoices": [],
+          "localstates": [
+            {
+              "id": "de.fxde84.fxtest.discord.cards.ticket",
+              "name": "Testnummer"
+            }
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "id": "de.fxde84.fxtest.ping.reply",
+          "name": "Rundlauf melden",
+          "type": "communicate",
+          "data": [
+            {
+              "id": "de.fxde84.fxtest.ping.data.ticket",
+              "type": "text",
+              "label": "Testnummer",
+              "default": ""
+            }
+          ],
+          "lines": {
+            "action": [
+              {
+                "language": "default",
+                "data": [
+                  {
+                    "lineFormat": "Rundlauf melden · Testnummer {$de.fxde84.fxtest.ping.data.ticket$}"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "de.fxde84.fxtest.discord.status.reply",
+          "name": "Discord Status melden",
+          "type": "communicate",
+          "data": [
+            {
+              "id": "de.fxde84.fxtest.discord.status.data.ticket",
+              "type": "text",
+              "label": "Testnummer",
+              "default": ""
+            },
+            {
+              "id": "de.fxde84.fxtest.discord.status.data.mic",
+              "type": "text",
+              "label": "Discord Mute",
+              "default": "${value:discord_mute}"
+            },
+            {
+              "id": "de.fxde84.fxtest.discord.status.data.deaf",
+              "type": "text",
+              "label": "Discord Deafen",
+              "default": "${value:discord_deafen}"
+            },
+            {
+              "id": "de.fxde84.fxtest.discord.status.data.voice",
+              "type": "text",
+              "label": "Discord Voice Channel Connected",
+              "default": "${value:discord_voice_channel_connected}"
+            }
+          ],
+          "lines": {
+            "action": [
+              {
+                "language": "default",
+                "data": [
+                  {
+                    "lineFormat": "Discord Status melden · Testnummer {$de.fxde84.fxtest.discord.status.data.ticket$}"
+                  },
+                  {
+                    "lineFormat": "Discord Mute {$de.fxde84.fxtest.discord.status.data.mic$}"
+                  },
+                  {
+                    "lineFormat": "Discord Deafen {$de.fxde84.fxtest.discord.status.data.deaf$}"
+                  },
+                  {
+                    "lineFormat": "Discord Voice Channel Connected {$de.fxde84.fxtest.discord.status.data.voice$}"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "de.fxde84.fxtest.discord.target.reply",
+          "name": "Discord Textkanal Ziel melden",
+          "type": "communicate",
+          "data": [
+            {
+              "id": "de.fxde84.fxtest.discord.target.data.ticket",
+              "type": "text",
+              "label": "Testnummer",
+              "default": ""
+            }
+          ],
+          "lines": {
+            "action": [
+              {
+                "language": "default",
+                "data": [
+                  {
+                    "lineFormat": "Discord Textkanal Ziel melden · Testnummer {$de.fxde84.fxtest.discord.target.data.ticket$}"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "de.fxde84.fxtest.discord.return.reply",
+          "name": "Discord Textkanal zurück melden",
+          "type": "communicate",
+          "data": [
+            {
+              "id": "de.fxde84.fxtest.discord.return.data.ticket",
+              "type": "text",
+              "label": "Testnummer",
+              "default": ""
+            }
+          ],
+          "lines": {
+            "action": [
+              {
+                "language": "default",
+                "data": [
+                  {
+                    "lineFormat": "Discord Textkanal zurück melden · Testnummer {$de.fxde84.fxtest.discord.return.data.ticket$}"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "de.fxde84.fxtest.discord.cards.reply",
+          "name": "Discord Karten melden",
+          "type": "communicate",
+          "data": [
+            {
+              "id": "de.fxde84.fxtest.discord.cards.data.ticket",
+              "type": "text",
+              "label": "Testnummer",
+              "default": ""
+            },
+            {
+              "id": "de.fxde84.fxtest.discord.cards.data.connected",
+              "type": "text",
+              "label": "Discord Verbindung",
+              "default": "${value:discord_connected}"
+            },
+            {
+              "id": "de.fxde84.fxtest.discord.cards.data.voice",
+              "type": "text",
+              "label": "Sprachkanal",
+              "default": "${value:discord_voice_channel_connected}"
+            },
+            {
+              "id": "de.fxde84.fxtest.discord.cards.data.list",
+              "type": "text",
+              "label": "Weitere IDs",
+              "default": "${value:discord_voice_channel_participant_ids}"
+            },
+            {
+              "id": "de.fxde84.fxtest.discord.cards.data.id0",
+              "type": "text",
+              "label": "Platz 1 ID",
+              "default": "${value:user_0_id}"
+            },
+            {
+              "id": "de.fxde84.fxtest.discord.cards.data.nick0",
+              "type": "text",
+              "label": "Platz 1 Name",
+              "default": "${value:user_0_nick}"
+            },
+            {
+              "id": "de.fxde84.fxtest.discord.cards.data.avatar0",
+              "type": "text",
+              "label": "Platz 1 Bild",
+              "default": "${value:user_0_avatar}"
+            },
+            {
+              "id": "de.fxde84.fxtest.discord.cards.data.Speaking0",
+              "type": "text",
+              "label": "Platz 1 Spricht",
+              "default": "${value:user_0_Speaking}"
+            },
+            {
+              "id": "de.fxde84.fxtest.discord.cards.data.id1",
+              "type": "text",
+              "label": "Platz 2 ID",
+              "default": "${value:user_1_id}"
+            },
+            {
+              "id": "de.fxde84.fxtest.discord.cards.data.nick1",
+              "type": "text",
+              "label": "Platz 2 Name",
+              "default": "${value:user_1_nick}"
+            },
+            {
+              "id": "de.fxde84.fxtest.discord.cards.data.avatar1",
+              "type": "text",
+              "label": "Platz 2 Bild",
+              "default": "${value:user_1_avatar}"
+            },
+            {
+              "id": "de.fxde84.fxtest.discord.cards.data.Speaking1",
+              "type": "text",
+              "label": "Platz 2 Spricht",
+              "default": "${value:user_1_Speaking}"
+            },
+            {
+              "id": "de.fxde84.fxtest.discord.cards.data.id2",
+              "type": "text",
+              "label": "Platz 3 ID",
+              "default": "${value:user_2_id}"
+            },
+            {
+              "id": "de.fxde84.fxtest.discord.cards.data.nick2",
+              "type": "text",
+              "label": "Platz 3 Name",
+              "default": "${value:user_2_nick}"
+            },
+            {
+              "id": "de.fxde84.fxtest.discord.cards.data.avatar2",
+              "type": "text",
+              "label": "Platz 3 Bild",
+              "default": "${value:user_2_avatar}"
+            },
+            {
+              "id": "de.fxde84.fxtest.discord.cards.data.Speaking2",
+              "type": "text",
+              "label": "Platz 3 Spricht",
+              "default": "${value:user_2_Speaking}"
+            },
+            {
+              "id": "de.fxde84.fxtest.discord.cards.data.id3",
+              "type": "text",
+              "label": "Platz 4 ID",
+              "default": "${value:user_3_id}"
+            },
+            {
+              "id": "de.fxde84.fxtest.discord.cards.data.nick3",
+              "type": "text",
+              "label": "Platz 4 Name",
+              "default": "${value:user_3_nick}"
+            },
+            {
+              "id": "de.fxde84.fxtest.discord.cards.data.avatar3",
+              "type": "text",
+              "label": "Platz 4 Bild",
+              "default": "${value:user_3_avatar}"
+            },
+            {
+              "id": "de.fxde84.fxtest.discord.cards.data.Speaking3",
+              "type": "text",
+              "label": "Platz 4 Spricht",
+              "default": "${value:user_3_Speaking}"
+            },
+            {
+              "id": "de.fxde84.fxtest.discord.cards.data.id4",
+              "type": "text",
+              "label": "Platz 5 ID",
+              "default": "${value:user_4_id}"
+            },
+            {
+              "id": "de.fxde84.fxtest.discord.cards.data.nick4",
+              "type": "text",
+              "label": "Platz 5 Name",
+              "default": "${value:user_4_nick}"
+            },
+            {
+              "id": "de.fxde84.fxtest.discord.cards.data.avatar4",
+              "type": "text",
+              "label": "Platz 5 Bild",
+              "default": "${value:user_4_avatar}"
+            },
+            {
+              "id": "de.fxde84.fxtest.discord.cards.data.Speaking4",
+              "type": "text",
+              "label": "Platz 5 Spricht",
+              "default": "${value:user_4_Speaking}"
+            },
+            {
+              "id": "de.fxde84.fxtest.discord.cards.data.id5",
+              "type": "text",
+              "label": "Platz 6 ID",
+              "default": "${value:user_5_id}"
+            },
+            {
+              "id": "de.fxde84.fxtest.discord.cards.data.nick5",
+              "type": "text",
+              "label": "Platz 6 Name",
+              "default": "${value:user_5_nick}"
+            },
+            {
+              "id": "de.fxde84.fxtest.discord.cards.data.avatar5",
+              "type": "text",
+              "label": "Platz 6 Bild",
+              "default": "${value:user_5_avatar}"
+            },
+            {
+              "id": "de.fxde84.fxtest.discord.cards.data.Speaking5",
+              "type": "text",
+              "label": "Platz 6 Spricht",
+              "default": "${value:user_5_Speaking}"
+            }
+          ],
+          "lines": {
+            "action": [
+              {
+                "language": "default",
+                "data": [
+                  {
+                    "lineFormat": "Discord Karten melden · Testnummer {$de.fxde84.fxtest.discord.cards.data.ticket$}"
+                  },
+                  {
+                    "lineFormat": "Discord Verbindung {$de.fxde84.fxtest.discord.cards.data.connected$}"
+                  },
+                  {
+                    "lineFormat": "Sprachkanal {$de.fxde84.fxtest.discord.cards.data.voice$}"
+                  },
+                  {
+                    "lineFormat": "Weitere IDs {$de.fxde84.fxtest.discord.cards.data.list$}"
+                  },
+                  {
+                    "lineFormat": "Platz 1 ID {$de.fxde84.fxtest.discord.cards.data.id0$}"
+                  },
+                  {
+                    "lineFormat": "Platz 1 Name {$de.fxde84.fxtest.discord.cards.data.nick0$}"
+                  },
+                  {
+                    "lineFormat": "Platz 1 Bild {$de.fxde84.fxtest.discord.cards.data.avatar0$}"
+                  },
+                  {
+                    "lineFormat": "Platz 1 Spricht {$de.fxde84.fxtest.discord.cards.data.Speaking0$}"
+                  },
+                  {
+                    "lineFormat": "Platz 2 ID {$de.fxde84.fxtest.discord.cards.data.id1$}"
+                  },
+                  {
+                    "lineFormat": "Platz 2 Name {$de.fxde84.fxtest.discord.cards.data.nick1$}"
+                  },
+                  {
+                    "lineFormat": "Platz 2 Bild {$de.fxde84.fxtest.discord.cards.data.avatar1$}"
+                  },
+                  {
+                    "lineFormat": "Platz 2 Spricht {$de.fxde84.fxtest.discord.cards.data.Speaking1$}"
+                  },
+                  {
+                    "lineFormat": "Platz 3 ID {$de.fxde84.fxtest.discord.cards.data.id2$}"
+                  },
+                  {
+                    "lineFormat": "Platz 3 Name {$de.fxde84.fxtest.discord.cards.data.nick2$}"
+                  },
+                  {
+                    "lineFormat": "Platz 3 Bild {$de.fxde84.fxtest.discord.cards.data.avatar2$}"
+                  },
+                  {
+                    "lineFormat": "Platz 3 Spricht {$de.fxde84.fxtest.discord.cards.data.Speaking2$}"
+                  },
+                  {
+                    "lineFormat": "Platz 4 ID {$de.fxde84.fxtest.discord.cards.data.id3$}"
+                  },
+                  {
+                    "lineFormat": "Platz 4 Name {$de.fxde84.fxtest.discord.cards.data.nick3$}"
+                  },
+                  {
+                    "lineFormat": "Platz 4 Bild {$de.fxde84.fxtest.discord.cards.data.avatar3$}"
+                  },
+                  {
+                    "lineFormat": "Platz 4 Spricht {$de.fxde84.fxtest.discord.cards.data.Speaking3$}"
+                  },
+                  {
+                    "lineFormat": "Platz 5 ID {$de.fxde84.fxtest.discord.cards.data.id4$}"
+                  },
+                  {
+                    "lineFormat": "Platz 5 Name {$de.fxde84.fxtest.discord.cards.data.nick4$}"
+                  },
+                  {
+                    "lineFormat": "Platz 5 Bild {$de.fxde84.fxtest.discord.cards.data.avatar4$}"
+                  },
+                  {
+                    "lineFormat": "Platz 5 Spricht {$de.fxde84.fxtest.discord.cards.data.Speaking4$}"
+                  },
+                  {
+                    "lineFormat": "Platz 6 ID {$de.fxde84.fxtest.discord.cards.data.id5$}"
+                  },
+                  {
+                    "lineFormat": "Platz 6 Name {$de.fxde84.fxtest.discord.cards.data.nick5$}"
+                  },
+                  {
+                    "lineFormat": "Platz 6 Bild {$de.fxde84.fxtest.discord.cards.data.avatar5$}"
+                  },
+                  {
+                    "lineFormat": "Platz 6 Spricht {$de.fxde84.fxtest.discord.cards.data.Speaking5$}"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "states": [],
+      "connectors": []
+    }
+  ]
+}

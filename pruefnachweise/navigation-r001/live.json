@@ -1,0 +1,200 @@
+{
+  "test": "GV-L02",
+  "date": "2026-12-16",
+  "timeZone": "Europe/Berlin",
+  "software": "Touch Portal 4.7 Build 2",
+  "editor": "FX Sichtprobe r001",
+  "main": "(main)",
+  "connections": 2,
+  "devices": {
+    "iphone": {
+      "role": "primary",
+      "orientation": "portrait"
+    },
+    "tablet": {
+      "role": "secondary",
+      "orientation": "landscape"
+    }
+  },
+  "archive": "../sicht-r001/archiv.json",
+  "original": {
+    "pages": 53,
+    "manifests": 7,
+    "bridge": "r002",
+    "verifiedUnchanged": true
+  },
+  "observedBeforeImport": {
+    "iphone": "main",
+    "tablet": "main"
+  },
+  "import": {
+    "loggedAt": "16:30:57",
+    "role": "primary",
+    "page": "lab",
+    "observedOnDesktop": "16:32:29",
+    "pages": 54
+  },
+  "action": {
+    "button": "A1",
+    "command": "GOTO_PAGE_ON_DEVICE_ACTION",
+    "trigger": "Run Action",
+    "fieldForDevice": "kDI",
+    "fieldForPage": "kPP",
+    "feedbackPreserved": true
+  },
+  "attempts": [
+    {
+      "time": "16:41:11",
+      "device": "tablet",
+      "page": "lab",
+      "identifierSource": "mobile-settings",
+      "saved": true,
+      "navigationLog": [],
+      "before": null,
+      "after": null,
+      "result": "unclear"
+    },
+    {
+      "time": "16:43:43",
+      "device": "tablet",
+      "page": "lab",
+      "identifierSource": "windows-panel-heading",
+      "saved": true,
+      "navigationLog": [
+        {
+          "role": "secondary",
+          "page": "lab"
+        }
+      ],
+      "before": null,
+      "after": {
+        "iphone": "lab",
+        "tablet": "lab"
+      },
+      "result": "unclear"
+    },
+    {
+      "time": "17:27:39",
+      "device": "iphone",
+      "page": "main",
+      "identifierSource": "windows-panel-heading",
+      "saved": true,
+      "navigationLog": [
+        {
+          "role": "primary",
+          "page": "main"
+        }
+      ],
+      "before": {
+        "iphone": "lab",
+        "tablet": "lab"
+      },
+      "after": {
+        "iphone": "main",
+        "tablet": "lab"
+      },
+      "result": "isolated"
+    },
+    {
+      "time": "17:30:55",
+      "device": "tablet",
+      "page": "main",
+      "identifierSource": "windows-panel-heading",
+      "saved": true,
+      "navigationLog": [
+        {
+          "role": "secondary",
+          "page": "main"
+        }
+      ],
+      "before": {
+        "iphone": "main",
+        "tablet": "lab"
+      },
+      "after": {
+        "iphone": "main",
+        "tablet": "main"
+      },
+      "result": "isolated"
+    },
+    {
+      "time": "17:42:29",
+      "device": "tablet",
+      "page": "lab",
+      "identifierSource": "windows-panel-heading",
+      "saved": false,
+      "beforeSource": "last-confirmed-pair-before-opening-A1",
+      "preparation": {
+        "time": "17:41:54",
+        "action": "open-button-editor",
+        "navigationLog": [
+          {
+            "role": "primary",
+            "page": "lab"
+          }
+        ],
+        "observedPairBeforeRun": null
+      },
+      "navigationLog": [
+        {
+          "role": "secondary",
+          "page": "lab"
+        }
+      ],
+      "before": {
+        "iphone": "main",
+        "tablet": "main"
+      },
+      "after": {
+        "iphone": "lab",
+        "tablet": "lab"
+      },
+      "result": "other-device-changed"
+    },
+    {
+      "time": "17:44:02",
+      "device": "iphone",
+      "page": "main",
+      "identifierSource": "windows-panel-heading",
+      "saved": false,
+      "purpose": "restore-primary",
+      "navigationLog": [
+        {
+          "role": "primary",
+          "page": "main"
+        }
+      ],
+      "before": {
+        "iphone": "lab",
+        "tablet": "lab"
+      },
+      "after": {
+        "iphone": "main",
+        "tablet": "lab"
+      },
+      "result": "isolated"
+    }
+  ],
+  "qrUsed": false,
+  "pluginModified": false,
+  "deviceButtonPressed": false,
+  "finalState": {
+    "checkedAt": "17:44:17",
+    "pages": 54,
+    "retainedForReuse": true,
+    "editor": "lab",
+    "connections": 2,
+    "originalFilesUnchanged": true,
+    "externalReferences": 0,
+    "savedNavigation": {
+      "button": "A1",
+      "device": "tablet",
+      "page": "main"
+    },
+    "feedbackOnlyButtons": 7,
+    "observed": {
+      "iphone": "main",
+      "tablet": "lab"
+    }
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "api": 10,
+  "version": 2,
+  "id": "de.fxde84.fxhold",
+  "name": "FX Testbrücke Halten",
+  "categories": [
+    {
+      "id": "de.fxde84.fxhold.lab",
+      "name": "FX Testbrücke Halten",
+      "events": [],
+      "states": [],
+      "connectors": [],
+      "actions": [
+        {
+          "id": "de.fxde84.fxhold.standard",
+          "name": "H02 Haltesignale messen",
+          "type": "communicate",
+          "data": [],
+          "lines": {
+            "action": [
+              {
+                "language": "default",
+                "data": [
+                  {
+                    "lineFormat": "H02 Nur unter Beim Gedrückt-Halten zuordnen"
+                  }
+                ]
+              }
+            ],
+            "onhold": [
+              {
+                "language": "default",
+                "data": [
+                  {
+                    "lineFormat": "H02 Standardtaste halten und loslassen"
+                  }
+                ]
+              }
+            ]
+          },
+          "hasHoldFunctionality": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,831 @@
+{
+  "reference": {
+    "base": "80a03246660f64217e3a87b0beb778bcf3c14f31",
+    "sources": 6,
+    "unchanged": true,
+    "simulationMatches": true,
+    "packageMatches": true,
+    "sha256": "d9dc3875e70a81a57ade2d742107946c23507925be3caff46a5f7ec03ea161f8",
+    "python": "3.12.16",
+    "node": "v24.22.1"
+  },
+  "archive": {
+    "node": "v24.22.1",
+    "manifest": "r002 agrees",
+    "profiles": 5,
+    "simulation": "OK Pairing, fragmentierte Info, lokaler Client\nOK unbekannter Test, fehlende Bestätigung und falscher Schlüssel abgewiesen\nOK Rundlauf, Parallelzugriff, alte Antwort und Zeitüberschreitung\nOK Discord-Status, falsche Aktion, fehlender Wert\nOK beide Textkanalabläufe ohne behaupteten Wirkungsnachweis\nOK sechs Karten, Abgleich Liste, Bild, Name, Sprechen, fehlende Werte, leerer Kanal und Datenschutz\nOK Verbindungsabbruch und Bereinigung der Sitzung",
+    "package": "fx-testbruecke-r003-offline.tpp",
+    "revision": "r003",
+    "sha256": "9ff3eed35c8abd332272a99ca655737dc502b6eb119d0298a044c63315a6cf88",
+    "members": [
+      "fxtest/entry.tp",
+      "fxtest/core.cjs",
+      "fxtest/profiles.json",
+      "fxtest/catalog.cjs",
+      "fxtest/discord.cjs"
+    ],
+    "runtime": "simulated loopback only; no live installation"
+  },
+  "tests": {
+    "tests": 28,
+    "pass": 28,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "simulation": {
+    "transport": "stdio",
+    "cliMatches": true,
+    "states": {
+      "discord.status": {
+        "name": "discord.status",
+        "reply": true,
+        "values": {
+          "mic": "On",
+          "deaf": "Off",
+          "voice": "Yes"
+        }
+      },
+      "discord.cards": {
+        "name": "discord.cards",
+        "reply": true,
+        "connected": "Connected",
+        "voice": "Yes",
+        "count": 1,
+        "slots": [
+          {
+            "slot": 1,
+            "occupied": true,
+            "hasName": true,
+            "image": "png",
+            "speaking": true,
+            "matches": true,
+            "ok": true
+          },
+          {
+            "slot": 2,
+            "occupied": false,
+            "hasName": false,
+            "image": "empty",
+            "speaking": false,
+            "matches": true,
+            "ok": true
+          },
+          {
+            "slot": 3,
+            "occupied": false,
+            "hasName": false,
+            "image": "empty",
+            "speaking": false,
+            "matches": true,
+            "ok": true
+          },
+          {
+            "slot": 4,
+            "occupied": false,
+            "hasName": false,
+            "image": "empty",
+            "speaking": false,
+            "matches": true,
+            "ok": true
+          },
+          {
+            "slot": 5,
+            "occupied": false,
+            "hasName": false,
+            "image": "empty",
+            "speaking": false,
+            "matches": true,
+            "ok": true
+          },
+          {
+            "slot": 6,
+            "occupied": false,
+            "hasName": false,
+            "image": "empty",
+            "speaking": false,
+            "matches": true,
+            "ok": true
+          }
+        ]
+      },
+      "media.demo.status": {
+        "name": "media.demo.status",
+        "reply": true,
+        "values": {
+          "playback": "stopped"
+        }
+      },
+      "obs.stream.status": {
+        "name": "obs.stream.status",
+        "reply": true,
+        "values": {
+          "outputActive": false,
+          "outputReconnecting": false
+        }
+      },
+      "tp.obs.stream.status": {
+        "name": "tp.obs.stream.status",
+        "reply": true,
+        "values": {
+          "streamState": null
+        },
+        "valid": false,
+        "reason": "uninitialized"
+      }
+    },
+    "cases": {
+      "D01": {
+        "outcome": "passed",
+        "firstDeviation": null,
+        "checks": {
+          "connected": true,
+          "voice": true,
+          "audio": true,
+          "slots": true
+        }
+      },
+      "M01": {
+        "outcome": "passed",
+        "firstDeviation": null,
+        "checks": {
+          "same": true,
+          "inWindow": true,
+          "event": "observed",
+          "effect": null
+        },
+        "delayMs": 250,
+        "direct": "playing",
+        "touchPortal": "playing",
+        "stale": false,
+        "discarded": 0,
+        "acknowledgements": 0
+      },
+      "M02": {
+        "outcome": "mismatch",
+        "firstDeviation": "confirmation-window",
+        "checks": {
+          "same": false,
+          "inWindow": false,
+          "event": "observed",
+          "effect": null
+        },
+        "delayMs": null,
+        "direct": "playing",
+        "touchPortal": "stopped",
+        "stale": false,
+        "discarded": 0,
+        "acknowledgements": 0
+      },
+      "M03": {
+        "outcome": "unknown",
+        "firstDeviation": "direct-disconnected",
+        "checks": {
+          "same": null,
+          "inWindow": null,
+          "event": "observed",
+          "effect": null
+        },
+        "delayMs": null,
+        "direct": "unknown",
+        "touchPortal": "playing",
+        "stale": true,
+        "discarded": 0,
+        "acknowledgements": 0
+      },
+      "M04": {
+        "outcome": "passed",
+        "firstDeviation": null,
+        "checks": {
+          "same": true,
+          "inWindow": true,
+          "event": "unconfirmed",
+          "effect": null
+        },
+        "delayMs": 30,
+        "direct": "paused",
+        "touchPortal": "paused",
+        "stale": false,
+        "discarded": 1,
+        "acknowledgements": 0
+      },
+      "M05": {
+        "outcome": "passed",
+        "firstDeviation": null,
+        "checks": {
+          "same": true,
+          "inWindow": null,
+          "event": "unconfirmed",
+          "effect": null
+        },
+        "delayMs": null,
+        "direct": "playing",
+        "touchPortal": "playing",
+        "stale": false,
+        "discarded": 0,
+        "acknowledgements": 0
+      },
+      "M06": {
+        "outcome": "mismatch",
+        "firstDeviation": "effect",
+        "checks": {
+          "same": true,
+          "inWindow": null,
+          "event": "unconfirmed",
+          "effect": false
+        },
+        "delayMs": null,
+        "direct": "stopped",
+        "touchPortal": "stopped",
+        "stale": false,
+        "discarded": 0,
+        "acknowledgements": 1
+      },
+      "O01": {
+        "outcome": "passed",
+        "firstDeviation": null,
+        "checks": {
+          "initial": true,
+          "event": true,
+          "final": true
+        }
+      },
+      "O02": {
+        "outcome": "unknown",
+        "firstDeviation": "unsupported",
+        "checks": {
+          "complete": false
+        }
+      },
+      "O03": {
+        "outcome": "passed",
+        "firstDeviation": null,
+        "checks": {
+          "same": true
+        },
+        "comparison": {
+          "session": 1,
+          "nowMs": 200,
+          "windowMs": 500,
+          "expected": "stopped",
+          "direct": {
+            "source": "obs.stream.status",
+            "sequence": 1,
+            "session": 1,
+            "receivedMs": 100,
+            "value": {
+              "outputActive": false,
+              "outputReconnecting": false
+            },
+            "reason": null,
+            "valid": true
+          },
+          "touchPortal": {
+            "source": "tp.obs.stream.status",
+            "sequence": 2,
+            "session": 1,
+            "receivedMs": 200,
+            "value": "stopped",
+            "reason": null,
+            "valid": true
+          }
+        },
+        "independent": false
+      },
+      "O04": {
+        "outcome": "passed",
+        "firstDeviation": null,
+        "checks": {
+          "same": true
+        },
+        "comparison": {
+          "session": 1,
+          "nowMs": 200,
+          "windowMs": 500,
+          "expected": "started",
+          "direct": {
+            "source": "obs.stream.status",
+            "sequence": 1,
+            "session": 1,
+            "receivedMs": 100,
+            "value": {
+              "outputActive": true,
+              "outputReconnecting": false
+            },
+            "reason": null,
+            "valid": true
+          },
+          "touchPortal": {
+            "source": "tp.obs.stream.status",
+            "sequence": 2,
+            "session": 1,
+            "receivedMs": 200,
+            "value": "started",
+            "reason": null,
+            "valid": true
+          }
+        },
+        "independent": false
+      },
+      "O05": {
+        "outcome": "mismatch",
+        "firstDeviation": "stream-state",
+        "checks": {
+          "same": false
+        },
+        "comparison": {
+          "session": 1,
+          "nowMs": 200,
+          "windowMs": 500,
+          "expected": "started",
+          "direct": {
+            "source": "obs.stream.status",
+            "sequence": 1,
+            "session": 1,
+            "receivedMs": 100,
+            "value": {
+              "outputActive": true,
+              "outputReconnecting": false
+            },
+            "reason": null,
+            "valid": true
+          },
+          "touchPortal": {
+            "source": "tp.obs.stream.status",
+            "sequence": 2,
+            "session": 1,
+            "receivedMs": 200,
+            "value": "stopped",
+            "reason": null,
+            "valid": true
+          }
+        },
+        "independent": false
+      },
+      "O06": {
+        "outcome": "unknown",
+        "firstDeviation": "uninitialized",
+        "checks": {
+          "same": null
+        },
+        "comparison": {
+          "session": 1,
+          "nowMs": 200,
+          "windowMs": 500,
+          "expected": "stopped",
+          "direct": {
+            "source": "obs.stream.status",
+            "sequence": 1,
+            "session": 1,
+            "receivedMs": 100,
+            "value": {
+              "outputActive": false,
+              "outputReconnecting": false
+            },
+            "reason": null,
+            "valid": true
+          },
+          "touchPortal": {
+            "source": "tp.obs.stream.status",
+            "sequence": 2,
+            "session": 1,
+            "receivedMs": null,
+            "value": null,
+            "reason": "uninitialized",
+            "valid": false
+          }
+        },
+        "independent": false
+      },
+      "O07": {
+        "outcome": "unknown",
+        "firstDeviation": "timeout",
+        "checks": {
+          "same": null
+        },
+        "comparison": {
+          "session": 1,
+          "nowMs": 450,
+          "windowMs": 500,
+          "expected": "stopped",
+          "direct": {
+            "source": "obs.stream.status",
+            "sequence": 1,
+            "session": 1,
+            "receivedMs": 100,
+            "value": {
+              "outputActive": false,
+              "outputReconnecting": false
+            },
+            "reason": null,
+            "valid": true
+          },
+          "touchPortal": {
+            "source": "tp.obs.stream.status",
+            "sequence": 2,
+            "session": 1,
+            "receivedMs": null,
+            "value": null,
+            "reason": "timeout",
+            "valid": false
+          }
+        },
+        "independent": false
+      },
+      "O08": {
+        "outcome": "unknown",
+        "firstDeviation": "stale",
+        "checks": {
+          "same": null
+        },
+        "comparison": {
+          "session": 1,
+          "nowMs": 501,
+          "windowMs": 500,
+          "expected": "stopped",
+          "direct": {
+            "source": "obs.stream.status",
+            "sequence": 1,
+            "session": 1,
+            "receivedMs": 100,
+            "value": {
+              "outputActive": false,
+              "outputReconnecting": false
+            },
+            "reason": null,
+            "valid": true
+          },
+          "touchPortal": {
+            "source": "tp.obs.stream.status",
+            "sequence": 2,
+            "session": 1,
+            "receivedMs": 0,
+            "value": "stopped",
+            "reason": "stale",
+            "valid": false
+          }
+        },
+        "independent": false
+      },
+      "O09": {
+        "outcome": "unknown",
+        "firstDeviation": "old-session",
+        "checks": {
+          "same": null
+        },
+        "comparison": {
+          "session": 2,
+          "nowMs": 200,
+          "windowMs": 500,
+          "expected": "started",
+          "direct": {
+            "source": "obs.stream.status",
+            "sequence": 2,
+            "session": 2,
+            "receivedMs": 100,
+            "value": {
+              "outputActive": true,
+              "outputReconnecting": false
+            },
+            "reason": null,
+            "valid": true
+          },
+          "touchPortal": {
+            "source": "tp.obs.stream.status",
+            "sequence": 1,
+            "session": 1,
+            "receivedMs": 50,
+            "value": "started",
+            "reason": "old-session",
+            "valid": false
+          }
+        },
+        "independent": false
+      },
+      "O10": {
+        "outcome": "passed",
+        "firstDeviation": null,
+        "checks": {
+          "same": true
+        },
+        "comparison": {
+          "session": 2,
+          "nowMs": 200,
+          "windowMs": 500,
+          "expected": "started",
+          "direct": {
+            "source": "obs.stream.status",
+            "sequence": 2,
+            "session": 2,
+            "receivedMs": 100,
+            "value": {
+              "outputActive": true,
+              "outputReconnecting": false
+            },
+            "reason": null,
+            "valid": true
+          },
+          "touchPortal": {
+            "source": "tp.obs.stream.status",
+            "sequence": 3,
+            "session": 2,
+            "receivedMs": 200,
+            "value": "started",
+            "reason": null,
+            "valid": true
+          },
+          "discarded": {
+            "source": "tp.obs.stream.status",
+            "sequence": 1,
+            "session": 1,
+            "receivedMs": 50,
+            "value": "stopped",
+            "reason": "old-session",
+            "valid": false
+          }
+        },
+        "independent": false
+      },
+      "O11": {
+        "outcome": "unknown",
+        "firstDeviation": "reconnecting",
+        "checks": {
+          "same": null
+        },
+        "comparison": {
+          "session": 1,
+          "nowMs": 200,
+          "windowMs": 500,
+          "expected": null,
+          "direct": {
+            "source": "obs.stream.status",
+            "sequence": 1,
+            "session": 1,
+            "receivedMs": 100,
+            "value": {
+              "outputActive": true,
+              "outputReconnecting": true
+            },
+            "reason": "reconnecting",
+            "valid": false
+          },
+          "touchPortal": {
+            "source": "tp.obs.stream.status",
+            "sequence": 2,
+            "session": 1,
+            "receivedMs": 200,
+            "value": "started",
+            "reason": null,
+            "valid": true
+          }
+        },
+        "independent": false
+      },
+      "O12": {
+        "outcome": "unknown",
+        "firstDeviation": "ambiguous",
+        "checks": {
+          "same": null
+        },
+        "comparison": {
+          "session": 1,
+          "nowMs": 200,
+          "windowMs": 500,
+          "expected": "stopped",
+          "direct": {
+            "source": "obs.stream.status",
+            "sequence": 1,
+            "session": 1,
+            "receivedMs": 100,
+            "value": {
+              "outputActive": false,
+              "outputReconnecting": false
+            },
+            "reason": null,
+            "valid": true
+          },
+          "touchPortal": {
+            "source": "tp.obs.stream.status",
+            "sequence": 2,
+            "session": 1,
+            "receivedMs": 200,
+            "value": "stopped",
+            "reason": "ambiguous",
+            "valid": false
+          }
+        },
+        "independent": false
+      },
+      "O13": {
+        "outcome": "unknown",
+        "firstDeviation": "wrong-source",
+        "checks": {
+          "same": null
+        },
+        "comparison": {
+          "session": 1,
+          "nowMs": 200,
+          "windowMs": 500,
+          "expected": "stopped",
+          "direct": {
+            "source": "obs.stream.status",
+            "sequence": 1,
+            "session": 1,
+            "receivedMs": 100,
+            "value": {
+              "outputActive": false,
+              "outputReconnecting": false
+            },
+            "reason": null,
+            "valid": true
+          },
+          "touchPortal": {
+            "source": "tp.obs.stream.status",
+            "receivedSource": "obs.stream.status",
+            "sequence": 2,
+            "session": 1,
+            "receivedMs": null,
+            "value": null,
+            "valid": false,
+            "reason": "wrong-source"
+          }
+        },
+        "independent": false
+      },
+      "O14": {
+        "outcome": "unknown",
+        "firstDeviation": "stale",
+        "checks": {
+          "same": null
+        },
+        "comparison": {
+          "session": 1,
+          "nowMs": 501,
+          "windowMs": 500,
+          "expected": null,
+          "direct": {
+            "source": "obs.stream.status",
+            "sequence": 1,
+            "session": 1,
+            "receivedMs": 0,
+            "value": {
+              "outputActive": false,
+              "outputReconnecting": false
+            },
+            "reason": "stale",
+            "valid": false
+          },
+          "touchPortal": {
+            "source": "tp.obs.stream.status",
+            "sequence": 2,
+            "session": 1,
+            "receivedMs": 200,
+            "value": "stopped",
+            "reason": null,
+            "valid": true
+          }
+        },
+        "independent": false
+      },
+      "O15": {
+        "outcome": "unknown",
+        "firstDeviation": "unsupported",
+        "checks": {
+          "same": null
+        },
+        "comparison": {
+          "session": 1,
+          "nowMs": 200,
+          "windowMs": 500,
+          "expected": null,
+          "direct": {
+            "source": "obs.stream.status",
+            "sequence": 1,
+            "session": 1,
+            "receivedMs": null,
+            "value": null,
+            "reason": "unsupported",
+            "valid": false
+          },
+          "touchPortal": {
+            "source": "tp.obs.stream.status",
+            "sequence": 2,
+            "session": 1,
+            "receivedMs": 200,
+            "value": "stopped",
+            "reason": null,
+            "valid": true
+          }
+        },
+        "independent": false
+      },
+      "O16": {
+        "outcome": "mismatch",
+        "firstDeviation": "stream-state",
+        "checks": {
+          "same": false
+        },
+        "comparison": {
+          "session": 1,
+          "nowMs": 200,
+          "windowMs": 500,
+          "expected": "stopped",
+          "direct": {
+            "source": "obs.stream.status",
+            "sequence": 1,
+            "session": 1,
+            "receivedMs": 100,
+            "value": {
+              "outputActive": false,
+              "outputReconnecting": false
+            },
+            "reason": null,
+            "valid": true
+          },
+          "touchPortal": {
+            "source": "tp.obs.stream.status",
+            "sequence": 2,
+            "session": 1,
+            "receivedMs": 200,
+            "value": "started",
+            "reason": null,
+            "valid": true
+          }
+        },
+        "independent": false
+      },
+      "O17": {
+        "outcome": "unknown",
+        "firstDeviation": "stale",
+        "checks": {
+          "same": null
+        },
+        "comparison": {
+          "session": 1,
+          "nowMs": 701,
+          "windowMs": 500,
+          "expected": null,
+          "direct": {
+            "source": "obs.stream.status",
+            "sequence": 1,
+            "session": 1,
+            "receivedMs": 100,
+            "value": {
+              "outputActive": true,
+              "outputReconnecting": false
+            },
+            "reason": "stale",
+            "valid": false
+          },
+          "touchPortal": {
+            "source": "tp.obs.stream.status",
+            "sequence": 2,
+            "session": 1,
+            "receivedMs": 200,
+            "value": "started",
+            "reason": "stale",
+            "valid": false
+          }
+        },
+        "independent": false
+      }
+    },
+    "errors": {
+      "discord.target": "permission-denied",
+      "discord.return": "permission-denied",
+      "missing": "timeout",
+      "old": "stale-ticket",
+      "invalid": "invalid-state",
+      "offline": "bridge-offline"
+    },
+    "tools": [
+      "get_status",
+      "list_profiles",
+      "get_states",
+      "run_test",
+      "get_test_report"
+    ],
+    "status": {
+      "source": "simulation",
+      "mode": "simulation",
+      "component": "de.fxde84.fxtest",
+      "version": "0.4.0",
+      "revision": "r004",
+      "manifest": 2,
+      "api": 10,
+      "paired": true,
+      "roundtrip": "passed",
+      "target": "untested",
+      "installation": "untested",
+      "tablet": "untested"
+    }
+  },
+  "live": {
+    "configuration": "unchanged",
+    "installation": "untested",
+    "desktop": "untested",
+    "independentTarget": "untested",
+    "tablet": "untested"
+  }
+}

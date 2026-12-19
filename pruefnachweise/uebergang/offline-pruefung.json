@@ -1,0 +1,10 @@
+{
+  "node": "v24.22.1",
+  "manifest": "r002 agrees",
+  "profiles": 5,
+  "simulation": "OK Pairing, fragmentierte Info, lokaler Client\nOK unbekannter Test, fehlende Bestätigung und falscher Schlüssel abgewiesen\nOK Rundlauf, Parallelzugriff, alte Antwort und Zeitüberschreitung\nOK Discord-Status, falsche Aktion, fehlender Wert\nOK beide Textkanalabläufe ohne behaupteten Wirkungsnachweis\nOK sechs Karten, Abgleich Liste, Bild, Name, Sprechen, fehlende Werte, leerer Kanal und Datenschutz\nOK Verbindungsabbruch und Bereinigung der Sitzung",
+  "package": "fx-testbruecke-r002-vergleich.tpp",
+  "sha256": "d9dc3875e70a81a57ade2d742107946c23507925be3caff46a5f7ec03ea161f8",
+  "identical_to_archived_package": true,
+  "runtime": "simulated loopback only; no live installation"
+}

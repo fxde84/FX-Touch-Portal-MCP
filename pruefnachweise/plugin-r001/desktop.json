@@ -1,0 +1,91 @@
+{
+  "test": "P-L01",
+  "date": "2026-12-15",
+  "desktop": "Touch Portal 4.7 Build 2 / Windows",
+  "deviceConnected": false,
+  "source": "regular Windows profile",
+  "manifest": {
+    "id": "de.fxde84.fxtest",
+    "version": 2,
+    "api": 10,
+    "reference": "r002",
+    "matchedFiles": [
+      "entry.tp",
+      "core.cjs",
+      "profiles.json"
+    ],
+    "startPathPresent": true
+  },
+  "client": "local bridge query",
+  "mcp": false,
+  "setup": {
+    "verifiedReadEvents": [
+      "ping",
+      "discord.status",
+      "discord.cards"
+    ],
+    "actionsPerReadEvent": 1,
+    "settingsSaved": false,
+    "selectedPageChanged": false
+  },
+  "health": {
+    "isolatedShell": "no-session",
+    "regularWindowsPaired": true
+  },
+  "ping": {
+    "at": "17:19:24+01:00",
+    "reply": true,
+    "ticketVerifiedByBridge": true
+  },
+  "firstRead": {
+    "at": "2026-12-15T16:20:08.954Z",
+    "statusError": "invalid-state",
+    "cardsError": "invalid-state"
+  },
+  "diagnosticRead": [
+    {
+      "profile": "discord.status",
+      "time": "2026-12-15T16:20:49.987Z",
+      "reply": false,
+      "error": "invalid-state",
+      "firstRejectedField": "mic"
+    },
+    {
+      "profile": "discord.cards",
+      "time": "2026-12-15T16:20:49.990Z",
+      "reply": false,
+      "error": "invalid-state",
+      "firstRejectedField": "voice"
+    }
+  ],
+  "windowsCounters": {
+    "start": {
+      "ping": 0,
+      "status": 0,
+      "cards": 0,
+      "target": 0,
+      "return": 0
+    },
+    "end": {
+      "ping": 1,
+      "status": 2,
+      "cards": 2,
+      "target": 0,
+      "return": 0
+    }
+  },
+  "manifestScan": {
+    "files": 6,
+    "discordStateIdsRequired": 29,
+    "matchingDiscordStateIds": 0
+  },
+  "currentDiscordValues": null,
+  "profileAfter": {
+    "pages": 25,
+    "originalPagesUnchanged": 25,
+    "valuesUnchanged": true,
+    "eventsUnchanged": true,
+    "flowsUnchanged": true,
+    "verifiedAt": "2026-12-15 17:21:04 +01:00"
+  }
+}

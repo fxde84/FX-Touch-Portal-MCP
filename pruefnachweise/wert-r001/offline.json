@@ -1,0 +1,955 @@
+{
+  "source": "simulation",
+  "transport": "stdio",
+  "cliMatches": true,
+  "live": false,
+  "calls": 25,
+  "rejected": 4,
+  "values": [
+    {
+      "id": "W01",
+      "operation": "if-zero",
+      "source": "simulation",
+      "windowMs": 1000,
+      "allowed": true,
+      "condition": true,
+      "actionCalls": 1,
+      "counter": {
+        "before": {
+          "source": "counter-model",
+          "value": 0,
+          "atMs": 0,
+          "reason": null
+        },
+        "expected": 1,
+        "after": {
+          "source": "counter-model",
+          "value": 1,
+          "atMs": 150,
+          "reason": null
+        },
+        "delta": 1,
+        "matches": true
+      },
+      "display": {
+        "source": "display-model",
+        "value": 1,
+        "atMs": 250,
+        "reason": null,
+        "matchesCounter": true
+      },
+      "feedback": {
+        "source": "button-model",
+        "pressed": true,
+        "backToReady": true
+      },
+      "restore": {
+        "attempted": true,
+        "reason": null,
+        "finalModelValue": 0
+      },
+      "firstDeviation": null,
+      "retries": 0
+    },
+    {
+      "id": "W02",
+      "operation": "if-zero",
+      "source": "simulation",
+      "windowMs": 1000,
+      "allowed": true,
+      "condition": false,
+      "actionCalls": 0,
+      "counter": {
+        "before": {
+          "source": "counter-model",
+          "value": 1,
+          "atMs": 0,
+          "reason": null
+        },
+        "expected": 1,
+        "after": {
+          "source": "counter-model",
+          "value": 1,
+          "atMs": 150,
+          "reason": null
+        },
+        "delta": 0,
+        "matches": true
+      },
+      "display": {
+        "source": "display-model",
+        "value": 1,
+        "atMs": 250,
+        "reason": null,
+        "matchesCounter": true
+      },
+      "feedback": {
+        "source": "button-model",
+        "pressed": true,
+        "backToReady": true
+      },
+      "restore": {
+        "attempted": false,
+        "reason": null,
+        "finalModelValue": 1
+      },
+      "firstDeviation": null,
+      "retries": 0
+    },
+    {
+      "id": "W03",
+      "operation": "if-zero",
+      "source": "simulation",
+      "windowMs": 1000,
+      "allowed": true,
+      "condition": false,
+      "actionCalls": 1,
+      "counter": {
+        "before": {
+          "source": "counter-model",
+          "value": 1,
+          "atMs": 0,
+          "reason": null
+        },
+        "expected": 1,
+        "after": {
+          "source": "counter-model",
+          "value": 2,
+          "atMs": 150,
+          "reason": null
+        },
+        "delta": 1,
+        "matches": false
+      },
+      "display": {
+        "source": "display-model",
+        "value": 2,
+        "atMs": 250,
+        "reason": null,
+        "matchesCounter": true
+      },
+      "feedback": {
+        "source": "button-model",
+        "pressed": true,
+        "backToReady": true
+      },
+      "restore": {
+        "attempted": false,
+        "reason": null,
+        "finalModelValue": 2
+      },
+      "firstDeviation": "condition",
+      "retries": 0
+    },
+    {
+      "id": "W04",
+      "operation": "if-zero",
+      "source": "simulation",
+      "windowMs": 1000,
+      "allowed": false,
+      "condition": null,
+      "actionCalls": 0,
+      "counter": {
+        "before": {
+          "source": "counter-model",
+          "value": null,
+          "atMs": null,
+          "reason": "missing"
+        },
+        "expected": null,
+        "after": {
+          "source": "counter-model",
+          "value": null,
+          "atMs": null,
+          "reason": "missing"
+        },
+        "delta": null,
+        "matches": null
+      },
+      "display": {
+        "source": "display-model",
+        "value": null,
+        "atMs": null,
+        "reason": "missing",
+        "matchesCounter": null
+      },
+      "feedback": {
+        "source": "button-model",
+        "pressed": false,
+        "backToReady": false
+      },
+      "restore": {
+        "attempted": false,
+        "reason": null,
+        "finalModelValue": null
+      },
+      "firstDeviation": "start-missing",
+      "retries": 0
+    },
+    {
+      "id": "W05",
+      "operation": "if-zero",
+      "source": "simulation",
+      "windowMs": 1000,
+      "allowed": false,
+      "condition": null,
+      "actionCalls": 0,
+      "counter": {
+        "before": {
+          "source": "counter-model",
+          "value": null,
+          "atMs": 0,
+          "reason": "placeholder"
+        },
+        "expected": null,
+        "after": {
+          "source": "counter-model",
+          "value": null,
+          "atMs": null,
+          "reason": "missing"
+        },
+        "delta": null,
+        "matches": null
+      },
+      "display": {
+        "source": "display-model",
+        "value": null,
+        "atMs": null,
+        "reason": "missing",
+        "matchesCounter": null
+      },
+      "feedback": {
+        "source": "button-model",
+        "pressed": false,
+        "backToReady": false
+      },
+      "restore": {
+        "attempted": false,
+        "reason": null,
+        "finalModelValue": null
+      },
+      "firstDeviation": "start-placeholder",
+      "retries": 0
+    },
+    {
+      "id": "W06",
+      "operation": "increment",
+      "source": "simulation",
+      "windowMs": 1000,
+      "allowed": true,
+      "condition": null,
+      "actionCalls": 1,
+      "counter": {
+        "before": {
+          "source": "counter-model",
+          "value": 1,
+          "atMs": 0,
+          "reason": null
+        },
+        "expected": 2,
+        "after": {
+          "source": "counter-model",
+          "value": 2,
+          "atMs": 150,
+          "reason": null
+        },
+        "delta": 1,
+        "matches": true
+      },
+      "display": {
+        "source": "display-model",
+        "value": 2,
+        "atMs": 250,
+        "reason": null,
+        "matchesCounter": true
+      },
+      "feedback": {
+        "source": "button-model",
+        "pressed": true,
+        "backToReady": true
+      },
+      "restore": {
+        "attempted": true,
+        "reason": null,
+        "finalModelValue": 1
+      },
+      "firstDeviation": null,
+      "retries": 0
+    },
+    {
+      "id": "W07",
+      "operation": "reset",
+      "source": "simulation",
+      "windowMs": 1000,
+      "allowed": true,
+      "condition": null,
+      "actionCalls": 1,
+      "counter": {
+        "before": {
+          "source": "counter-model",
+          "value": 1,
+          "atMs": 0,
+          "reason": null
+        },
+        "expected": 0,
+        "after": {
+          "source": "counter-model",
+          "value": 0,
+          "atMs": 150,
+          "reason": null
+        },
+        "delta": -1,
+        "matches": true
+      },
+      "display": {
+        "source": "display-model",
+        "value": 0,
+        "atMs": 250,
+        "reason": null,
+        "matchesCounter": true
+      },
+      "feedback": {
+        "source": "button-model",
+        "pressed": true,
+        "backToReady": true
+      },
+      "restore": {
+        "attempted": false,
+        "reason": null,
+        "finalModelValue": 0
+      },
+      "firstDeviation": null,
+      "retries": 0
+    },
+    {
+      "id": "W08",
+      "operation": "increment",
+      "source": "simulation",
+      "windowMs": 1000,
+      "allowed": true,
+      "condition": null,
+      "actionCalls": 1,
+      "counter": {
+        "before": {
+          "source": "counter-model",
+          "value": 0,
+          "atMs": 0,
+          "reason": null
+        },
+        "expected": 1,
+        "after": {
+          "source": "counter-model",
+          "value": 0,
+          "atMs": 150,
+          "reason": null
+        },
+        "delta": 0,
+        "matches": false
+      },
+      "display": {
+        "source": "display-model",
+        "value": 0,
+        "atMs": 250,
+        "reason": null,
+        "matchesCounter": true
+      },
+      "feedback": {
+        "source": "button-model",
+        "pressed": true,
+        "backToReady": true
+      },
+      "restore": {
+        "attempted": false,
+        "reason": null,
+        "finalModelValue": 0
+      },
+      "firstDeviation": "counter",
+      "retries": 0
+    },
+    {
+      "id": "W09",
+      "operation": "increment",
+      "source": "simulation",
+      "windowMs": 1000,
+      "allowed": true,
+      "condition": null,
+      "actionCalls": 1,
+      "counter": {
+        "before": {
+          "source": "counter-model",
+          "value": 0,
+          "atMs": 0,
+          "reason": null
+        },
+        "expected": 1,
+        "after": {
+          "source": "counter-model",
+          "value": 2,
+          "atMs": 150,
+          "reason": null
+        },
+        "delta": 2,
+        "matches": false
+      },
+      "display": {
+        "source": "display-model",
+        "value": 2,
+        "atMs": 250,
+        "reason": null,
+        "matchesCounter": true
+      },
+      "feedback": {
+        "source": "button-model",
+        "pressed": true,
+        "backToReady": true
+      },
+      "restore": {
+        "attempted": false,
+        "reason": null,
+        "finalModelValue": 2
+      },
+      "firstDeviation": "counter",
+      "retries": 0
+    },
+    {
+      "id": "W10",
+      "operation": "increment",
+      "source": "simulation",
+      "windowMs": 1000,
+      "allowed": true,
+      "condition": null,
+      "actionCalls": 1,
+      "counter": {
+        "before": {
+          "source": "counter-model",
+          "value": 0,
+          "atMs": 0,
+          "reason": null
+        },
+        "expected": 1,
+        "after": {
+          "source": "counter-model",
+          "value": 1,
+          "atMs": 150,
+          "reason": null
+        },
+        "delta": 1,
+        "matches": true
+      },
+      "display": {
+        "source": "display-model",
+        "value": null,
+        "atMs": 250,
+        "reason": "placeholder",
+        "matchesCounter": null
+      },
+      "feedback": {
+        "source": "button-model",
+        "pressed": true,
+        "backToReady": true
+      },
+      "restore": {
+        "attempted": true,
+        "reason": null,
+        "finalModelValue": 0
+      },
+      "firstDeviation": "display-placeholder",
+      "retries": 0
+    },
+    {
+      "id": "W11",
+      "operation": "increment",
+      "source": "simulation",
+      "windowMs": 1000,
+      "allowed": true,
+      "condition": null,
+      "actionCalls": 1,
+      "counter": {
+        "before": {
+          "source": "counter-model",
+          "value": 0,
+          "atMs": 0,
+          "reason": null
+        },
+        "expected": 1,
+        "after": {
+          "source": "counter-model",
+          "value": 1,
+          "atMs": 150,
+          "reason": null
+        },
+        "delta": 1,
+        "matches": true
+      },
+      "display": {
+        "source": "display-model",
+        "value": null,
+        "atMs": null,
+        "reason": "missing",
+        "matchesCounter": null
+      },
+      "feedback": {
+        "source": "button-model",
+        "pressed": true,
+        "backToReady": true
+      },
+      "restore": {
+        "attempted": true,
+        "reason": null,
+        "finalModelValue": 0
+      },
+      "firstDeviation": "display-missing",
+      "retries": 0
+    },
+    {
+      "id": "W12",
+      "operation": "increment",
+      "source": "simulation",
+      "windowMs": 1000,
+      "allowed": true,
+      "condition": null,
+      "actionCalls": 1,
+      "counter": {
+        "before": {
+          "source": "counter-model",
+          "value": 0,
+          "atMs": 0,
+          "reason": null
+        },
+        "expected": 1,
+        "after": {
+          "source": "counter-model",
+          "value": 1,
+          "atMs": 150,
+          "reason": null
+        },
+        "delta": 1,
+        "matches": true
+      },
+      "display": {
+        "source": "display-model",
+        "value": null,
+        "atMs": 1001,
+        "reason": "late",
+        "matchesCounter": null
+      },
+      "feedback": {
+        "source": "button-model",
+        "pressed": true,
+        "backToReady": true
+      },
+      "restore": {
+        "attempted": true,
+        "reason": null,
+        "finalModelValue": 0
+      },
+      "firstDeviation": "display-late",
+      "retries": 0
+    },
+    {
+      "id": "W13",
+      "operation": "increment",
+      "source": "simulation",
+      "windowMs": 1000,
+      "allowed": true,
+      "condition": null,
+      "actionCalls": 1,
+      "counter": {
+        "before": {
+          "source": "counter-model",
+          "value": 0,
+          "atMs": 0,
+          "reason": null
+        },
+        "expected": 1,
+        "after": {
+          "source": "counter-model",
+          "value": 1,
+          "atMs": 150,
+          "reason": null
+        },
+        "delta": 1,
+        "matches": true
+      },
+      "display": {
+        "source": "display-model",
+        "value": 0,
+        "atMs": 250,
+        "reason": null,
+        "matchesCounter": false
+      },
+      "feedback": {
+        "source": "button-model",
+        "pressed": true,
+        "backToReady": true
+      },
+      "restore": {
+        "attempted": true,
+        "reason": null,
+        "finalModelValue": 0
+      },
+      "firstDeviation": "display-conflict",
+      "retries": 0
+    },
+    {
+      "id": "W14",
+      "operation": "increment",
+      "source": "simulation",
+      "windowMs": 1000,
+      "allowed": true,
+      "condition": null,
+      "actionCalls": 1,
+      "counter": {
+        "before": {
+          "source": "counter-model",
+          "value": 0,
+          "atMs": 0,
+          "reason": null
+        },
+        "expected": 1,
+        "after": {
+          "source": "counter-model",
+          "value": 1,
+          "atMs": 150,
+          "reason": null
+        },
+        "delta": 1,
+        "matches": true
+      },
+      "display": {
+        "source": "display-model",
+        "value": 1,
+        "atMs": 250,
+        "reason": null,
+        "matchesCounter": true
+      },
+      "feedback": {
+        "source": "button-model",
+        "pressed": false,
+        "backToReady": true
+      },
+      "restore": {
+        "attempted": true,
+        "reason": null,
+        "finalModelValue": 0
+      },
+      "firstDeviation": "no-pulse",
+      "retries": 0
+    },
+    {
+      "id": "W15",
+      "operation": "increment",
+      "source": "simulation",
+      "windowMs": 1000,
+      "allowed": true,
+      "condition": null,
+      "actionCalls": 1,
+      "counter": {
+        "before": {
+          "source": "counter-model",
+          "value": 0,
+          "atMs": 0,
+          "reason": null
+        },
+        "expected": 1,
+        "after": {
+          "source": "counter-model",
+          "value": 1,
+          "atMs": 150,
+          "reason": null
+        },
+        "delta": 1,
+        "matches": true
+      },
+      "display": {
+        "source": "display-model",
+        "value": 1,
+        "atMs": 250,
+        "reason": null,
+        "matchesCounter": true
+      },
+      "feedback": {
+        "source": "button-model",
+        "pressed": true,
+        "backToReady": false
+      },
+      "restore": {
+        "attempted": true,
+        "reason": null,
+        "finalModelValue": 0
+      },
+      "firstDeviation": "stuck-pulse",
+      "retries": 0
+    },
+    {
+      "id": "W16",
+      "operation": "increment",
+      "source": "simulation",
+      "windowMs": 1000,
+      "allowed": false,
+      "condition": null,
+      "actionCalls": 0,
+      "counter": {
+        "before": {
+          "source": "counter-model",
+          "value": 0,
+          "atMs": 0,
+          "reason": null
+        },
+        "expected": null,
+        "after": {
+          "source": "counter-model",
+          "value": 0,
+          "atMs": 150,
+          "reason": null
+        },
+        "delta": 0,
+        "matches": null
+      },
+      "display": {
+        "source": "display-model",
+        "value": 0,
+        "atMs": 250,
+        "reason": null,
+        "matchesCounter": true
+      },
+      "feedback": {
+        "source": "button-model",
+        "pressed": false,
+        "backToReady": false
+      },
+      "restore": {
+        "attempted": false,
+        "reason": null,
+        "finalModelValue": 0
+      },
+      "firstDeviation": "denied",
+      "retries": 0
+    },
+    {
+      "id": "W17",
+      "operation": "increment",
+      "source": "simulation",
+      "windowMs": 1000,
+      "allowed": true,
+      "condition": null,
+      "actionCalls": 1,
+      "counter": {
+        "before": {
+          "source": "counter-model",
+          "value": 0,
+          "atMs": 0,
+          "reason": null
+        },
+        "expected": 1,
+        "after": {
+          "source": "counter-model",
+          "value": 1,
+          "atMs": 150,
+          "reason": null
+        },
+        "delta": 1,
+        "matches": true
+      },
+      "display": {
+        "source": "display-model",
+        "value": 1,
+        "atMs": 250,
+        "reason": null,
+        "matchesCounter": true
+      },
+      "feedback": {
+        "source": "button-model",
+        "pressed": true,
+        "backToReady": true
+      },
+      "restore": {
+        "attempted": false,
+        "reason": "user-change",
+        "finalModelValue": 2
+      },
+      "firstDeviation": "user-change",
+      "retries": 0
+    },
+    {
+      "id": "W18",
+      "operation": "increment",
+      "source": "simulation",
+      "windowMs": 1000,
+      "allowed": true,
+      "condition": null,
+      "actionCalls": 1,
+      "counter": {
+        "before": {
+          "source": "counter-model",
+          "value": 0,
+          "atMs": 0,
+          "reason": null
+        },
+        "expected": 1,
+        "after": {
+          "source": "counter-model",
+          "value": null,
+          "atMs": null,
+          "reason": "missing"
+        },
+        "delta": null,
+        "matches": null
+      },
+      "display": {
+        "source": "display-model",
+        "value": 1,
+        "atMs": 250,
+        "reason": null,
+        "matchesCounter": null
+      },
+      "feedback": {
+        "source": "button-model",
+        "pressed": true,
+        "backToReady": true
+      },
+      "restore": {
+        "attempted": false,
+        "reason": null,
+        "finalModelValue": 1
+      },
+      "firstDeviation": "counter-missing",
+      "retries": 0
+    },
+    {
+      "id": "W19",
+      "operation": "increment",
+      "source": "simulation",
+      "windowMs": 1000,
+      "allowed": true,
+      "condition": null,
+      "actionCalls": 1,
+      "counter": {
+        "before": {
+          "source": "counter-model",
+          "value": 0,
+          "atMs": 0,
+          "reason": null
+        },
+        "expected": 1,
+        "after": {
+          "source": "counter-model",
+          "value": 1,
+          "atMs": 150,
+          "reason": null
+        },
+        "delta": 1,
+        "matches": true
+      },
+      "display": {
+        "source": "display-model",
+        "value": 1,
+        "atMs": 250,
+        "reason": null,
+        "matchesCounter": true
+      },
+      "feedback": {
+        "source": "button-model",
+        "pressed": true,
+        "backToReady": true
+      },
+      "restore": {
+        "attempted": true,
+        "reason": "restore-failed",
+        "finalModelValue": 1
+      },
+      "firstDeviation": "restore-failed",
+      "retries": 0
+    },
+    {
+      "id": "W20",
+      "operation": "increment",
+      "source": "simulation",
+      "windowMs": 1000,
+      "allowed": true,
+      "condition": null,
+      "actionCalls": 1,
+      "counter": {
+        "before": {
+          "source": "counter-model",
+          "value": 0,
+          "atMs": 0,
+          "reason": null
+        },
+        "expected": 1,
+        "after": {
+          "source": "counter-model",
+          "value": 1,
+          "atMs": 150,
+          "reason": null
+        },
+        "delta": 1,
+        "matches": true
+      },
+      "display": {
+        "source": "display-model",
+        "value": 1,
+        "atMs": 250,
+        "reason": null,
+        "matchesCounter": true
+      },
+      "feedback": {
+        "source": "button-model",
+        "pressed": true,
+        "backToReady": true
+      },
+      "restore": {
+        "attempted": false,
+        "reason": "user-change",
+        "finalModelValue": 1
+      },
+      "firstDeviation": "user-change",
+      "retries": 0
+    },
+    {
+      "id": "W21",
+      "operation": "increment",
+      "source": "simulation",
+      "windowMs": 1000,
+      "allowed": true,
+      "condition": null,
+      "actionCalls": 1,
+      "counter": {
+        "before": {
+          "source": "counter-model",
+          "value": 0,
+          "atMs": 0,
+          "reason": null
+        },
+        "expected": 1,
+        "after": {
+          "source": "counter-model",
+          "value": null,
+          "atMs": 1001,
+          "reason": "late"
+        },
+        "delta": null,
+        "matches": null
+      },
+      "display": {
+        "source": "display-model",
+        "value": 1,
+        "atMs": 250,
+        "reason": null,
+        "matchesCounter": null
+      },
+      "feedback": {
+        "source": "button-model",
+        "pressed": true,
+        "backToReady": true
+      },
+      "restore": {
+        "attempted": false,
+        "reason": null,
+        "finalModelValue": 1
+      },
+      "firstDeviation": "counter-late",
+      "retries": 0
+    }
+  ]
+}

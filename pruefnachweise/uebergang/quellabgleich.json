@@ -1,0 +1,32 @@
+[
+  {
+    "quelle": "testbruecke/r002/bauen.cjs",
+    "ziel": "bauen.cjs",
+    "sha256": "4b5c35e746ba8444aac6ffa22ef15d64d85ca0d6045f4e019fbfdc32f103afe7"
+  },
+  {
+    "quelle": "testbruecke/r002/test.cjs",
+    "ziel": "test.cjs",
+    "sha256": "34e54e652a127638570061e23064da4dfdf9ddf8c5d9c2274caffe538d418ada"
+  },
+  {
+    "quelle": "testbruecke/r002/pruefen.cjs",
+    "ziel": "pruefen.cjs",
+    "sha256": "40288ca5873d3dd88fd23cb379ba5b41c56826a1fd360b6b888bd15059bf4944"
+  },
+  {
+    "quelle": "testbruecke/r002/simulation.cjs",
+    "ziel": "simulation.cjs",
+    "sha256": "9b89e7fc2f05aa9d4a745fee35f740c83124f35cfc1d50f731bae8d94843a71e"
+  },
+  {
+    "quelle": "testbruecke/r002/fxtest/core.cjs",
+    "ziel": "fxtest/core.cjs",
+    "sha256": "37e850389bbe6919a1df6916a0a58ed5e1dbdb8e18a55de77ce87a5ab0a57cae"
+  },
+  {
+    "quelle": "testbruecke/r002/fxtest/profiles.json",
+    "ziel": "fxtest/profiles.json",
+    "sha256": "32155f4d336d4c80fd24d71c3e5a99bbc77070a44815664794506c8c36bef10c"
+  }
+]

@@ -1,0 +1,94 @@
+{
+  "revision": "anzeige-r001",
+  "base": "53e4ea5",
+  "archives": {
+    ".tpp": {
+      "bytes": 1766,
+      "sha256": "7ed7b19eecec86120ed383f548e8ab50bfe5fdc2dd1b435630c63df25cd5444b",
+      "members": [
+        "fxhgvisual/entry.tp"
+      ]
+    },
+    ".tpz2": {
+      "bytes": 7960,
+      "sha256": "f153cb15c579fb3e41f58567065b86c611a63cf24b3575117d9aaa11899b6446",
+      "members": [
+        "version.json",
+        "data.json"
+      ]
+    }
+  },
+  "simulation": {
+    "tests": 7,
+    "regression": {
+      "hg01_02": 18,
+      "hg03_04": 6
+    },
+    "syntheticOnly": true,
+    "sequence": [
+      "Basis",
+      "Farbe",
+      "Basis",
+      "Symbol",
+      "Basis",
+      "Gruppe",
+      "Basis"
+    ],
+    "updatesPerStep": 1,
+    "groupTargets": 3,
+    "renderTimingMeasured": false
+  },
+  "preflight": {
+    "pages": 67,
+    "manifests": 10,
+    "collision": false,
+    "encryptedPagesAndValuesVerified": true,
+    "readOnly": {
+      "step": "inspect",
+      "windows": {
+        "sampleStart": "2026-12-16T19:24:25.183+00:00",
+        "phases": {
+          "before": {
+            "samples": 38,
+            "missing": 1,
+            "otherActive": 23,
+            "otherFocus": 23,
+            "maxGapMs": 32
+          },
+          "during": {
+            "samples": 21,
+            "missing": 0,
+            "otherActive": 21,
+            "otherFocus": 21,
+            "maxGapMs": 47
+          },
+          "after": {
+            "samples": 37,
+            "missing": 0,
+            "otherActive": 37,
+            "otherFocus": 37,
+            "maxGapMs": 32
+          }
+        },
+        "focusDeviationIntervals": 1,
+        "firstOtherFocusMs": 281,
+        "lastOtherFocusMs": 1891,
+        "durationMs": 1891,
+        "samples": 96,
+        "missing": 1,
+        "otherActive": 81,
+        "otherFocus": 81,
+        "maxGapMs": 47,
+        "stable": false
+      },
+      "result": {
+        "attempted": false,
+        "sent": false,
+        "before": {
+          "primary": "workbench",
+          "secondary": "lab"
+        }
+      }
+    }
+  }
+}

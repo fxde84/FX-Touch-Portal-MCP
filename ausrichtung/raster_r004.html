@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="de">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+<title>FX · Drehprobe 04</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;height:100vh;padding:3vmin;background:#0b1826;color:#edf6ff;
+  display:grid;grid-template-rows:auto 1fr;gap:3vmin;font:600 4vmin system-ui}
+header{display:flex;justify-content:space-between;align-items:center}
+b{color:#85edce;letter-spacing:.08em}
+header::after{content:"2 Spalten"}
+main{display:grid;grid-template:repeat(2,1fr)/repeat(2,1fr);gap:2vmin}
+@media (orientation:landscape){
+  header::after{content:"4 Spalten"}
+  main{grid-template:1fr/repeat(4,1fr)}
+}
+button{color:inherit;background:#193958;border:1px solid #335c80;border-radius:4vmin;
+  font:600 9vmin system-ui;touch-action:manipulation}
+button:active{color:#0b1826;background:#85edce}
+</style>
+<header><b>FX / WEB</b></header>
+<main><button>01</button><button>02</button><button>03</button><button>04</button></main>
+</html>

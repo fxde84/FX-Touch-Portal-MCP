@@ -1,0 +1,182 @@
+{
+  "test": "BG-L01",
+  "source": "simulation",
+  "browser": "model",
+  "phone": null,
+  "limits": {
+    "ready": 480000,
+    "run": 120000,
+    "answer": 6500,
+    "interval": 400
+  },
+  "rows": [
+    {
+      "name": "five-replies",
+      "source": "simulation",
+      "health": true,
+      "pings": 5,
+      "roundtrips": 5,
+      "keyboardSteps": 2,
+      "mouseTargets": 2,
+      "focus": "retained",
+      "completed": true,
+      "reason": null
+    },
+    {
+      "name": "window-blur",
+      "source": "simulation",
+      "health": true,
+      "pings": 1,
+      "roundtrips": 1,
+      "keyboardSteps": 0,
+      "mouseTargets": 0,
+      "focus": "lost",
+      "completed": false,
+      "reason": "focus-lost"
+    },
+    {
+      "name": "field-blur",
+      "source": "simulation",
+      "health": true,
+      "pings": 1,
+      "roundtrips": 1,
+      "keyboardSteps": 0,
+      "mouseTargets": 0,
+      "focus": "lost",
+      "completed": false,
+      "reason": "focus-lost"
+    },
+    {
+      "name": "hidden-tab",
+      "source": "simulation",
+      "health": true,
+      "pings": 1,
+      "roundtrips": 1,
+      "keyboardSteps": 0,
+      "mouseTargets": 0,
+      "focus": "lost",
+      "completed": false,
+      "reason": "focus-lost"
+    },
+    {
+      "name": "other-field",
+      "source": "simulation",
+      "health": true,
+      "pings": 1,
+      "roundtrips": 1,
+      "keyboardSteps": 0,
+      "mouseTargets": 0,
+      "focus": "lost",
+      "completed": false,
+      "reason": "focus-lost"
+    },
+    {
+      "name": "no-focus",
+      "source": "simulation",
+      "health": true,
+      "pings": 1,
+      "roundtrips": 1,
+      "keyboardSteps": 0,
+      "mouseTargets": 0,
+      "focus": "lost",
+      "completed": false,
+      "reason": "focus-lost"
+    },
+    {
+      "name": "leave-page",
+      "source": "simulation",
+      "health": true,
+      "pings": 1,
+      "roundtrips": 1,
+      "keyboardSteps": 0,
+      "mouseTargets": 0,
+      "focus": "lost",
+      "completed": false,
+      "reason": "focus-lost"
+    },
+    {
+      "name": "stop",
+      "source": "simulation",
+      "health": true,
+      "pings": 1,
+      "roundtrips": 1,
+      "keyboardSteps": 0,
+      "mouseTargets": 0,
+      "focus": null,
+      "completed": false,
+      "reason": "cancelled"
+    },
+    {
+      "name": "wrong-health",
+      "source": "simulation",
+      "health": false,
+      "pings": 0,
+      "roundtrips": 0,
+      "keyboardSteps": 0,
+      "mouseTargets": 0,
+      "focus": null,
+      "completed": false,
+      "reason": "health"
+    },
+    {
+      "name": "changed-session",
+      "source": "simulation",
+      "health": false,
+      "pings": 0,
+      "roundtrips": 0,
+      "keyboardSteps": 0,
+      "mouseTargets": 0,
+      "focus": null,
+      "completed": false,
+      "reason": "unavailable"
+    },
+    {
+      "name": "stale",
+      "source": "simulation",
+      "health": true,
+      "pings": 1,
+      "roundtrips": 0,
+      "keyboardSteps": 0,
+      "mouseTargets": 0,
+      "focus": null,
+      "completed": false,
+      "reason": "ping"
+    },
+    {
+      "name": "lost-reply",
+      "source": "simulation",
+      "health": true,
+      "pings": 1,
+      "roundtrips": 0,
+      "keyboardSteps": 0,
+      "mouseTargets": 0,
+      "focus": null,
+      "completed": false,
+      "reason": "ping"
+    },
+    {
+      "name": "idle",
+      "source": "simulation",
+      "health": false,
+      "pings": 0,
+      "roundtrips": 0,
+      "keyboardSteps": 0,
+      "mouseTargets": 0,
+      "focus": null,
+      "completed": false,
+      "reason": "expired"
+    },
+    {
+      "name": "too-slow",
+      "source": "simulation",
+      "health": true,
+      "pings": 1,
+      "roundtrips": 1,
+      "keyboardSteps": 0,
+      "mouseTargets": 0,
+      "focus": null,
+      "completed": false,
+      "reason": "expired"
+    }
+  ]
+}

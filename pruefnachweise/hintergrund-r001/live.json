@@ -1,0 +1,130 @@
+{
+  "test": "BG-L01",
+  "date": "2026-12-15",
+  "branch": "funktion/hintergrundprobe",
+  "base": "068fa7b",
+  "tools": "b1b35b4",
+  "environment": {
+    "windows": "reguläre Touch-Portal-Installation",
+    "bridge": "r002",
+    "manifest": 2,
+    "api": 10,
+    "node": "24.22.1",
+    "python": "3.12.14",
+    "profiles": [
+      "health",
+      "ping"
+    ],
+    "event": "FX Rundlauf",
+    "replyAction": "Rundlauf melden",
+    "mcpLive": false,
+    "desktopInputAutomation": false,
+    "installationChanged": false
+  },
+  "offline": {
+    "browserModelAndTransport": 14,
+    "directSeries": 5,
+    "focusModel": 6,
+    "rejectedStarts": 10,
+    "pcCheck": "passed",
+    "enduranceRunRepeated": false
+  },
+  "browser": {
+    "technical": {
+      "source": "r002",
+      "startedAt": null,
+      "health": false,
+      "pings": 0,
+      "roundtrips": 0,
+      "keyboardSteps": 0,
+      "mouseTargets": 0,
+      "focus": null,
+      "completed": false,
+      "reason": "expired"
+    },
+    "reportedByFlo": {
+      "displayedReplies": 5,
+      "fieldFocusRetained": true,
+      "spaceAndMouseNormal": true,
+      "iphonePageUnchanged": true
+    },
+    "verdict": "Nicht zuordenbar. Kein Start am Listener, keine belegte Abfrage. Ursache offen."
+  },
+  "direct": {
+    "windows": {
+      "sampleStart": "2026-12-15T18:54:46.116+00:00",
+      "durationMs": 20141,
+      "samples": 991,
+      "missing": 0,
+      "otherActive": 0,
+      "otherFocus": 0,
+      "maxGapMs": 47,
+      "stable": true
+    },
+    "series": {
+      "source": "r002",
+      "startedAt": "2026-12-15T18:54:46.166Z",
+      "health": true,
+      "pings": 5,
+      "roundtrips": 5,
+      "repliesMs": [
+        8,
+        5028,
+        10042,
+        15053,
+        20059
+      ],
+      "completed": true,
+      "reason": null
+    },
+    "policy": {
+      "preparationSeconds": 10,
+      "pauseAfterReplyMs": 5000,
+      "answerLimitMs": 6500,
+      "processLimitSeconds": 65,
+      "samplePauseMs": 20,
+      "maxAllowedGapMs": 100
+    },
+    "touchPortalConnectedDevices": {
+      "before": 1,
+      "after": 1
+    },
+    "reportedByFlo": {
+      "pc": "Tippen, Schreibmarke mit der Maus versetzen und Weitertippen funktionierten.",
+      "iphone": "Die sichtbare Seite blieb unverändert."
+    },
+    "verdict": "Bestanden für den direkt gemessenen Rundlauf mit paralleler Bedienung."
+  },
+  "inventory": {
+    "method": "SHA-256",
+    "baseline": {
+      "time": "2026-12-15 19:40:11 +01:00",
+      "pages": 25
+    },
+    "beforeDirect": {
+      "time": "2026-12-15 19:54:00 +01:00",
+      "pages": 25,
+      "originalPagesUnchanged": 25,
+      "valuesUnchanged": true,
+      "eventsUnchanged": true,
+      "flowsUnchanged": true
+    },
+    "afterDirect": {
+      "time": "2026-12-15 19:55:20 +01:00",
+      "pages": 25,
+      "originalPagesUnchanged": 25,
+      "valuesUnchanged": true,
+      "eventsUnchanged": true,
+      "flowsUnchanged": true
+    },
+    "sameManifests": true,
+    "pluginCountBefore": 7,
+    "pluginCountAfter": 7,
+    "r002Unchanged": true
+  },
+  "limits": [
+    "Stichproben des aktiven Fensters und des Fokusfensters. Sehr kurze Wechsel und Änderungen innerhalb eines Fensters können unentdeckt bleiben.",
+    "Tastatur, Maus und iPhone per Rückmeldung. Keine Aufzeichnung der Eingaben und keine technische Gerätebestätigung.",
+    "Kein Live-MCP, kein Dauerbetrieb, kein Tablet- oder Mehrgeräteversuch und keine weitere Zielanwendung."
+  ]
+}

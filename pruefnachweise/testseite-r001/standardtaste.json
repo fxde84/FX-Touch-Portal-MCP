@@ -1,0 +1,29 @@
+{
+  "revision": "standardtaste-r001",
+  "archive": "FX-Standardtaste-r001.tpz2",
+  "sha256": "903d3467266b92e4a23c13c03661d5cd6ec2b4edc8c6ccc698fd65a00db7bc86",
+  "bytes": 2814,
+  "contrast": {
+    "Gedr\u00fcckt": {
+      "text": 4.95,
+      "tile": 3.61
+    },
+    "Tippen": {
+      "text": 5.51,
+      "tile": 3.25
+    }
+  },
+  "designMs": 350,
+  "rejected": [
+    "surface",
+    "label",
+    "timer",
+    "background",
+    "count",
+    "extra",
+    "contrast"
+  ],
+  "navigationRowsPreserved": true,
+  "live": null,
+  "phone": null
+}

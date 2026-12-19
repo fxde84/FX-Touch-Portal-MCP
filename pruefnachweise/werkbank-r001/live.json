@@ -1,0 +1,402 @@
+{
+  "revision": "werkbank-r001",
+  "setup": {
+    "foregroundByUser": true,
+    "manifestVerified": true,
+    "pageIdReassigned": true,
+    "existing": {
+      "time": "2026-12-16T20:08:26.4251086+01:00",
+      "pages": 66,
+      "manifests": 9,
+      "same": {
+        "pages": true,
+        "plugins": true,
+        "values": true,
+        "events": true,
+        "flows": true,
+        "bridge": true,
+        "open": true,
+        "allPages": true,
+        "otherPlugins": true
+      }
+    },
+    "editor": "Zwei Tasten und Strich in der Mitte",
+    "iphone": "Werkbank · Bereit",
+    "tablet": "Sichtprobe",
+    "observations": [
+      {
+        "step": "inspect",
+        "windows": {
+          "sampleStart": "2026-12-16T19:08:30.811+00:00",
+          "phases": {
+            "before": {
+              "samples": 38,
+              "missing": 0,
+              "otherActive": 0,
+              "otherFocus": 0,
+              "maxGapMs": 32
+            },
+            "during": {
+              "samples": 22,
+              "missing": 0,
+              "otherActive": 0,
+              "otherFocus": 0,
+              "maxGapMs": 47
+            },
+            "after": {
+              "samples": 37,
+              "missing": 0,
+              "otherActive": 0,
+              "otherFocus": 0,
+              "maxGapMs": 32
+            }
+          },
+          "focusDeviationIntervals": 0,
+          "firstOtherFocusMs": null,
+          "lastOtherFocusMs": null,
+          "durationMs": 1922,
+          "samples": 97,
+          "missing": 0,
+          "otherActive": 0,
+          "otherFocus": 0,
+          "maxGapMs": 47,
+          "stable": true
+        },
+        "result": {
+          "attempted": false,
+          "sent": false,
+          "before": {
+            "primary": "main",
+            "secondary": "lab"
+          }
+        }
+      },
+      {
+        "step": "inspect",
+        "windows": {
+          "sampleStart": "2026-12-16T19:10:13.016+00:00",
+          "phases": {
+            "before": {
+              "samples": 38,
+              "missing": 0,
+              "otherActive": 0,
+              "otherFocus": 0,
+              "maxGapMs": 32
+            },
+            "during": {
+              "samples": 21,
+              "missing": 0,
+              "otherActive": 0,
+              "otherFocus": 0,
+              "maxGapMs": 47
+            },
+            "after": {
+              "samples": 37,
+              "missing": 0,
+              "otherActive": 0,
+              "otherFocus": 0,
+              "maxGapMs": 32
+            }
+          },
+          "focusDeviationIntervals": 0,
+          "firstOtherFocusMs": null,
+          "lastOtherFocusMs": null,
+          "durationMs": 1891,
+          "samples": 96,
+          "missing": 0,
+          "otherActive": 0,
+          "otherFocus": 0,
+          "maxGapMs": 47,
+          "stable": true
+        },
+        "result": {
+          "attempted": false,
+          "sent": false,
+          "before": {
+            "primary": "workbench",
+            "secondary": "lab"
+          }
+        }
+      }
+    ]
+  },
+  "stateUpdates": [
+    {
+      "round": 1,
+      "measurement": {
+        "step": "change",
+        "windows": {
+          "sampleStart": "2026-12-16T19:10:46.155+00:00",
+          "phases": {
+            "before": {
+              "samples": 38,
+              "missing": 0,
+              "otherActive": 0,
+              "otherFocus": 0,
+              "maxGapMs": 32
+            },
+            "during": {
+              "samples": 105,
+              "missing": 0,
+              "otherActive": 7,
+              "otherFocus": 7,
+              "maxGapMs": 47
+            },
+            "after": {
+              "samples": 37,
+              "missing": 0,
+              "otherActive": 37,
+              "otherFocus": 37,
+              "maxGapMs": 32
+            }
+          },
+          "focusDeviationIntervals": 1,
+          "firstOtherFocusMs": 2734,
+          "lastOtherFocusMs": 3609,
+          "durationMs": 3609,
+          "samples": 180,
+          "missing": 0,
+          "otherActive": 44,
+          "otherFocus": 44,
+          "maxGapMs": 47,
+          "stable": false
+        },
+        "result": {
+          "attempted": true,
+          "sent": true,
+          "before": {
+            "primary": "workbench",
+            "secondary": "lab"
+          },
+          "after": {
+            "primary": "workbench",
+            "secondary": "lab"
+          }
+        }
+      },
+      "user": {
+        "iphone": "Hallo",
+        "tablet": "Sichtprobe",
+        "pc": "bewusster Fensterwechsel"
+      }
+    },
+    {
+      "round": 1,
+      "measurement": {
+        "step": "reset",
+        "windows": {
+          "sampleStart": "2026-12-16T19:11:45.916+00:00",
+          "phases": {
+            "before": {
+              "samples": 38,
+              "missing": 0,
+              "otherActive": 0,
+              "otherFocus": 0,
+              "maxGapMs": 32
+            },
+            "during": {
+              "samples": 106,
+              "missing": 0,
+              "otherActive": 56,
+              "otherFocus": 56,
+              "maxGapMs": 47
+            },
+            "after": {
+              "samples": 37,
+              "missing": 1,
+              "otherActive": 36,
+              "otherFocus": 36,
+              "maxGapMs": 32
+            }
+          },
+          "focusDeviationIntervals": 1,
+          "firstOtherFocusMs": 1750,
+          "lastOtherFocusMs": 3625,
+          "durationMs": 3625,
+          "samples": 181,
+          "missing": 1,
+          "otherActive": 92,
+          "otherFocus": 92,
+          "maxGapMs": 47,
+          "stable": false
+        },
+        "result": {
+          "attempted": true,
+          "sent": true,
+          "before": {
+            "primary": "workbench",
+            "secondary": "lab"
+          },
+          "after": {
+            "primary": "workbench",
+            "secondary": "lab"
+          }
+        }
+      },
+      "user": {
+        "iphone": "Bereit",
+        "tablet": "Sichtprobe",
+        "pc": "bewusster Fensterwechsel"
+      }
+    },
+    {
+      "round": 2,
+      "measurement": {
+        "step": "change",
+        "windows": {
+          "sampleStart": "2026-12-16T19:13:39.165+00:00",
+          "phases": {
+            "before": {
+              "samples": 38,
+              "missing": 0,
+              "otherActive": 0,
+              "otherFocus": 0,
+              "maxGapMs": 32
+            },
+            "during": {
+              "samples": 107,
+              "missing": 0,
+              "otherActive": 0,
+              "otherFocus": 0,
+              "maxGapMs": 47
+            },
+            "after": {
+              "samples": 37,
+              "missing": 0,
+              "otherActive": 0,
+              "otherFocus": 0,
+              "maxGapMs": 32
+            }
+          },
+          "focusDeviationIntervals": 0,
+          "firstOtherFocusMs": null,
+          "lastOtherFocusMs": null,
+          "durationMs": 3641,
+          "samples": 182,
+          "missing": 0,
+          "otherActive": 0,
+          "otherFocus": 0,
+          "maxGapMs": 47,
+          "stable": true
+        },
+        "result": {
+          "attempted": true,
+          "sent": true,
+          "before": {
+            "primary": "workbench",
+            "secondary": "lab"
+          },
+          "after": {
+            "primary": "workbench",
+            "secondary": "lab"
+          }
+        }
+      },
+      "user": {
+        "iphone": "Hallo",
+        "tablet": "Sichtprobe",
+        "pc": "ungestört"
+      }
+    },
+    {
+      "round": 2,
+      "measurement": {
+        "step": "reset",
+        "windows": {
+          "sampleStart": "2026-12-16T19:14:23.559+00:00",
+          "phases": {
+            "before": {
+              "samples": 38,
+              "missing": 0,
+              "otherActive": 0,
+              "otherFocus": 0,
+              "maxGapMs": 32
+            },
+            "during": {
+              "samples": 106,
+              "missing": 0,
+              "otherActive": 0,
+              "otherFocus": 0,
+              "maxGapMs": 32
+            },
+            "after": {
+              "samples": 37,
+              "missing": 0,
+              "otherActive": 0,
+              "otherFocus": 0,
+              "maxGapMs": 32
+            }
+          },
+          "focusDeviationIntervals": 0,
+          "firstOtherFocusMs": null,
+          "lastOtherFocusMs": null,
+          "durationMs": 3625,
+          "samples": 181,
+          "missing": 0,
+          "otherActive": 0,
+          "otherFocus": 0,
+          "maxGapMs": 32,
+          "stable": true
+        },
+        "result": {
+          "attempted": true,
+          "sent": true,
+          "before": {
+            "primary": "workbench",
+            "secondary": "lab"
+          },
+          "after": {
+            "primary": "workbench",
+            "secondary": "lab"
+          }
+        }
+      },
+      "user": {
+        "iphone": "Bereit",
+        "tablet": "Sichtprobe",
+        "pc": "ungestört"
+      }
+    }
+  ],
+  "unchangedSinceImport": {
+    "time": "2026-12-16T20:14:43.3520975+01:00",
+    "pages": 67,
+    "manifests": 10,
+    "addon": true,
+    "r002": [
+      true,
+      true,
+      true
+    ],
+    "same": {
+      "pages": true,
+      "plugins": true,
+      "values": true,
+      "events": true,
+      "flows": true,
+      "bridge": true,
+      "open": true,
+      "allPages": true,
+      "otherPlugins": true
+    }
+  },
+  "initialFiles": {
+    "time": "2026-12-16T20:14:44.1781740+01:00",
+    "pages": 66,
+    "manifests": 9,
+    "same": {
+      "pages": true,
+      "plugins": true,
+      "values": true,
+      "events": true,
+      "flows": true,
+      "bridge": true,
+      "open": true,
+      "allPages": true,
+      "otherPlugins": true
+    }
+  },
+  "retained": true,
+  "structuralLiveEdit": null,
+  "tabletText": null
+}

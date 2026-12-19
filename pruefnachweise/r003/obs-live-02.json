@@ -1,0 +1,57 @@
+{
+  "id": "OBS-L02",
+  "revision": "r003",
+  "code": "845fbdb",
+  "mode": "desktop-read-only",
+  "outcome": "blocked",
+  "obs": {
+    "version": "33.0.3",
+    "source": "OBSBasicStats",
+    "displayedField": "Stream",
+    "displayedValue": "Inaktiv",
+    "streamTime": "00:00:00",
+    "timerDisabled": true,
+    "observedFromUtc": "2026-12-15T01:01:04.410Z",
+    "observedUntilUtc": "2026-12-15T01:01:05.342Z"
+  },
+  "touchPortal": {
+    "version": "4.7 build 2",
+    "source": "desktop",
+    "observedFromUtc": "2026-12-15T01:01:04.357Z",
+    "observedUntilUtc": "2026-12-15T01:01:04.410Z",
+    "streamState": null,
+    "streamStateTimestamp": null,
+    "connectionCheck": {
+      "atUtc": "2026-12-15T00:58:41.0261732Z",
+      "localConnectionToOBS": true,
+      "provesStreamState": false
+    },
+    "configuration": {
+      "stateId": "STATE_ID_ON_OBS_STREAMING_STATE",
+      "conditions": [
+        "started",
+        "stopped"
+      ],
+      "pagesWithVisualRules": 2,
+      "buttonsWithVisualRules": 3,
+      "bridgeManifest": 2,
+      "bridgeApi": 10,
+      "bridgeProfiles": 5,
+      "obsReadProfile": false
+    }
+  },
+  "comparison": {
+    "expectedIfStable": "stopped",
+    "matches": null,
+    "firstMissing": "touch-portal-current-state",
+    "message": "Aktueller Wert und Aktualisierungszeit in Touch Portal nicht beobachtet."
+  },
+  "newWebSocketLogin": false,
+  "triggeredActions": 0,
+  "settingsChanged": false,
+  "tablet": {
+    "obsStatusObserved": false,
+    "currentPageHasDirectStreamBinding": false,
+    "pageChanged": false
+  }
+}

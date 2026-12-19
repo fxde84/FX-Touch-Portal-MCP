@@ -1,0 +1,93 @@
+{
+  "revision": "hg07-r001",
+  "base": "e8578e2",
+  "archives": {
+    ".tpp": {
+      "bytes": 1746,
+      "sha256": "7a2a61ad7a34f95ab1d4d19537c67de4b77c00d5d500f6f8809a1f4555589be7",
+      "members": [
+        "fxhgsolo/entry.tp"
+      ]
+    },
+    ".tpz2": {
+      "bytes": 7934,
+      "sha256": "9fc588361b68674bc662fa58c0a6d5fef5fa7af4e52b246f7c59f9c9c7c58f2a",
+      "members": [
+        "version.json",
+        "data.json"
+      ]
+    }
+  },
+  "tests": {
+    "hg07": 7,
+    "hg06": 6,
+    "hg05": 7,
+    "syntheticOnly": true,
+    "commonPageDeviceAddressing": false
+  },
+  "preflight": {
+    "pages": 68,
+    "manifests": 11,
+    "collisions": false,
+    "encryptedPagesAndValuesVerified": true,
+    "readOnly": {
+      "step": "inspect",
+      "windows": {
+        "sampleStart": "2026-12-16T21:11:21.925+00:00",
+        "phases": {
+          "before": {
+            "samples": 38,
+            "missing": 0,
+            "otherActive": 0,
+            "otherFocus": 0,
+            "maxGapMs": 32
+          },
+          "during": {
+            "samples": 23,
+            "missing": 0,
+            "otherActive": 0,
+            "otherFocus": 0,
+            "maxGapMs": 47
+          },
+          "after": {
+            "samples": 37,
+            "missing": 0,
+            "otherActive": 0,
+            "otherFocus": 0,
+            "maxGapMs": 32
+          }
+        },
+        "focusDeviationIntervals": 0,
+        "firstOtherFocusMs": null,
+        "lastOtherFocusMs": null,
+        "durationMs": 1938,
+        "samples": 98,
+        "missing": 0,
+        "otherActive": 0,
+        "otherFocus": 0,
+        "maxGapMs": 47,
+        "stable": true
+      },
+      "result": {
+        "attempted": false,
+        "sent": false,
+        "before": {
+          "primary": "display",
+          "secondary": "display"
+        }
+      },
+      "profile": "HG06"
+    }
+  },
+  "sequence": [
+    "phone reset",
+    "phone color",
+    "tablet icon",
+    "phone reset",
+    "tablet reset",
+    "tablet color",
+    "phone icon",
+    "tablet reset",
+    "phone reset"
+  ]
+}

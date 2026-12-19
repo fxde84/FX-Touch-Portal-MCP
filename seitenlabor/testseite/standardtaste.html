@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="de">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FX Seitenlabor · Standardtaste</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100svh;display:grid;place-items:center;background:#0b1826;color:#fff;
+     font:16px/1.5 "Segoe UI",system-ui,sans-serif}
+main{width:min(92vw,36rem);padding:2rem 1rem}
+header,footer{display:flex;align-items:center;justify-content:space-between;gap:1em}
+header{font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:.75rem;color:#97b6d2}
+header span:first-child{color:#55dfc8}
+h1{font-size:clamp(1.7rem,6.8vw,2.7rem);line-height:1.15;letter-spacing:-.03em;margin:1.15rem 0 .45rem}
+p{margin:0;color:#c1d2e3;max-width:29em}
+section{display:grid;place-items:center;padding:clamp(2rem,7vh,4rem) 0}
+button{color:white;background:#2766c7;border:0;border-radius:12%;width:min(52vw,13.4rem);aspect-ratio:1;
+       cursor:pointer;touch-action:manipulation;font:600 clamp(1.2rem,5vw,1.7rem) "Segoe UI",system-ui,sans-serif}
+button:focus-visible{outline:3px solid white;outline-offset:6px}
+button:active,button.down{background:#007f69}
+footer{padding-top:1rem;border-top:1px solid #33516b;color:#b9cee1;font-size:.92em}
+output{color:#fff;font-variant-numeric:tabular-nums}
+small{display:block;color:#9eb8cf;margin-top:1.6rem}
+</style>
+<main>
+<header><span>FX Seitenlabor</span><span>Vorschau · r001</span></header>
+<h1>Standardtaste</h1>
+<p>Tippe auf die blaue Fläche. Für 350 Millisekunden wechseln Farbe und Beschriftung.</p>
+<section><button type="button">Tippen</button></section>
+<footer><span>Lokale Tastendrücke</span><output aria-live="polite">0</output></footer>
+<small>Offline-Modell im Browser. Keine Verbindung zu Touch Portal. Beim Neuladen beginnt die Zählung wieder bei 0.</small>
+</main>
+<script>
+const button = document.querySelector("button");
+const count = document.querySelector("output");
+let timer;
+button.addEventListener("click", () => {
+  clearTimeout(timer);
+  count.value = String(Number(count.value) + 1);
+  button.classList.add("down");
+  button.textContent = "Gedrückt";
+  timer = setTimeout(() => {
+    button.classList.remove("down");
+    button.textContent = "Tippen";
+  }, 350);
+});
+</script>
+</html>

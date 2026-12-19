@@ -1,0 +1,281 @@
+{
+  "date": "2026-12-16",
+  "module": "hg-r001",
+  "code": "4855d9a",
+  "desktop": "Touch Portal 4.7 build 2",
+  "roles": {
+    "primary": "phone-portrait",
+    "secondary": "tablet-landscape"
+  },
+  "pages": {
+    "main": "(main)",
+    "lab": "FX Sichtprobe r001"
+  },
+  "setup": {
+    "foreground": true,
+    "controlledDevice": "secondary",
+    "eventsBefore": 5,
+    "eventsAdded": 2,
+    "actionsPerEvent": 1,
+    "invocationsAtSetup": [
+      0,
+      0
+    ],
+    "autoStart": false
+  },
+  "before": {
+    "primary": "main",
+    "secondary": "lab"
+  },
+  "HG01": [
+    {
+      "windows": {
+        "sampleStart": "2026-12-16T17:10:42.790+00:00",
+        "phases": {
+          "before": {
+            "samples": 38,
+            "missing": 0,
+            "otherActive": 0,
+            "otherFocus": 0,
+            "maxGapMs": 32
+          },
+          "during": {
+            "samples": 20,
+            "missing": 0,
+            "otherActive": 0,
+            "otherFocus": 0,
+            "maxGapMs": 47
+          },
+          "after": {
+            "samples": 37,
+            "missing": 0,
+            "otherActive": 0,
+            "otherFocus": 0,
+            "maxGapMs": 32
+          }
+        },
+        "focusDeviationIntervals": 0,
+        "firstOtherFocusMs": null,
+        "lastOtherFocusMs": null,
+        "durationMs": 1875,
+        "samples": 95,
+        "missing": 0,
+        "otherActive": 0,
+        "otherFocus": 0,
+        "maxGapMs": 47,
+        "stable": true
+      },
+      "result": {
+        "pages": {
+          "primary": "main",
+          "secondary": "lab"
+        },
+        "secondaryMatchesA1": true
+      }
+    },
+    {
+      "windows": {
+        "sampleStart": "2026-12-16T17:15:13.457+00:00",
+        "phases": {
+          "before": {
+            "samples": 38,
+            "missing": 0,
+            "otherActive": 0,
+            "otherFocus": 0,
+            "maxGapMs": 32
+          },
+          "during": {
+            "samples": 21,
+            "missing": 0,
+            "otherActive": 0,
+            "otherFocus": 0,
+            "maxGapMs": 47
+          },
+          "after": {
+            "samples": 37,
+            "missing": 0,
+            "otherActive": 0,
+            "otherFocus": 0,
+            "maxGapMs": 32
+          }
+        },
+        "focusDeviationIntervals": 0,
+        "firstOtherFocusMs": null,
+        "lastOtherFocusMs": null,
+        "durationMs": 1906,
+        "samples": 96,
+        "missing": 0,
+        "otherActive": 0,
+        "otherFocus": 0,
+        "maxGapMs": 47,
+        "stable": true
+      },
+      "result": {
+        "pages": {
+          "primary": "main",
+          "secondary": "lab"
+        },
+        "secondaryMatchesA1": true
+      }
+    }
+  ],
+  "HG02": [
+    {
+      "navigationTime": "18:17:45+01:00",
+      "windows": {
+        "sampleStart": "2026-12-16T17:17:43.835+00:00",
+        "phases": {
+          "before": {
+            "samples": 38,
+            "missing": 0,
+            "otherActive": 0,
+            "otherFocus": 0,
+            "maxGapMs": 32
+          },
+          "during": {
+            "samples": 94,
+            "missing": 0,
+            "otherActive": 0,
+            "otherFocus": 0,
+            "maxGapMs": 47
+          },
+          "after": {
+            "samples": 37,
+            "missing": 0,
+            "otherActive": 0,
+            "otherFocus": 0,
+            "maxGapMs": 32
+          }
+        },
+        "focusDeviationIntervals": 0,
+        "firstOtherFocusMs": null,
+        "lastOtherFocusMs": null,
+        "durationMs": 3390,
+        "samples": 169,
+        "missing": 0,
+        "otherActive": 0,
+        "otherFocus": 0,
+        "maxGapMs": 47,
+        "stable": true
+      },
+      "result": {
+        "attempted": true,
+        "broadcast": true,
+        "verified": true,
+        "before": {
+          "primary": "main",
+          "secondary": "lab"
+        },
+        "pageChange": {
+          "hasDevice": true,
+          "matchesSecondary": true,
+          "source": "lab",
+          "target": "main"
+        },
+        "after": {
+          "primary": "main",
+          "secondary": "main"
+        }
+      },
+      "observed": {
+        "primary": "main",
+        "secondary": "main"
+      }
+    },
+    {
+      "navigationTime": "18:18:52+01:00",
+      "windows": {
+        "sampleStart": "2026-12-16T17:18:51.166+00:00",
+        "phases": {
+          "before": {
+            "samples": 38,
+            "missing": 0,
+            "otherActive": 0,
+            "otherFocus": 0,
+            "maxGapMs": 32
+          },
+          "during": {
+            "samples": 95,
+            "missing": 0,
+            "otherActive": 0,
+            "otherFocus": 0,
+            "maxGapMs": 47
+          },
+          "after": {
+            "samples": 37,
+            "missing": 0,
+            "otherActive": 0,
+            "otherFocus": 0,
+            "maxGapMs": 32
+          }
+        },
+        "focusDeviationIntervals": 0,
+        "firstOtherFocusMs": null,
+        "lastOtherFocusMs": null,
+        "durationMs": 3391,
+        "samples": 170,
+        "missing": 0,
+        "otherActive": 0,
+        "otherFocus": 0,
+        "maxGapMs": 47,
+        "stable": true
+      },
+      "result": {
+        "attempted": true,
+        "broadcast": true,
+        "verified": true,
+        "before": {
+          "primary": "main",
+          "secondary": "main"
+        },
+        "pageChange": {
+          "hasDevice": true,
+          "matchesSecondary": true,
+          "source": "main",
+          "target": "lab"
+        },
+        "after": {
+          "primary": "main",
+          "secondary": "lab"
+        }
+      },
+      "observed": {
+        "primary": "main",
+        "secondary": "lab"
+      }
+    }
+  ],
+  "focus": {
+    "samples": 530,
+    "changed": 0,
+    "missing": 0,
+    "maxGapMs": 47
+  },
+  "checks": {
+    "pagesUnchanged": 54,
+    "otherManifestsUnchanged": 7,
+    "bridgeFilesUnchanged": 3,
+    "valuesUnchanged": true,
+    "flowsUnchanged": true,
+    "eventsChangedOnSetup": true,
+    "reviewDigestStableAfterSwitches": true,
+    "openWorkFilesUnchanged": 10
+  },
+  "r002": {
+    "originalHostAfterSetup": {
+      "series1": "limit",
+      "series2": "bridge-offline"
+    },
+    "independentHealth": {
+      "paired": true
+    },
+    "freshStdio": {
+      "paired": true,
+      "valid": true,
+      "receivedAt": "2026-12-16T17:19:27.086Z",
+      "roundtrip": "untested"
+    }
+  },
+  "parallelUse": false,
+  "inputDuringSwitch": "untested"
+}

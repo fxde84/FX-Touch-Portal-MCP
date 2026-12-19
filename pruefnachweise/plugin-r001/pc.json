@@ -1,0 +1,52 @@
+{
+  "source": "archive-and-simulation",
+  "live": false,
+  "phone": null,
+  "runtime": {
+    "node": "v24.22.1",
+    "python": "3.12.14"
+  },
+  "r002Matches": true,
+  "r003Matches": true,
+  "tests": {
+    "tests": 35,
+    "pass": 35,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "main": {
+    "matchesR004": true,
+    "cases": 24,
+    "tools": 5
+  },
+  "editor": {
+    "navigation": 25,
+    "values": 21,
+    "hold": 24,
+    "callsPerClient": 83
+  },
+  "archives": {
+    "tpz2": 3,
+    "controls": 26,
+    "inventoryControls": 27
+  },
+  "ping": {
+    "r002": {
+      "passed": 11,
+      "cases": 13
+    },
+    "r003": {
+      "passed": 13,
+      "cases": 13
+    }
+  },
+  "poll": {
+    "processes": 7,
+    "calls": 10,
+    "passed": true
+  },
+  "cleanup": true,
+  "longRun": "separate"
+}

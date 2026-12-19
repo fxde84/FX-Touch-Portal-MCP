@@ -1,0 +1,461 @@
+{
+  "revision": "hg09-r001",
+  "afterImport": {
+    "pages": 70,
+    "manifests": 12,
+    "oldStockUnchanged": true,
+    "fieldsMatch": true,
+    "leftControlType": 3,
+    "startUriBytes": 1126,
+    "startUriMatches": true,
+    "actions": 0,
+    "events": 0,
+    "readOnly": {
+      "profile": "HG09",
+      "step": "inspect",
+      "windows": {
+        "sampleStart": "2026-12-16T22:25:58.264+00:00",
+        "phases": {
+          "before": {
+            "samples": 38,
+            "missing": 0,
+            "otherActive": 0,
+            "otherFocus": 0,
+            "maxGapMs": 32
+          },
+          "during": {
+            "samples": 22,
+            "missing": 0,
+            "otherActive": 0,
+            "otherFocus": 0,
+            "maxGapMs": 47
+          },
+          "after": {
+            "samples": 37,
+            "missing": 0,
+            "otherActive": 0,
+            "otherFocus": 0,
+            "maxGapMs": 32
+          }
+        },
+        "focusDeviationIntervals": 0,
+        "firstOtherFocusMs": null,
+        "lastOtherFocusMs": null,
+        "durationMs": 1922,
+        "samples": 97,
+        "missing": 0,
+        "otherActive": 0,
+        "otherFocus": 0,
+        "maxGapMs": 47,
+        "stable": true
+      },
+      "result": {
+        "primary": "web",
+        "secondary": "solo"
+      }
+    },
+    "editor": "Nur HG09 rechts sichtbar",
+    "iPhone": "Nur HG09 rechts sichtbar",
+    "C10": "Vorherige Seite"
+  },
+  "editorTypeBeforeCorrection": "Dial",
+  "initialImportTestedWebView": false,
+  "updatesSent": 0,
+  "corrected": {
+    "controlType": 6,
+    "startUriMatches": true,
+    "otherGivenFieldsMatch": true,
+    "manualEdit": true,
+    "archive": "r002",
+    "reimported": false,
+    "archiveBytes": 3407,
+    "sha256": "cac395c080d00827e363f6c7cd0e6f45a1cea7e015252f9aab81c06a8d591b39",
+    "iPhone": "Blaue Fläche ohne Buchstaben oder Ring",
+    "readOnly": {
+      "profile": "HG09",
+      "step": "inspect",
+      "windows": {
+        "sampleStart": "2026-12-16T22:29:33.799+00:00",
+        "phases": {
+          "before": {
+            "samples": 38,
+            "missing": 0,
+            "otherActive": 0,
+            "otherFocus": 0,
+            "maxGapMs": 32
+          },
+          "during": {
+            "samples": 22,
+            "missing": 0,
+            "otherActive": 6,
+            "otherFocus": 6,
+            "maxGapMs": 47
+          },
+          "after": {
+            "samples": 37,
+            "missing": 0,
+            "otherActive": 37,
+            "otherFocus": 37,
+            "maxGapMs": 32
+          }
+        },
+        "focusDeviationIntervals": 1,
+        "firstOtherFocusMs": 1063,
+        "lastOtherFocusMs": 1922,
+        "durationMs": 1922,
+        "samples": 97,
+        "missing": 0,
+        "otherActive": 43,
+        "otherFocus": 43,
+        "maxGapMs": 47,
+        "stable": false
+      },
+      "result": {
+        "primary": "web",
+        "secondary": "solo"
+      }
+    }
+  },
+  "bothOnWeb": {
+    "profile": "HG09",
+    "step": "inspect",
+    "windows": {
+      "sampleStart": "2026-12-16T22:30:26.479+00:00",
+      "phases": {
+        "before": {
+          "samples": 38,
+          "missing": 0,
+          "otherActive": 0,
+          "otherFocus": 0,
+          "maxGapMs": 32
+        },
+        "during": {
+          "samples": 22,
+          "missing": 0,
+          "otherActive": 0,
+          "otherFocus": 0,
+          "maxGapMs": 31
+        },
+        "after": {
+          "samples": 37,
+          "missing": 0,
+          "otherActive": 0,
+          "otherFocus": 0,
+          "maxGapMs": 32
+        }
+      },
+      "focusDeviationIntervals": 0,
+      "firstOtherFocusMs": null,
+      "lastOtherFocusMs": null,
+      "durationMs": 1906,
+      "samples": 97,
+      "missing": 0,
+      "otherActive": 0,
+      "otherFocus": 0,
+      "maxGapMs": 32,
+      "stable": true
+    },
+    "result": {
+      "primary": "web",
+      "secondary": "web"
+    }
+  },
+  "focusAfterEdit": "Eigener Fensterwechsel, keine Störung",
+  "afterQr": {
+    "iPhone": "Linkes Feld leer",
+    "C10": "Buchstabe, Ring und HG09"
+  },
+  "afterEditorSelection": {
+    "profile": "HG09",
+    "step": "inspect",
+    "windows": {
+      "sampleStart": "2026-12-16T22:33:15.537+00:00",
+      "phases": {
+        "before": {
+          "samples": 38,
+          "missing": 0,
+          "otherActive": 0,
+          "otherFocus": 0,
+          "maxGapMs": 32
+        },
+        "during": {
+          "samples": 22,
+          "missing": 0,
+          "otherActive": 0,
+          "otherFocus": 0,
+          "maxGapMs": 32
+        },
+        "after": {
+          "samples": 37,
+          "missing": 0,
+          "otherActive": 0,
+          "otherFocus": 0,
+          "maxGapMs": 32
+        }
+      },
+      "focusDeviationIntervals": 0,
+      "firstOtherFocusMs": null,
+      "lastOtherFocusMs": null,
+      "durationMs": 1922,
+      "samples": 97,
+      "missing": 0,
+      "otherActive": 0,
+      "otherFocus": 0,
+      "maxGapMs": 32,
+      "stable": true
+    },
+    "result": {
+      "primary": "web",
+      "secondary": "web"
+    }
+  },
+  "afterIPhoneQrToA": {
+    "profile": "HG09",
+    "step": "inspect",
+    "windows": {
+      "sampleStart": "2026-12-16T22:35:11.862+00:00",
+      "phases": {
+        "before": {
+          "samples": 38,
+          "missing": 0,
+          "otherActive": 0,
+          "otherFocus": 0,
+          "maxGapMs": 32
+        },
+        "during": {
+          "samples": 22,
+          "missing": 0,
+          "otherActive": 0,
+          "otherFocus": 0,
+          "maxGapMs": 32
+        },
+        "after": {
+          "samples": 37,
+          "missing": 0,
+          "otherActive": 0,
+          "otherFocus": 0,
+          "maxGapMs": 32
+        }
+      },
+      "focusDeviationIntervals": 0,
+      "firstOtherFocusMs": null,
+      "lastOtherFocusMs": null,
+      "durationMs": 1922,
+      "samples": 97,
+      "missing": 0,
+      "otherActive": 0,
+      "otherFocus": 0,
+      "maxGapMs": 32,
+      "stable": true
+    },
+    "result": {
+      "primary": "solo",
+      "secondary": "web"
+    }
+  },
+  "afterQrReturnAttempt": [
+    {
+      "profile": "HG09",
+      "step": "inspect",
+      "windows": {
+        "sampleStart": "2026-12-16T22:37:07.549+00:00",
+        "phases": {
+          "before": {
+            "samples": 38,
+            "missing": 0,
+            "otherActive": 0,
+            "otherFocus": 0,
+            "maxGapMs": 32
+          },
+          "during": {
+            "samples": 22,
+            "missing": 0,
+            "otherActive": 0,
+            "otherFocus": 0,
+            "maxGapMs": 32
+          },
+          "after": {
+            "samples": 37,
+            "missing": 0,
+            "otherActive": 0,
+            "otherFocus": 0,
+            "maxGapMs": 32
+          }
+        },
+        "focusDeviationIntervals": 0,
+        "firstOtherFocusMs": null,
+        "lastOtherFocusMs": null,
+        "durationMs": 1922,
+        "samples": 97,
+        "missing": 0,
+        "otherActive": 0,
+        "otherFocus": 0,
+        "maxGapMs": 32,
+        "stable": true
+      },
+      "result": {
+        "primary": "solo",
+        "secondary": "web"
+      }
+    },
+    {
+      "profile": "HG09",
+      "step": "inspect",
+      "windows": {
+        "sampleStart": "2026-12-16T22:38:57.735+00:00",
+        "phases": {
+          "before": {
+            "samples": 38,
+            "missing": 0,
+            "otherActive": 0,
+            "otherFocus": 0,
+            "maxGapMs": 32
+          },
+          "during": {
+            "samples": 21,
+            "missing": 0,
+            "otherActive": 0,
+            "otherFocus": 0,
+            "maxGapMs": 47
+          },
+          "after": {
+            "samples": 37,
+            "missing": 0,
+            "otherActive": 0,
+            "otherFocus": 0,
+            "maxGapMs": 32
+          }
+        },
+        "focusDeviationIntervals": 0,
+        "firstOtherFocusMs": null,
+        "lastOtherFocusMs": null,
+        "durationMs": 1906,
+        "samples": 96,
+        "missing": 0,
+        "otherActive": 0,
+        "otherFocus": 0,
+        "maxGapMs": 47,
+        "stable": true
+      },
+      "result": {
+        "primary": "solo",
+        "secondary": "web"
+      }
+    }
+  ],
+  "iPhoneAfterQrReturnAttempt": "Farbe, Ring, Ring auf Blau",
+  "afterEditorReturn": {
+    "profile": "HG09",
+    "step": "inspect",
+    "windows": {
+      "sampleStart": "2026-12-16T22:40:25.760+00:00",
+      "phases": {
+        "before": {
+          "samples": 38,
+          "missing": 0,
+          "otherActive": 0,
+          "otherFocus": 0,
+          "maxGapMs": 32
+        },
+        "during": {
+          "samples": 21,
+          "missing": 0,
+          "otherActive": 0,
+          "otherFocus": 0,
+          "maxGapMs": 32
+        },
+        "after": {
+          "samples": 37,
+          "missing": 0,
+          "otherActive": 0,
+          "otherFocus": 0,
+          "maxGapMs": 32
+        }
+      },
+      "focusDeviationIntervals": 0,
+      "firstOtherFocusMs": null,
+      "lastOtherFocusMs": null,
+      "durationMs": 1891,
+      "samples": 96,
+      "missing": 0,
+      "otherActive": 0,
+      "otherFocus": 0,
+      "maxGapMs": 32,
+      "stable": true
+    },
+    "result": {
+      "primary": "web",
+      "secondary": "web"
+    }
+  },
+  "iPhoneAfterEditorReturn": "HG09 rechts, links leer",
+  "shortProbe": {
+    "uriLength": 54,
+    "expected": "OK auf Orange",
+    "desktopChromeOffline": true
+  },
+  "beforeShortConfirmed": {
+    "readOnly": {
+      "profile": "HG09",
+      "step": "inspect",
+      "windows": {
+        "sampleStart": "2026-12-16T22:41:43.411+00:00",
+        "phases": {
+          "before": {
+            "samples": 38,
+            "missing": 0,
+            "otherActive": 0,
+            "otherFocus": 0,
+            "maxGapMs": 32
+          },
+          "during": {
+            "samples": 21,
+            "missing": 0,
+            "otherActive": 0,
+            "otherFocus": 0,
+            "maxGapMs": 47
+          },
+          "after": {
+            "samples": 37,
+            "missing": 0,
+            "otherActive": 0,
+            "otherFocus": 0,
+            "maxGapMs": 32
+          }
+        },
+        "focusDeviationIntervals": 0,
+        "firstOtherFocusMs": null,
+        "lastOtherFocusMs": null,
+        "durationMs": 1906,
+        "samples": 96,
+        "missing": 0,
+        "otherActive": 0,
+        "otherFocus": 0,
+        "maxGapMs": 47,
+        "stable": true
+      },
+      "result": {
+        "primary": "web",
+        "secondary": "web"
+      }
+    },
+    "storedUri": "original",
+    "shortMatches": false,
+    "iPhone": "leer",
+    "C10": "Buchstabe und Ring"
+  },
+  "beforeRetry": {
+    "editorConfirmedOriginal": true,
+    "storedUriLength": 1126,
+    "shortMatches": false,
+    "webViewType": 6
+  },
+  "storedCheck": {
+    "time": "2026-12-17T00:01:07+01:00",
+    "start": "base",
+    "pythonTests": 6,
+    "browserChecks": 14,
+    "shortProbeInChrome": true,
+    "requests": 0
+  }
+}

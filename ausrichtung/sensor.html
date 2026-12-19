@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="de">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>FX · Bildschirm</title>
+<style>
+body{margin:0;height:100vh;display:grid;place-items:center;background:#102338;color:#85edce;font:600 min(14vw,32vh) system-ui}
+</style>
+<output>Kein Skript</output>
+<script>
+const ausgabe = document.querySelector('output')
+const sensor = screen.orientation
+let zuletzt, anzahl = 0
+function messen() {
+  const typ = sensor && sensor.type
+  const wert = ['portrait-primary','portrait-secondary'].includes(typ) ? 'portrait' :
+    ['landscape-primary','landscape-secondary'].includes(typ) ? 'landscape' : 'unknown'
+  if (wert !== 'unknown') {
+    if (zuletzt && zuletzt !== wert) anzahl++
+    zuletzt = wert
+  }
+  ausgabe.dataset.screen = wert
+  ausgabe.textContent = wert === 'unknown' ? 'Unklar' : (wert === 'portrait' ? 'Hoch' : 'Quer') + ' · ' + anzahl
+}
+if (sensor && sensor.addEventListener) sensor.addEventListener('change', messen)
+window.addEventListener('resize', messen)
+window.addEventListener('pageshow', messen)
+messen()
+</script>
+</html>

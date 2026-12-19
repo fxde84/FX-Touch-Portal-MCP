@@ -1,0 +1,30 @@
+{
+  "revision": "hg06-r001",
+  "base": "c94992a",
+  "archives": "../anzeige-r001/offline.json",
+  "archivesByteIdentical": true,
+  "tests": {
+    "hg06": 6,
+    "hg05": 7,
+    "syntheticOnly": true,
+    "views": [
+      "base",
+      "blank"
+    ],
+    "sequence": [
+      "group",
+      "reset",
+      "color",
+      "reset",
+      "icon",
+      "reset"
+    ],
+    "sharedUpdatesPerStep": 1,
+    "renderTimingMeasured": false
+  },
+  "qr": {
+    "localPage": "FX Anzeige r001",
+    "returnPage": "FX Sichtprobe r001",
+    "payloadReadBack": true
+  }
+}

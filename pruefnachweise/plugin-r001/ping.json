@@ -1,0 +1,207 @@
+{
+  "source": "simulation",
+  "transport": "loopback",
+  "timeoutMs": 350,
+  "profile": "ping",
+  "live": false,
+  "phone": null,
+  "holdActions": 0,
+  "old": {
+    "revision": "r002",
+    "paired": true,
+    "sessionClosed": true,
+    "passed": 11,
+    "rows": [
+      {
+        "id": "P01",
+        "scenario": "reply",
+        "expected": "reply",
+        "actual": "reply",
+        "meetsContract": true
+      },
+      {
+        "id": "P02",
+        "scenario": "down",
+        "expected": "timeout",
+        "actual": "timeout",
+        "meetsContract": true
+      },
+      {
+        "id": "P03",
+        "scenario": "up",
+        "expected": "timeout",
+        "actual": "timeout",
+        "meetsContract": true
+      },
+      {
+        "id": "P04",
+        "scenario": "down-up",
+        "expected": "timeout",
+        "actual": "timeout",
+        "meetsContract": true
+      },
+      {
+        "id": "P05",
+        "scenario": "down-up-reply",
+        "expected": "reply",
+        "actual": "reply",
+        "meetsContract": true
+      },
+      {
+        "id": "P06",
+        "scenario": "unrelated",
+        "expected": "timeout",
+        "actual": "timeout",
+        "meetsContract": true
+      },
+      {
+        "id": "P07",
+        "scenario": "previous-ticket",
+        "expected": "timeout",
+        "actual": "timeout",
+        "meetsContract": true
+      },
+      {
+        "id": "P08",
+        "scenario": "previous-then-current",
+        "expected": "reply",
+        "actual": "reply",
+        "meetsContract": true
+      },
+      {
+        "id": "P09",
+        "scenario": "missing-ticket",
+        "expected": "timeout",
+        "actual": "timeout",
+        "meetsContract": true
+      },
+      {
+        "id": "P10",
+        "scenario": "duplicate-field",
+        "expected": "invalid-state",
+        "actual": "reply",
+        "meetsContract": false
+      },
+      {
+        "id": "P11",
+        "scenario": "extra-field",
+        "expected": "invalid-state",
+        "actual": "reply",
+        "meetsContract": false
+      },
+      {
+        "id": "P12",
+        "scenario": "busy",
+        "expected": "reply",
+        "actual": "reply",
+        "meetsContract": true
+      },
+      {
+        "id": "P13",
+        "scenario": "disconnect",
+        "expected": "disconnected",
+        "actual": "disconnected",
+        "meetsContract": true
+      }
+    ]
+  },
+  "current": {
+    "revision": "r003",
+    "paired": true,
+    "sessionClosed": true,
+    "passed": 13,
+    "rows": [
+      {
+        "id": "P01",
+        "scenario": "reply",
+        "expected": "reply",
+        "actual": "reply",
+        "meetsContract": true
+      },
+      {
+        "id": "P02",
+        "scenario": "down",
+        "expected": "timeout",
+        "actual": "timeout",
+        "meetsContract": true
+      },
+      {
+        "id": "P03",
+        "scenario": "up",
+        "expected": "timeout",
+        "actual": "timeout",
+        "meetsContract": true
+      },
+      {
+        "id": "P04",
+        "scenario": "down-up",
+        "expected": "timeout",
+        "actual": "timeout",
+        "meetsContract": true
+      },
+      {
+        "id": "P05",
+        "scenario": "down-up-reply",
+        "expected": "reply",
+        "actual": "reply",
+        "meetsContract": true
+      },
+      {
+        "id": "P06",
+        "scenario": "unrelated",
+        "expected": "timeout",
+        "actual": "timeout",
+        "meetsContract": true
+      },
+      {
+        "id": "P07",
+        "scenario": "previous-ticket",
+        "expected": "timeout",
+        "actual": "timeout",
+        "meetsContract": true
+      },
+      {
+        "id": "P08",
+        "scenario": "previous-then-current",
+        "expected": "reply",
+        "actual": "reply",
+        "meetsContract": true
+      },
+      {
+        "id": "P09",
+        "scenario": "missing-ticket",
+        "expected": "timeout",
+        "actual": "timeout",
+        "meetsContract": true
+      },
+      {
+        "id": "P10",
+        "scenario": "duplicate-field",
+        "expected": "invalid-state",
+        "actual": "invalid-state",
+        "meetsContract": true
+      },
+      {
+        "id": "P11",
+        "scenario": "extra-field",
+        "expected": "invalid-state",
+        "actual": "invalid-state",
+        "meetsContract": true
+      },
+      {
+        "id": "P12",
+        "scenario": "busy",
+        "expected": "reply",
+        "actual": "reply",
+        "meetsContract": true
+      },
+      {
+        "id": "P13",
+        "scenario": "disconnect",
+        "expected": "disconnected",
+        "actual": "disconnected",
+        "meetsContract": true
+      }
+    ]
+  }
+}

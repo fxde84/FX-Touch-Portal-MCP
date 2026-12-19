@@ -1,0 +1,85 @@
+{
+  "revision": "testseite-r001",
+  "archive": "FX-Labor-AB-r001.tpz2",
+  "sha256": "021a36131dc150c690717bb8a75ce8c32d8be77dfc548bd98cd80dcb44a59b16",
+  "bytes": 7569,
+  "pages": [
+    "FX Labor AB r001 A",
+    "FX Labor AB r001 B"
+  ],
+  "counter": {
+    "STATE_ID": "_fxlab_ab_r001_count",
+    "STATE_PRETTY_NAME": "FX Labor AB r001 Zaehler",
+    "kT": 1,
+    "kiP": 0,
+    "STATE_COLOR": "#32d7bd",
+    "STATE_DEFAULT_VALUE": "0"
+  },
+  "press": [
+    "increment",
+    "go-B"
+  ],
+  "back": [
+    "go-A"
+  ],
+  "reset": [
+    "reset"
+  ],
+  "simulation": {
+    "source": "simulation",
+    "line2Only": [
+      "B",
+      0
+    ],
+    "pressReturnPressReturnReset": [
+      [
+        "A",
+        0
+      ],
+      [
+        "B",
+        1
+      ],
+      [
+        "A",
+        1
+      ],
+      [
+        "B",
+        2
+      ],
+      [
+        "A",
+        2
+      ],
+      [
+        "A",
+        0
+      ]
+    ],
+    "fourWayModel": "r004/N01-N04",
+    "editorCounterDelta": [
+      null,
+      null,
+      null
+    ]
+  },
+  "rejected": [
+    "order",
+    "external-target",
+    "increment",
+    "binding",
+    "reset",
+    "disabled",
+    "unapproved-action",
+    "extra-actions",
+    "display",
+    "duplicate-id",
+    "unexpected-tile"
+  ],
+  "import": "untested",
+  "desktop": "untested",
+  "tablet": "untested",
+  "pageChange": "untested",
+  "mcp12": "open"
+}

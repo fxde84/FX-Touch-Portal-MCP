@@ -1,0 +1,32 @@
+{
+  "date": "2026-12-16",
+  "revision": "hg-r001",
+  "archive": {
+    "api": 10,
+    "version": 1,
+    "members": [
+      "fxhg/entry.tp"
+    ],
+    "autoStart": false,
+    "events": 2,
+    "sha256": "5f32a3edd3816faa2ec8f651cb29b95b81c00679bef1f46b333074619b7ed764",
+    "manifestSha256": "b6343d18d70af864ec8f02e68115dcac467cc28aa42ad59d48c3be02534cffeb"
+  },
+  "simulation": {
+    "transport": "socketpair",
+    "usesTouchPortal": false,
+    "tests": 9,
+    "passed": 9,
+    "cases": [
+      "ambiguous",
+      "archive",
+      "bad_frame",
+      "blocks",
+      "both_routes",
+      "incomplete_change",
+      "no_retry",
+      "one_shot",
+      "read_only"
+    ]
+  }
+}

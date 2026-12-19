@@ -1,0 +1,35 @@
+{
+  "r002": {
+    "sha256": "d9dc3875e70a81a57ade2d742107946c23507925be3caff46a5f7ec03ea161f8",
+    "plugin": "de.fxde84.fxtest",
+    "version": 2,
+    "startMatchesReference": true,
+    "files": {
+      "fxtest/entry.tp": "ea9dfeb4ebd7e4f8f42fe4f3f97cac7c663c2fd807413dfbed5fdb76aa595255",
+      "fxtest/core.cjs": "37e850389bbe6919a1df6916a0a58ed5e1dbdb8e18a55de77ce87a5ab0a57cae",
+      "fxtest/profiles.json": "32155f4d336d4c80fd24d71c3e5a99bbc77070a44815664794506c8c36bef10c"
+    }
+  },
+  "r003": {
+    "sha256": "9ff3eed35c8abd332272a99ca655737dc502b6eb119d0298a044c63315a6cf88",
+    "plugin": "de.fxde84.fxtest",
+    "version": 2,
+    "startMatchesReference": true,
+    "files": {
+      "fxtest/entry.tp": "ea9dfeb4ebd7e4f8f42fe4f3f97cac7c663c2fd807413dfbed5fdb76aa595255",
+      "fxtest/core.cjs": "dbfd57436e6629b01f8f9dbc4b57323a42f1a56f7bf3dee5119ce4f64628803e",
+      "fxtest/profiles.json": "32155f4d336d4c80fd24d71c3e5a99bbc77070a44815664794506c8c36bef10c",
+      "fxtest/catalog.cjs": "8294daed8250243f35a2ace6c643aaa8477ea1d0914cfc0e02eed96a4a71415a",
+      "fxtest/discord.cjs": "2f602bf996b38f5925e6cd6c5042bc29c27554376cb27fcb111a6ef1d48a89a0"
+    }
+  },
+  "changed": [
+    "fxtest/core.cjs"
+  ],
+  "added": [
+    "fxtest/catalog.cjs",
+    "fxtest/discord.cjs"
+  ],
+  "sameId": true,
+  "installed": false
+}

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="de">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>Bildschirm und WebView · Drehprobe r001</title>
+<style>
+  body { margin: 0; background: #101927; color: white; font: 600 6vmin system-ui }
+  main { display: grid; min-height: 100vh; align-content: center; gap: 5vmin; margin: 0 6vmin }
+  div { display: flex; justify-content: space-between; align-items: baseline }
+  b { color: #76e3ca }
+  #feld::after { content: "Hoch" }
+  @media (orientation: landscape) { #feld::after { content: "Quer" } }
+  @media (aspect-ratio: 1/1) { #feld::after { content: "Quadrat" } }
+</style>
+<main>
+  <div>Bildschirm <b id="schirm">Kein Skript</b></div>
+  <div>WebView <b id="feld"></b></div>
+  <div>Formatwechsel <b id="wechsel">–</b></div>
+</main>
+<script>
+  const orientierung = screen.orientation
+  const schirm = document.getElementById('schirm')
+  const wechsel = document.getElementById('wechsel')
+  schirm.textContent = 'Unbekannt'
+  if (orientierung && typeof orientierung.addEventListener === 'function') {
+    let vorher, anzahl = 0
+    function anzeigen() {
+      const typ = orientierung.type || ''
+      const format = typ.startsWith('portrait') ? 'Hoch' : typ.startsWith('landscape') ? 'Quer' : null
+      schirm.textContent = format || 'Unbekannt'
+      if (!format) return
+      if (vorher && vorher !== format) anzahl++
+      vorher = format
+      wechsel.textContent = String(anzahl)
+    }
+    orientierung.addEventListener('change', anzeigen)
+    anzeigen()
+  }
+</script>
+</html>

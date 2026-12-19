@@ -1,0 +1,448 @@
+{
+  "revision": "anzeige-r001",
+  "import": {
+    "pages": 68,
+    "manifests": 11,
+    "previousFilesUnchanged": true,
+    "bindingsVerified": true,
+    "editor": "Drei blaue Felder, links Farbe, zwei leer",
+    "iPhone": "Drei blaue Felder, links Farbe, zwei leer",
+    "C10": "Sichtprobe"
+  },
+  "inspection": {
+    "step": "inspect",
+    "windows": {
+      "sampleStart": "2026-12-16T20:19:49.484+00:00",
+      "phases": {
+        "before": {
+          "samples": 38,
+          "missing": 0,
+          "otherActive": 0,
+          "otherFocus": 0,
+          "maxGapMs": 32
+        },
+        "during": {
+          "samples": 23,
+          "missing": 0,
+          "otherActive": 0,
+          "otherFocus": 0,
+          "maxGapMs": 32
+        },
+        "after": {
+          "samples": 37,
+          "missing": 0,
+          "otherActive": 0,
+          "otherFocus": 0,
+          "maxGapMs": 32
+        }
+      },
+      "focusDeviationIntervals": 0,
+      "firstOtherFocusMs": null,
+      "lastOtherFocusMs": null,
+      "durationMs": 1937,
+      "samples": 98,
+      "missing": 0,
+      "otherActive": 0,
+      "otherFocus": 0,
+      "maxGapMs": 32,
+      "stable": true
+    },
+    "result": {
+      "attempted": false,
+      "sent": false,
+      "before": {
+        "primary": "display",
+        "secondary": "lab"
+      }
+    }
+  },
+  "steps": [
+    {
+      "step": "reset",
+      "windows": {
+        "sampleStart": "2026-12-16T20:20:02.532+00:00",
+        "phases": {
+          "before": {
+            "samples": 38,
+            "missing": 0,
+            "otherActive": 0,
+            "otherFocus": 0,
+            "maxGapMs": 32
+          },
+          "during": {
+            "samples": 110,
+            "missing": 0,
+            "otherActive": 0,
+            "otherFocus": 0,
+            "maxGapMs": 32
+          },
+          "after": {
+            "samples": 37,
+            "missing": 0,
+            "otherActive": 0,
+            "otherFocus": 0,
+            "maxGapMs": 32
+          }
+        },
+        "focusDeviationIntervals": 0,
+        "firstOtherFocusMs": null,
+        "lastOtherFocusMs": null,
+        "durationMs": 3703,
+        "samples": 185,
+        "missing": 0,
+        "otherActive": 0,
+        "otherFocus": 0,
+        "maxGapMs": 32,
+        "stable": true
+      },
+      "result": {
+        "attempted": true,
+        "sent": true,
+        "before": {
+          "primary": "display",
+          "secondary": "lab"
+        },
+        "after": {
+          "primary": "display",
+          "secondary": "lab"
+        }
+      },
+      "value": "Basis",
+      "iPhone": "Farbe, Ring, Ring",
+      "C10": "Sichtprobe",
+      "pc": "ungestört"
+    },
+    {
+      "step": "color",
+      "windows": {
+        "sampleStart": "2026-12-16T20:21:45.680+00:00",
+        "phases": {
+          "before": {
+            "samples": 38,
+            "missing": 0,
+            "otherActive": 0,
+            "otherFocus": 0,
+            "maxGapMs": 32
+          },
+          "during": {
+            "samples": 109,
+            "missing": 0,
+            "otherActive": 0,
+            "otherFocus": 0,
+            "maxGapMs": 32
+          },
+          "after": {
+            "samples": 37,
+            "missing": 0,
+            "otherActive": 0,
+            "otherFocus": 0,
+            "maxGapMs": 32
+          }
+        },
+        "focusDeviationIntervals": 0,
+        "firstOtherFocusMs": null,
+        "lastOtherFocusMs": null,
+        "durationMs": 3688,
+        "samples": 184,
+        "missing": 0,
+        "otherActive": 0,
+        "otherFocus": 0,
+        "maxGapMs": 32,
+        "stable": true
+      },
+      "result": {
+        "attempted": true,
+        "sent": true,
+        "before": {
+          "primary": "display",
+          "secondary": "lab"
+        },
+        "after": {
+          "primary": "display",
+          "secondary": "lab"
+        }
+      },
+      "value": "Farbe",
+      "iPhone": "Nur links türkis, zwei Ringe auf Blau",
+      "C10": "Sichtprobe",
+      "pc": "ungestört"
+    },
+    {
+      "step": "reset",
+      "windows": {
+        "sampleStart": "2026-12-16T20:23:44.361+00:00",
+        "phases": {
+          "before": {
+            "samples": 38,
+            "missing": 0,
+            "otherActive": 0,
+            "otherFocus": 0,
+            "maxGapMs": 32
+          },
+          "during": {
+            "samples": 110,
+            "missing": 0,
+            "otherActive": 0,
+            "otherFocus": 0,
+            "maxGapMs": 47
+          },
+          "after": {
+            "samples": 37,
+            "missing": 0,
+            "otherActive": 0,
+            "otherFocus": 0,
+            "maxGapMs": 32
+          }
+        },
+        "focusDeviationIntervals": 0,
+        "firstOtherFocusMs": null,
+        "lastOtherFocusMs": null,
+        "durationMs": 3703,
+        "samples": 185,
+        "missing": 0,
+        "otherActive": 0,
+        "otherFocus": 0,
+        "maxGapMs": 47,
+        "stable": true
+      },
+      "result": {
+        "attempted": true,
+        "sent": true,
+        "before": {
+          "primary": "display",
+          "secondary": "lab"
+        },
+        "after": {
+          "primary": "display",
+          "secondary": "lab"
+        }
+      },
+      "value": "Basis",
+      "iPhone": "Dreimal Blau, Farbe, Ring, Ring",
+      "C10": "Sichtprobe",
+      "pc": "ungestört"
+    },
+    {
+      "step": "icon",
+      "windows": {
+        "sampleStart": "2026-12-16T20:24:10.462+00:00",
+        "phases": {
+          "before": {
+            "samples": 38,
+            "missing": 0,
+            "otherActive": 0,
+            "otherFocus": 0,
+            "maxGapMs": 32
+          },
+          "during": {
+            "samples": 109,
+            "missing": 0,
+            "otherActive": 0,
+            "otherFocus": 0,
+            "maxGapMs": 46
+          },
+          "after": {
+            "samples": 37,
+            "missing": 0,
+            "otherActive": 0,
+            "otherFocus": 0,
+            "maxGapMs": 32
+          }
+        },
+        "focusDeviationIntervals": 0,
+        "firstOtherFocusMs": null,
+        "lastOtherFocusMs": null,
+        "durationMs": 3672,
+        "samples": 184,
+        "missing": 0,
+        "otherActive": 0,
+        "otherFocus": 0,
+        "maxGapMs": 46,
+        "stable": true
+      },
+      "result": {
+        "attempted": true,
+        "sent": true,
+        "before": {
+          "primary": "display",
+          "secondary": "lab"
+        },
+        "after": {
+          "primary": "display",
+          "secondary": "lab"
+        }
+      },
+      "value": "Symbol",
+      "iPhone": "Dreimal Blau, Farbe, Plus, Ring",
+      "C10": "Sichtprobe",
+      "pc": "ungestört"
+    },
+    {
+      "step": "reset",
+      "windows": {
+        "sampleStart": "2026-12-16T20:24:56.025+00:00",
+        "phases": {
+          "before": {
+            "samples": 38,
+            "missing": 0,
+            "otherActive": 0,
+            "otherFocus": 0,
+            "maxGapMs": 32
+          },
+          "during": {
+            "samples": 111,
+            "missing": 0,
+            "otherActive": 0,
+            "otherFocus": 0,
+            "maxGapMs": 32
+          },
+          "after": {
+            "samples": 37,
+            "missing": 0,
+            "otherActive": 0,
+            "otherFocus": 0,
+            "maxGapMs": 32
+          }
+        },
+        "focusDeviationIntervals": 0,
+        "firstOtherFocusMs": null,
+        "lastOtherFocusMs": null,
+        "durationMs": 3719,
+        "samples": 186,
+        "missing": 0,
+        "otherActive": 0,
+        "otherFocus": 0,
+        "maxGapMs": 32,
+        "stable": true
+      },
+      "result": {
+        "attempted": true,
+        "sent": true,
+        "before": {
+          "primary": "display",
+          "secondary": "lab"
+        },
+        "after": {
+          "primary": "display",
+          "secondary": "lab"
+        }
+      },
+      "value": "Basis",
+      "iPhone": "Dreimal Blau, Farbe, Ring, Ring",
+      "C10": "Sichtprobe",
+      "pc": "ungestört"
+    },
+    {
+      "step": "group",
+      "windows": {
+        "sampleStart": "2026-12-16T20:25:22.522+00:00",
+        "phases": {
+          "before": {
+            "samples": 38,
+            "missing": 0,
+            "otherActive": 0,
+            "otherFocus": 0,
+            "maxGapMs": 32
+          },
+          "during": {
+            "samples": 110,
+            "missing": 0,
+            "otherActive": 0,
+            "otherFocus": 0,
+            "maxGapMs": 47
+          },
+          "after": {
+            "samples": 37,
+            "missing": 0,
+            "otherActive": 0,
+            "otherFocus": 0,
+            "maxGapMs": 32
+          }
+        },
+        "focusDeviationIntervals": 0,
+        "firstOtherFocusMs": null,
+        "lastOtherFocusMs": null,
+        "durationMs": 3719,
+        "samples": 185,
+        "missing": 0,
+        "otherActive": 0,
+        "otherFocus": 0,
+        "maxGapMs": 47,
+        "stable": true
+      },
+      "result": {
+        "attempted": true,
+        "sent": true,
+        "before": {
+          "primary": "display",
+          "secondary": "lab"
+        },
+        "after": {
+          "primary": "display",
+          "secondary": "lab"
+        }
+      },
+      "value": "Gruppe",
+      "iPhone": "Farbe auf Türkis, Plus auf Blau, Plus auf Türkis",
+      "visibleDelayReported": false,
+      "frameTimingMeasured": false,
+      "C10": "Sichtprobe",
+      "pc": "ungestört"
+    },
+    {
+      "step": "reset",
+      "windows": {
+        "sampleStart": "2026-12-16T20:38:00.172+00:00",
+        "phases": {
+          "before": {
+            "samples": 38,
+            "missing": 0,
+            "otherActive": 0,
+            "otherFocus": 0,
+            "maxGapMs": 32
+          },
+          "during": {
+            "samples": 108,
+            "missing": 0,
+            "otherActive": 0,
+            "otherFocus": 0,
+            "maxGapMs": 47
+          },
+          "after": {
+            "samples": 37,
+            "missing": 0,
+            "otherActive": 0,
+            "otherFocus": 0,
+            "maxGapMs": 32
+          }
+        },
+        "focusDeviationIntervals": 0,
+        "firstOtherFocusMs": null,
+        "lastOtherFocusMs": null,
+        "durationMs": 3672,
+        "samples": 183,
+        "missing": 0,
+        "otherActive": 0,
+        "otherFocus": 0,
+        "maxGapMs": 47,
+        "stable": true
+      },
+      "result": {
+        "attempted": true,
+        "sent": true,
+        "before": {
+          "primary": "display",
+          "secondary": "lab"
+        },
+        "after": {
+          "primary": "display",
+          "secondary": "lab"
+        }
+      },
+      "value": "Basis",
+      "iPhone": "Dreimal Blau, Farbe, Ring, Ring",
+      "C10": "Sichtprobe",
+      "pc": "ungestört"
+    }
+  ]
+}

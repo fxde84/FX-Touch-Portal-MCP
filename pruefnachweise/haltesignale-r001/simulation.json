@@ -1,0 +1,163 @@
+{
+  "source": "simulation",
+  "transport": "loopback",
+  "live": false,
+  "phone": null,
+  "limits": {
+    "pairMs": 5000,
+    "waitMs": 90000,
+    "holdMs": 10000,
+    "quietMs": 500,
+    "packets": 16,
+    "bytes": 16384
+  },
+  "acceleratedTimeouts": true,
+  "tests": 29,
+  "rows": [
+    {
+      "name": "hold",
+      "confirmed": true,
+      "reason": null
+    },
+    {
+      "name": "fragmented",
+      "confirmed": true,
+      "reason": null
+    },
+    {
+      "name": "tap",
+      "confirmed": true,
+      "reason": null
+    },
+    {
+      "name": "no-pair",
+      "confirmed": false,
+      "reason": "no-pair"
+    },
+    {
+      "name": "before-pair",
+      "confirmed": false,
+      "reason": "no-pair"
+    },
+    {
+      "name": "refused",
+      "confirmed": false,
+      "reason": "pair-refused"
+    },
+    {
+      "name": "wrong-version",
+      "confirmed": false,
+      "reason": "pair-refused"
+    },
+    {
+      "name": "empty",
+      "confirmed": false,
+      "reason": "missing-down"
+    },
+    {
+      "name": "incomplete",
+      "confirmed": false,
+      "reason": "missing-up"
+    },
+    {
+      "name": "reverse",
+      "confirmed": false,
+      "reason": "up-without-down"
+    },
+    {
+      "name": "double-down",
+      "confirmed": false,
+      "reason": "duplicate-down"
+    },
+    {
+      "name": "double-up",
+      "confirmed": false,
+      "reason": "duplicate-up"
+    },
+    {
+      "name": "twice",
+      "confirmed": false,
+      "reason": "second-cycle"
+    },
+    {
+      "name": "ordinary-action",
+      "confirmed": false,
+      "reason": "unexpected-type"
+    },
+    {
+      "name": "plugin",
+      "confirmed": false,
+      "reason": "foreign-plugin"
+    },
+    {
+      "name": "action",
+      "confirmed": false,
+      "reason": "foreign-action"
+    },
+    {
+      "name": "payload",
+      "confirmed": false,
+      "reason": "invalid-data"
+    },
+    {
+      "name": "missing-data",
+      "confirmed": false,
+      "reason": "invalid-data"
+    },
+    {
+      "name": "restart",
+      "confirmed": false,
+      "reason": "new-session"
+    },
+    {
+      "name": "page-change",
+      "confirmed": false,
+      "reason": "context-change"
+    },
+    {
+      "name": "two-devices",
+      "confirmed": false,
+      "reason": "ambiguous-device"
+    },
+    {
+      "name": "closed",
+      "confirmed": false,
+      "reason": "closed"
+    },
+    {
+      "name": "disconnect",
+      "confirmed": false,
+      "reason": "disconnected"
+    },
+    {
+      "name": "cancel",
+      "confirmed": false,
+      "reason": "cancelled"
+    },
+    {
+      "name": "broken",
+      "confirmed": false,
+      "reason": "invalid-packet"
+    },
+    {
+      "name": "duplicate-key",
+      "confirmed": false,
+      "reason": "invalid-packet"
+    },
+    {
+      "name": "overflow",
+      "confirmed": false,
+      "reason": "overflow"
+    },
+    {
+      "name": "oversize",
+      "confirmed": false,
+      "reason": "oversize"
+    },
+    {
+      "name": "partial",
+      "confirmed": false,
+      "reason": "partial-frame"
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="de">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FX · Hintergrundprobe</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b1826;color:#f4f8ff;font:17px/1.5 system-ui,sans-serif;display:grid;min-height:100svh;place-items:center}
+main{width:min(720px,92vw);padding:28px 0}
+header,footer,.row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header{color:#8fded4;font-weight:650;letter-spacing:1px;font-size:14px}
+b{background:#1b3044;color:#deecff;padding:5px 13px;border-radius:20px;letter-spacing:0}
+h1{font-size:clamp(28px,5vw,39px);line-height:1.16;margin:26px 0 16px}
+p{color:#c4d2e3;margin:10px 0}
+#prompt{color:#fff;font-size:clamp(21px,4vw,27px);font-weight:650;margin:20px 0 14px}
+#pad{background:#2766c7;border:0;color:white;display:flex;width:100%;padding:0;border-radius:20px;min-height:130px;cursor:pointer;font:650 clamp(20px,4vw,28px) system-ui,sans-serif}
+#pad:focus{outline:3px solid #b4f7ee;outline-offset:5px}
+#pad span{flex:1;display:grid;place-items:center;border-radius:18px;padding:12px}
+#pad [hidden]{display:none}
+#pad.split{background:none;gap:14px}
+#pad.split span{background:#20374c;color:#adbed1}
+#pad.split span.active{color:#fff;background:#2766c7}
+#pad:active,#pad.split span.active:active,#pad.good{background:#007f69}
+#pad.failed{background:#823345}
+#pad[aria-disabled=true]{cursor:default}
+progress{display:block;width:100%;height:13px;accent-color:#68dbcd}
+.row{margin:22px 0 8px;font-size:15px}
+footer{font-size:14px;color:#a8bfd3;margin-top:24px;padding-top:14px;border-top:1px solid #33495b}
+#stop{background:transparent;color:#e3edf8;border:1px solid #637d99;padding:9px 16px;border-radius:10px;cursor:pointer}
+</style>
+<main>
+<header>FX &nbsp; / &nbsp; TESTBRÜCKE <b>BG-L01 · Lokal</b></header>
+<h1>Bleibt die Bedienung bei dir?</h1>
+<p>Starte mit der Maus und folge den vier Hinweisen auf der blauen Taste. Währenddessen prüft die Brücke fünfmal den Rundlauf über Touch Portal.</p>
+<p>Bitte hier im Fenster bleiben. Am iPhone nur beobachten, ob die Seite gleich bleibt.</p>
+<div class="row"><strong id="focus">Bereit</strong><span id="score">0 von 5 Antworten</span></div>
+<progress id="bar" max="5" value="0" aria-label="Antworten"></progress>
+<div id="prompt" role="status">Mit einem Klick beginnen</div>
+<button id="pad" type="button"><span id="left">Starten</span><span id="right" hidden>Rechts</span></button>
+<footer><span>Keine Texte, Tastenfolgen oder Mauskoordinaten gespeichert.</span><button type="button" id="stop" hidden>Abbrechen</button></footer>
+</main>
+<script src="/feld.js"></script>
+</html>

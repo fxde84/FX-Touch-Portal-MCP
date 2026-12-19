@@ -1,0 +1,47 @@
+{
+  "revision": "sicht-r001",
+  "archive": "FX-Sichtprobe-r001.tpz2",
+  "sha256": "338e561081ff9a3d7e044b2f8596e57a4927746236dfd5ae7f88de625862b69e",
+  "bytes": 13582,
+  "inventory": {
+    "pages": 1,
+    "navigationLinks": 0,
+    "types": {
+      "CHANGE_BUTTON_VISUALS_ACTION": 16,
+      "TIMER_ACTION": 8
+    },
+    "declaredValues": 0,
+    "externalValueIds": []
+  },
+  "labels": [
+    [
+      "Links",
+      "Größe",
+      "Zwei Wörter",
+      "Rechts"
+    ],
+    [
+      "A1",
+      "Zwei\nZeilen",
+      "Lange Beschriftung",
+      "Ende"
+    ]
+  ],
+  "rejected": [
+    "hidden",
+    "duplicate",
+    "line-break",
+    "external",
+    "navigation",
+    "hold",
+    "duration",
+    "spacing"
+  ],
+  "simulation": {
+    "restored": 8,
+    "virtualMs": 350
+  },
+  "editor": null,
+  "iphone": null,
+  "tablet": null
+}

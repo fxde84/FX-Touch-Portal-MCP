@@ -1,0 +1,30 @@
+{
+  "id": "OBS-L01",
+  "revision": "r003",
+  "code": "718036f",
+  "adapter": "obs.stream.status",
+  "adapterVersion": "1",
+  "source": "OBS Studio · local WebSocket",
+  "mode": "single-read",
+  "outcome": "passed",
+  "startUtc": "2026-12-15T00:49:35.465Z",
+  "identified": true,
+  "requested": [
+    "GetVersion",
+    "GetStreamStatus"
+  ],
+  "rpcVersion": 1,
+  "obsVersion": "33.0.3",
+  "obsWebSocketVersion": "5.7.6",
+  "receivedUtc": "2026-12-15T00:49:35.476Z",
+  "outputActive": false,
+  "outputReconnecting": false,
+  "closedCleanly": true,
+  "finishedUtc": "2026-12-15T00:49:35.477Z",
+  "eventSubscriptions": 0,
+  "actions": 0,
+  "settingsChanged": false,
+  "touchPortal": "untested",
+  "mcp": "untested",
+  "tablet": "untested"
+}

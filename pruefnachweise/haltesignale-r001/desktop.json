@@ -1,0 +1,100 @@
+{
+  "test": "H-L02",
+  "date": "2026-12-15",
+  "desktop": "Touch Portal 4.7 Build 2 / Windows",
+  "mcp": false,
+  "tablet": null,
+  "backupVerified": true,
+  "before": {
+    "time": "2026-12-15 18:39:17 +01:00",
+    "pages": 25,
+    "labHits": 0,
+    "pluginManifests": 6
+  },
+  "archive": {
+    "page": "FX-Halteprobe-r001.tpz2",
+    "pageSha256": "d5e240258e181ab969cc297f20679bb2dce3bd5d34546c88a17dd218695ceb1c",
+    "withoutPluginAction": true,
+    "pluginId": "de.fxde84.fxhold",
+    "api": 10
+  },
+  "editor": [
+    {
+      "version": 1,
+      "package": "paket.json",
+      "installed": {
+        "holdFolder": true,
+        "hold": true,
+        "match": true,
+        "originals": 6,
+        "sameOtherManifests": true,
+        "sameR002": true
+      },
+      "holdSearch": false,
+      "pressSearch": true
+    },
+    {
+      "version": 2,
+      "package": "paket-v2.json",
+      "installed": {
+        "holdFolder": true,
+        "hold": true,
+        "match": true,
+        "originals": 6,
+        "sameOtherManifests": true,
+        "sameR002": true
+      },
+      "holdSearch": true,
+      "displayedLine": "lines.action"
+    }
+  ],
+  "binding": {
+    "time": "2026-12-15 18:53:29 +01:00",
+    "pages": 26,
+    "originalPagesUnchanged": 25,
+    "valuesUnchanged": true,
+    "eventsUnchanged": true,
+    "flowsUnchanged": true,
+    "labHits": 1,
+    "deviceCount": 1,
+    "button": "Halten",
+    "buttonPath": "BUTTONS[0][2]",
+    "holdField": "HA",
+    "type": "PLUGIN_ACTION",
+    "actionId": "de.fxde84.fxhold.standard",
+    "occurrences": 1,
+    "visualField": "HCV",
+    "visual": "Gehalten",
+    "pressActions": 0,
+    "pulseLeftMs": 350,
+    "foreignReferences": 0
+  },
+  "initialWindows": [
+    {
+      "version": 1,
+      "bound": false,
+      "source": "touch-portal",
+      "startedAt": "2026-12-15T17:47:22.675Z",
+      "paired": true,
+      "confirmed": false,
+      "reason": "missing-down",
+      "downMs": null,
+      "upMs": null,
+      "durationMs": null,
+      "packets": 1
+    },
+    {
+      "version": 2,
+      "bound": true,
+      "source": "touch-portal",
+      "startedAt": "2026-12-15T17:53:39.191Z",
+      "paired": true,
+      "confirmed": false,
+      "reason": "missing-down",
+      "downMs": null,
+      "upMs": null,
+      "durationMs": null,
+      "packets": 1
+    }
+  ]
+}

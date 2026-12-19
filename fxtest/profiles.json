@@ -1,0 +1,188 @@
+{
+  "ping": {
+    "name": "Rundlauf",
+    "fields": {}
+  },
+  "discord.status": {
+    "name": "Discord Status",
+    "fields": {
+      "mic": [
+        "Discord Mute",
+        "discord_mute",
+        "On",
+        "Off"
+      ],
+      "deaf": [
+        "Discord Deafen",
+        "discord_deafen",
+        "On",
+        "Off"
+      ],
+      "voice": [
+        "Discord Voice Channel Connected",
+        "discord_voice_channel_connected",
+        "Yes",
+        "No"
+      ]
+    }
+  },
+  "discord.target": {
+    "name": "Discord Textkanal Ziel",
+    "change": true,
+    "fields": {}
+  },
+  "discord.return": {
+    "name": "Discord Textkanal zurück",
+    "change": true,
+    "fields": {}
+  },
+  "discord.cards": {
+    "name": "Discord Karten",
+    "fields": {
+      "connected": [
+        "Discord Verbindung",
+        "discord_connected",
+        "Connected",
+        "Disconnected",
+        ""
+      ],
+      "voice": [
+        "Sprachkanal",
+        "discord_voice_channel_connected",
+        "Yes",
+        "No"
+      ],
+      "list": [
+        "Weitere IDs",
+        "discord_voice_channel_participant_ids",
+        "@list"
+      ],
+      "id0": [
+        "Platz 1 ID",
+        "user_0_id",
+        "@id"
+      ],
+      "nick0": [
+        "Platz 1 Name",
+        "user_0_nick",
+        "@nick"
+      ],
+      "avatar0": [
+        "Platz 1 Bild",
+        "user_0_avatar",
+        "@png"
+      ],
+      "Speaking0": [
+        "Platz 1 Spricht",
+        "user_0_Speaking",
+        "On",
+        "Off"
+      ],
+      "id1": [
+        "Platz 2 ID",
+        "user_1_id",
+        "@id"
+      ],
+      "nick1": [
+        "Platz 2 Name",
+        "user_1_nick",
+        "@nick"
+      ],
+      "avatar1": [
+        "Platz 2 Bild",
+        "user_1_avatar",
+        "@png"
+      ],
+      "Speaking1": [
+        "Platz 2 Spricht",
+        "user_1_Speaking",
+        "On",
+        "Off"
+      ],
+      "id2": [
+        "Platz 3 ID",
+        "user_2_id",
+        "@id"
+      ],
+      "nick2": [
+        "Platz 3 Name",
+        "user_2_nick",
+        "@nick"
+      ],
+      "avatar2": [
+        "Platz 3 Bild",
+        "user_2_avatar",
+        "@png"
+      ],
+      "Speaking2": [
+        "Platz 3 Spricht",
+        "user_2_Speaking",
+        "On",
+        "Off"
+      ],
+      "id3": [
+        "Platz 4 ID",
+        "user_3_id",
+        "@id"
+      ],
+      "nick3": [
+        "Platz 4 Name",
+        "user_3_nick",
+        "@nick"
+      ],
+      "avatar3": [
+        "Platz 4 Bild",
+        "user_3_avatar",
+        "@png"
+      ],
+      "Speaking3": [
+        "Platz 4 Spricht",
+        "user_3_Speaking",
+        "On",
+        "Off"
+      ],
+      "id4": [
+        "Platz 5 ID",
+        "user_4_id",
+        "@id"
+      ],
+      "nick4": [
+        "Platz 5 Name",
+        "user_4_nick",
+        "@nick"
+      ],
+      "avatar4": [
+        "Platz 5 Bild",
+        "user_4_avatar",
+        "@png"
+      ],
+      "Speaking4": [
+        "Platz 5 Spricht",
+        "user_4_Speaking",
+        "On",
+        "Off"
+      ],
+      "id5": [
+        "Platz 6 ID",
+        "user_5_id",
+        "@id"
+      ],
+      "nick5": [
+        "Platz 6 Name",
+        "user_5_nick",
+        "@nick"
+      ],
+      "avatar5": [
+        "Platz 6 Bild",
+        "user_5_avatar",
+        "@png"
+      ],
+      "Speaking5": [
+        "Platz 6 Spricht",
+        "user_5_Speaking",
+        "On",
+        "Off"
+      ]
+    }
+  }
+}

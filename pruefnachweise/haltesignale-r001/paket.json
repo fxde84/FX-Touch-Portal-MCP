@@ -1,0 +1,16 @@
+{
+  "source": "archive",
+  "id": "de.fxde84.fxhold",
+  "version": 1,
+  "api": 10,
+  "action": "de.fxde84.fxhold.standard",
+  "onlyOnHold": true,
+  "autoStart": false,
+  "members": [
+    "fxhold/entry.tp"
+  ],
+  "sha256": "fc6a870939a289f73f1c15e10191061ddb0ffe9ee308cc34feb46a8902d65afb",
+  "entrySha256": "baa991b36594761e3f2c21cf1a5795bdc3bd34dec21887cc47e21dd1e79ad990",
+  "installed": null,
+  "phone": null
+}

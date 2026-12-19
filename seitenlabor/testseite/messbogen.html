@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="de">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>FX Seitenlabor · Messbogen A/B · r001</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#eef3f6;color:#10243a;font:15px/1.35 "Segoe UI",sans-serif}
+main{width:min(1220px,100%);background:white;margin:auto;padding:clamp(16px,3vw,42px)}
+header,.line,.plans,footer{display:flex;justify-content:space-between;align-items:center;gap:18px}
+small,.tag{font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:12px}
+small{color:#14695f}.tag{border:1px solid #9db1c1;padding:6px 12px;border-radius:4px}
+h1{font-size:30px;letter-spacing:-.03em;line-height:1.15;margin:6px 0}
+h2{font-size:16px;margin:0 0 5px}
+p{margin:5px 0 10px}
+.line{margin:16px 0 20px;align-items:end}
+label{flex:1;display:block;font-size:13px;font-weight:600}
+input{display:block;width:100%;min-width:0;border:0;border-bottom:1px solid #8299ab;color:#132b43;background:transparent;
+font:inherit;font-weight:500;line-height:1.8;text-align:center;border-radius:0}
+input:focus{outline:2px solid #0a8271;background:#effffa}
+.plans{align-items:stretch}
+figure{margin:0;flex:1}
+figcaption{font-size:13px;color:#425870;margin-top:4px}
+.panel{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:51px;gap:5px;background:#0b1826;padding:7px;border-radius:9px}
+.panel span{display:grid;place-items:center;background:#182d44;color:#c5d8e9;font-weight:700;border-radius:5px}
+.panel span:first-child{color:#0b1826;font-size:24px;background:var(--accent)}
+.panel span:nth-child(3){color:var(--accent);font-size:22px}
+.panel .go{background:#14695f;color:white}.panel .back{background:#34527d;color:white;grid-column:2}
+.panel .reset{background:#543246;color:white;grid-column:3}
+aside{flex:1.25;font-size:14px}
+section{margin:22px 0 15px;overflow:auto}
+table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:13px;min-width:880px}
+th,td{text-align:center;padding:8px 5px;border-bottom:1px solid #cedae3}
+thead th{background:#e8f0f5;font-weight:600}
+thead tr:first-child th{border-right:2px solid white;background:#19334c;color:#fff}
+tbody th{text-align:left;font-weight:600}
+tbody th span{display:block;font-size:11px;color:#526476;font-weight:400}
+tbody td:nth-child(3),tbody td:nth-child(9){border-right:2px solid #cedae3}
+td input{height:31px}
+footer{align-items:start;font-size:13px}
+footer div{flex:1}footer strong{display:block}
+@media(max-width:850px){.plans,.line,header,footer{display:grid;grid-template-columns:1fr}}
+@page{size:A4 landscape;margin:9mm}
+@media print{
+ *{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ body{background:white;font-size:10pt}main{padding:0;width:100%}h1{font-size:19pt}
+ .plans,.line,header,footer{display:flex}
+ .panel{grid-auto-rows:10mm}.line{margin:3mm 0 4mm}
+ section{margin:4mm 0;overflow:visible}
+ table,figcaption,label,footer,aside{font-size:9pt}table{min-width:0}
+ th,td{padding:1.5mm 1mm}td input{height:7mm}
+}
+</style>
+<main>
+<header>
+<div><small>FX · Seitenlabor &nbsp; / &nbsp; r001</small><h1>Vier Wege von A nach B</h1></div>
+<span class="tag">Messbogen · Kein Live-Beleg</span>
+</header>
+<p>Reguläre Windows-App mit einem iPhone. Je Versuch ein Auslöser. Änderungen im Editor können das Gerät umschalten.</p>
+<div class="line">
+<label>Datum und Uhrzeit<input autocomplete="off"></label>
+<label>Touch Portal · Version und Build<input autocomplete="off"></label>
+<label>Windows · ein Gerät bestätigt<input autocomplete="off"></label>
+<label>Beobachtungsfenster je Versuch<input autocomplete="off"></label>
+</div>
+<div class="plans">
+<figure>
+<div class="panel" style="--accent:#45e0c2"><span>A</span><span>ZÄHLER</span><span>0</span><span class="go">+1 → B</span><span class="reset">Auf 0</span></div>
+<figcaption>A · Beispiel für den Start. Nur links wird gezählt.</figcaption>
+</figure>
+<figure>
+<div class="panel" style="--accent:#ffc46b"><span>B</span><span>ZÄHLER</span><span>1</span><span class="back">Zurück A</span></div>
+<figcaption>B · Beispiel nach Fingertipp. Rückkehr behält den Wert.</figcaption>
+</figure>
+<aside>
+<h2>Jede Messung beginnt bei A und 0</h2>
+Editor und iPhone einzeln kontrollieren. Für N02 und N03 nur Zeile 2 der Prüftaste verwenden. Für N04 einmal auf dem iPhone tippen.
+<p>Vor der Rückkehr beide Seiten und den Zähler eintragen. Im Messfenster keine Seite nachführen und keinen Versuch wiederholen.</p>
+</aside>
+</div>
+<section>
+<table>
+<colgroup><col style="width:16%"><col style="width:9%"><col style="width:6%"><col style="width:7%"><col style="width:8%"><col style="width:7%"><col style="width:10%"><col style="width:6%"><col style="width:5%"><col style="width:9%"><col style="width:7%"><col style="width:10%"></colgroup>
+<thead>
+<tr><th>Versuch</th><th colspan="2">Start</th><th colspan="6">Messung nach genau einer Auslösung</th><th colspan="3">Rückweg und Reset</th></tr>
+<tr><th>Auslöser</th><th>Editor /<br>iPhone</th><th>Wert</th><th>Editor</th><th>Dialog</th><th>iPhone</th><th>pageChange</th><th>Wert</th><th>Δ</th><th>Editor /<br>iPhone</th><th>Wert<br>vor Reset</th><th>Wert<br>nach Reset</th></tr>
+</thead>
+<tbody>
+<tr><th>N01 · Seitenauswahl<span>B im Editor auswählen</span></th>
+<td><input aria-label="N01 Startseiten" autocomplete="off"></td><td><input aria-label="N01 Startwert" autocomplete="off"></td><td><input aria-label="N01 Editor" autocomplete="off"></td><td><input aria-label="N01 Dialog" autocomplete="off"></td><td><input aria-label="N01 iPhone" autocomplete="off"></td><td><input aria-label="N01 pageChange" autocomplete="off"></td><td><input aria-label="N01 Zähler" autocomplete="off"></td><td><input aria-label="N01 Differenz" autocomplete="off"></td><td><input aria-label="N01 Rückseiten" autocomplete="off"></td><td><input aria-label="N01 Wert vor Reset" autocomplete="off"></td><td><input aria-label="N01 Wert nach Reset" autocomplete="off"></td></tr>
+<tr><th>N02 · Show in Desktop<span>Zeile 2 · Wechsel nach B</span></th>
+<td><input aria-label="N02 Startseiten" autocomplete="off"></td><td><input aria-label="N02 Startwert" autocomplete="off"></td><td><input aria-label="N02 Editor" autocomplete="off"></td><td><input aria-label="N02 Dialog" autocomplete="off"></td><td><input aria-label="N02 iPhone" autocomplete="off"></td><td><input aria-label="N02 pageChange" autocomplete="off"></td><td><input aria-label="N02 Zähler" autocomplete="off"></td><td><input aria-label="N02 Differenz" autocomplete="off"></td><td><input aria-label="N02 Rückseiten" autocomplete="off"></td><td><input aria-label="N02 Wert vor Reset" autocomplete="off"></td><td><input aria-label="N02 Wert nach Reset" autocomplete="off"></td></tr>
+<tr><th>N03 · Run Action<span>Zeile 2 · Wechsel nach B</span></th>
+<td><input aria-label="N03 Startseiten" autocomplete="off"></td><td><input aria-label="N03 Startwert" autocomplete="off"></td><td><input aria-label="N03 Editor" autocomplete="off"></td><td><input aria-label="N03 Dialog" autocomplete="off"></td><td><input aria-label="N03 iPhone" autocomplete="off"></td><td><input aria-label="N03 pageChange" autocomplete="off"></td><td><input aria-label="N03 Zähler" autocomplete="off"></td><td><input aria-label="N03 Differenz" autocomplete="off"></td><td><input aria-label="N03 Rückseiten" autocomplete="off"></td><td><input aria-label="N03 Wert vor Reset" autocomplete="off"></td><td><input aria-label="N03 Wert nach Reset" autocomplete="off"></td></tr>
+<tr><th>N04 · Fingertipp<span>Ganze Taste · Referenz</span></th>
+<td><input aria-label="N04 Startseiten" autocomplete="off"></td><td><input aria-label="N04 Startwert" autocomplete="off"></td><td><input aria-label="N04 Editor" autocomplete="off"></td><td><input aria-label="N04 Dialog" autocomplete="off"></td><td><input aria-label="N04 iPhone" autocomplete="off"></td><td><input aria-label="N04 pageChange" autocomplete="off"></td><td><input aria-label="N04 Zähler" autocomplete="off"></td><td><input aria-label="N04 Differenz" autocomplete="off"></td><td><input aria-label="N04 Rückseiten" autocomplete="off"></td><td><input aria-label="N04 Wert vor Reset" autocomplete="off"></td><td><input aria-label="N04 Wert nach Reset" autocomplete="off"></td></tr>
+</tbody>
+</table>
+</section>
+<footer>
+<div><strong>Quellen getrennt halten</strong>Editor, Dialog und „Werte“ unter Windows, iPhone-Seite laut Sichtprüfung. Code statt Zahl am Gerät als „?“ werten. Ohne Broadcast bleibt die technische Zuordnung offen.</div>
+<div><strong>Auswertung</strong>Bei N01–N03 ist die Zählerwirkung offen. Nur N04 hat den Sollwert Δ +1 und B. Ein Seitenwechsel allein beweist keinen Tastendruck.</div>
+<div><strong>Nach jeder Probe</strong>Erst zurück zu A, dann den unveränderten Wert kontrollieren. „Auf 0“ separat prüfen. Bei unklarer Ausgangslage stoppen. Eingaben werden vom Blatt nicht gespeichert.</div>
+</footer>
+</main>
+</html>

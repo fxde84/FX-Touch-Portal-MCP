@@ -1,0 +1,61 @@
+{
+  "source": "simulation",
+  "live": false,
+  "phone": null,
+  "pages": [
+    {
+      "name": "lab-windows",
+      "confirmed": true,
+      "reason": null,
+      "mainPage": "lab"
+    },
+    {
+      "name": "lab-slash",
+      "confirmed": true,
+      "reason": null,
+      "mainPage": "lab"
+    },
+    {
+      "name": "lab-check",
+      "confirmed": false,
+      "reason": "page-check",
+      "mainPage": "lab"
+    },
+    {
+      "name": "missing-page",
+      "confirmed": false,
+      "reason": "page-check",
+      "mainPage": "unknown"
+    },
+    {
+      "name": "empty-page",
+      "confirmed": false,
+      "reason": "page-check",
+      "mainPage": "unknown"
+    },
+    {
+      "name": "wrong-page",
+      "confirmed": false,
+      "reason": "different-page",
+      "mainPage": "other"
+    },
+    {
+      "name": "wrong-folder",
+      "confirmed": false,
+      "reason": "different-page",
+      "mainPage": "other"
+    },
+    {
+      "name": "bad-page",
+      "confirmed": false,
+      "reason": "invalid-page",
+      "mainPage": "unknown"
+    },
+    {
+      "name": "bad-secondary",
+      "confirmed": false,
+      "reason": "ambiguous-device",
+      "mainPage": "unknown"
+    }
+  ]
+}

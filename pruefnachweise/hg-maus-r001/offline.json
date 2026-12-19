@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-16",
+  "base": "e21e1a7",
+  "simulation": {
+    "transport": "socketpair",
+    "usesTouchPortal": false,
+    "tests": 16,
+    "passed": 16,
+    "added": [
+      "motion_counts",
+      "motion_optional"
+    ],
+    "focusChecks": 6,
+    "phaseChecks": 2,
+    "isolatedSeriesChecks": 5
+  },
+  "archives": {
+    "tablet": "../hg-r001/offline.json",
+    "phone": "../hg-phone-r001/offline.json",
+    "newInstallation": false
+  }
+}

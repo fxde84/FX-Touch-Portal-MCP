@@ -1,0 +1,47 @@
+{
+  "revision": "wert-r001",
+  "archive": "FX-Wertprobe-r001.tpz2",
+  "sha256": "1cac8a83f02c351a1a556505daacbd2c84a32c42f64719d5a08e8838122523b0",
+  "bytes": 7541,
+  "newValues": 0,
+  "counter": "_fxlab_ab_r001_count",
+  "rejected": [
+    "display",
+    "update",
+    "gate",
+    "end",
+    "binding",
+    "reset",
+    "feedback",
+    "action-count"
+  ],
+  "source": "archive-model",
+  "trace": [
+    {
+      "key": 0,
+      "before": 0,
+      "write": true,
+      "after": 1
+    },
+    {
+      "key": 0,
+      "before": 1,
+      "write": false,
+      "after": 1
+    },
+    {
+      "key": 1,
+      "before": 1,
+      "write": true,
+      "after": 2
+    },
+    {
+      "key": 2,
+      "before": 2,
+      "write": true,
+      "after": 0
+    }
+  ],
+  "live": null,
+  "phone": null
+}

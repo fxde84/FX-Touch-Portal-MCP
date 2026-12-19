@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-16",
+  "base": "35108f2",
+  "simulation": {
+    "transport": "socketpair",
+    "usesTouchPortal": false,
+    "tests": 18,
+    "passed": 18,
+    "added": [
+      "connections",
+      "reconnect"
+    ]
+  },
+  "archives": {
+    "tablet": "../hg-r001/offline.json",
+    "phone": "../hg-phone-r001/offline.json",
+    "newInstallation": false
+  }
+}

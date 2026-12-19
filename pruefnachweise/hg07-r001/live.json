@@ -1,0 +1,626 @@
+{
+  "revision": "hg07-r001",
+  "initialRead": {
+    "step": "inspect",
+    "windows": {
+      "sampleStart": "2026-12-16T21:11:21.925+00:00",
+      "phases": {
+        "before": {
+          "samples": 38,
+          "missing": 0,
+          "otherActive": 0,
+          "otherFocus": 0,
+          "maxGapMs": 32
+        },
+        "during": {
+          "samples": 23,
+          "missing": 0,
+          "otherActive": 0,
+          "otherFocus": 0,
+          "maxGapMs": 47
+        },
+        "after": {
+          "samples": 37,
+          "missing": 0,
+          "otherActive": 0,
+          "otherFocus": 0,
+          "maxGapMs": 32
+        }
+      },
+      "focusDeviationIntervals": 0,
+      "firstOtherFocusMs": null,
+      "lastOtherFocusMs": null,
+      "durationMs": 1938,
+      "samples": 98,
+      "missing": 0,
+      "otherActive": 0,
+      "otherFocus": 0,
+      "maxGapMs": 47,
+      "stable": true
+    },
+    "result": {
+      "attempted": false,
+      "sent": false,
+      "before": {
+        "primary": "display",
+        "secondary": "display"
+      }
+    },
+    "profile": "HG06"
+  },
+  "afterImportRead": {
+    "profile": "HG07",
+    "target": null,
+    "step": "inspect",
+    "windows": {
+      "sampleStart": "2026-12-16T21:16:12.870+00:00",
+      "phases": {
+        "before": {
+          "samples": 38,
+          "missing": 0,
+          "otherActive": 0,
+          "otherFocus": 0,
+          "maxGapMs": 32
+        },
+        "during": {
+          "samples": 25,
+          "missing": 0,
+          "otherActive": 0,
+          "otherFocus": 0,
+          "maxGapMs": 32
+        },
+        "after": {
+          "samples": 37,
+          "missing": 0,
+          "otherActive": 0,
+          "otherFocus": 0,
+          "maxGapMs": 32
+        }
+      },
+      "focusDeviationIntervals": 0,
+      "firstOtherFocusMs": null,
+      "lastOtherFocusMs": null,
+      "durationMs": 1968,
+      "samples": 100,
+      "missing": 0,
+      "otherActive": 0,
+      "otherFocus": 0,
+      "maxGapMs": 32,
+      "stable": true
+    },
+    "result": {
+      "attempted": false,
+      "sent": false,
+      "before": {
+        "primary": "solo",
+        "secondary": "display"
+      }
+    }
+  },
+  "installed": {
+    "pages": 69,
+    "manifests": 12,
+    "oldStockUnchanged": true,
+    "bindingsVerified": true
+  },
+  "initialDisplay": {
+    "iPhone": "Farbe, leer, leer auf Blau",
+    "C10": "Farbe, Ring, Ring auf Blau",
+    "editor": null
+  },
+  "steps": [
+    {
+      "profile": "HG07",
+      "target": "phone",
+      "step": "reset",
+      "windows": {
+        "sampleStart": "2026-12-16T21:17:52.121+00:00",
+        "phases": {
+          "before": {
+            "samples": 38,
+            "missing": 0,
+            "otherActive": 0,
+            "otherFocus": 0,
+            "maxGapMs": 32
+          },
+          "during": {
+            "samples": 115,
+            "missing": 0,
+            "otherActive": 0,
+            "otherFocus": 0,
+            "maxGapMs": 47
+          },
+          "after": {
+            "samples": 37,
+            "missing": 0,
+            "otherActive": 0,
+            "otherFocus": 0,
+            "maxGapMs": 32
+          }
+        },
+        "focusDeviationIntervals": 0,
+        "firstOtherFocusMs": null,
+        "lastOtherFocusMs": null,
+        "durationMs": 3796,
+        "samples": 190,
+        "missing": 0,
+        "otherActive": 0,
+        "otherFocus": 0,
+        "maxGapMs": 47,
+        "stable": true
+      },
+      "result": {
+        "attempted": true,
+        "sent": true,
+        "before": {
+          "primary": "solo",
+          "secondary": "display"
+        },
+        "after": {
+          "primary": "solo",
+          "secondary": "display"
+        }
+      },
+      "value": "Basis",
+      "iPhone": "Blau, Ring, Ring",
+      "C10": "Blau, Ring, Ring",
+      "pc": "ungestört"
+    },
+    {
+      "profile": "HG07",
+      "target": "phone",
+      "step": "color",
+      "windows": {
+        "sampleStart": "2026-12-16T21:18:13.861+00:00",
+        "phases": {
+          "before": {
+            "samples": 38,
+            "missing": 0,
+            "otherActive": 0,
+            "otherFocus": 0,
+            "maxGapMs": 32
+          },
+          "during": {
+            "samples": 115,
+            "missing": 0,
+            "otherActive": 0,
+            "otherFocus": 0,
+            "maxGapMs": 32
+          },
+          "after": {
+            "samples": 37,
+            "missing": 0,
+            "otherActive": 0,
+            "otherFocus": 0,
+            "maxGapMs": 32
+          }
+        },
+        "focusDeviationIntervals": 0,
+        "firstOtherFocusMs": null,
+        "lastOtherFocusMs": null,
+        "durationMs": 3812,
+        "samples": 190,
+        "missing": 0,
+        "otherActive": 0,
+        "otherFocus": 0,
+        "maxGapMs": 32,
+        "stable": true
+      },
+      "result": {
+        "attempted": true,
+        "sent": true,
+        "before": {
+          "primary": "solo",
+          "secondary": "display"
+        },
+        "after": {
+          "primary": "solo",
+          "secondary": "display"
+        }
+      },
+      "value": "Farbe",
+      "iPhone": "Türkis, Ring, Ring",
+      "C10": "Blau, Ring, Ring",
+      "pc": "ungestört"
+    },
+    {
+      "profile": "HG07",
+      "target": "tablet",
+      "step": "icon",
+      "windows": {
+        "sampleStart": "2026-12-16T21:19:38.913+00:00",
+        "phases": {
+          "before": {
+            "samples": 38,
+            "missing": 0,
+            "otherActive": 0,
+            "otherFocus": 0,
+            "maxGapMs": 32
+          },
+          "during": {
+            "samples": 116,
+            "missing": 0,
+            "otherActive": 0,
+            "otherFocus": 0,
+            "maxGapMs": 47
+          },
+          "after": {
+            "samples": 37,
+            "missing": 0,
+            "otherActive": 0,
+            "otherFocus": 0,
+            "maxGapMs": 32
+          }
+        },
+        "focusDeviationIntervals": 0,
+        "firstOtherFocusMs": null,
+        "lastOtherFocusMs": null,
+        "durationMs": 3828,
+        "samples": 191,
+        "missing": 0,
+        "otherActive": 0,
+        "otherFocus": 0,
+        "maxGapMs": 47,
+        "stable": true
+      },
+      "result": {
+        "attempted": true,
+        "sent": true,
+        "before": {
+          "primary": "solo",
+          "secondary": "display"
+        },
+        "after": {
+          "primary": "solo",
+          "secondary": "display"
+        }
+      },
+      "value": "Symbol",
+      "iPhone": "Türkis, Ring, Ring",
+      "C10": "Blau, Plus, Ring",
+      "pc": "ungestört"
+    },
+    {
+      "profile": "HG07",
+      "target": "phone",
+      "step": "reset",
+      "windows": {
+        "sampleStart": "2026-12-16T21:20:21.468+00:00",
+        "phases": {
+          "before": {
+            "samples": 38,
+            "missing": 0,
+            "otherActive": 0,
+            "otherFocus": 0,
+            "maxGapMs": 32
+          },
+          "during": {
+            "samples": 116,
+            "missing": 0,
+            "otherActive": 0,
+            "otherFocus": 0,
+            "maxGapMs": 32
+          },
+          "after": {
+            "samples": 37,
+            "missing": 0,
+            "otherActive": 0,
+            "otherFocus": 0,
+            "maxGapMs": 32
+          }
+        },
+        "focusDeviationIntervals": 0,
+        "firstOtherFocusMs": null,
+        "lastOtherFocusMs": null,
+        "durationMs": 3828,
+        "samples": 191,
+        "missing": 0,
+        "otherActive": 0,
+        "otherFocus": 0,
+        "maxGapMs": 32,
+        "stable": true
+      },
+      "result": {
+        "attempted": true,
+        "sent": true,
+        "before": {
+          "primary": "solo",
+          "secondary": "display"
+        },
+        "after": {
+          "primary": "solo",
+          "secondary": "display"
+        }
+      },
+      "value": "Basis",
+      "iPhone": "Blau, Ring, Ring",
+      "C10": "Blau, Plus, Ring",
+      "pc": "ungestört"
+    },
+    {
+      "profile": "HG07",
+      "target": "tablet",
+      "step": "reset",
+      "windows": {
+        "sampleStart": "2026-12-16T21:20:44.660+00:00",
+        "phases": {
+          "before": {
+            "samples": 38,
+            "missing": 0,
+            "otherActive": 0,
+            "otherFocus": 0,
+            "maxGapMs": 32
+          },
+          "during": {
+            "samples": 114,
+            "missing": 0,
+            "otherActive": 0,
+            "otherFocus": 0,
+            "maxGapMs": 47
+          },
+          "after": {
+            "samples": 37,
+            "missing": 0,
+            "otherActive": 0,
+            "otherFocus": 0,
+            "maxGapMs": 32
+          }
+        },
+        "focusDeviationIntervals": 0,
+        "firstOtherFocusMs": null,
+        "lastOtherFocusMs": null,
+        "durationMs": 3797,
+        "samples": 189,
+        "missing": 0,
+        "otherActive": 0,
+        "otherFocus": 0,
+        "maxGapMs": 47,
+        "stable": true
+      },
+      "result": {
+        "attempted": true,
+        "sent": true,
+        "before": {
+          "primary": "solo",
+          "secondary": "display"
+        },
+        "after": {
+          "primary": "solo",
+          "secondary": "display"
+        }
+      },
+      "value": "Basis",
+      "iPhone": "Blau, Ring, Ring",
+      "C10": "Blau, Ring, Ring",
+      "pc": "ungestört"
+    },
+    {
+      "profile": "HG07",
+      "target": "tablet",
+      "step": "color",
+      "windows": {
+        "sampleStart": "2026-12-16T21:21:20.668+00:00",
+        "phases": {
+          "before": {
+            "samples": 38,
+            "missing": 0,
+            "otherActive": 0,
+            "otherFocus": 0,
+            "maxGapMs": 32
+          },
+          "during": {
+            "samples": 115,
+            "missing": 0,
+            "otherActive": 0,
+            "otherFocus": 0,
+            "maxGapMs": 47
+          },
+          "after": {
+            "samples": 37,
+            "missing": 0,
+            "otherActive": 0,
+            "otherFocus": 0,
+            "maxGapMs": 32
+          }
+        },
+        "focusDeviationIntervals": 0,
+        "firstOtherFocusMs": null,
+        "lastOtherFocusMs": null,
+        "durationMs": 3813,
+        "samples": 190,
+        "missing": 0,
+        "otherActive": 0,
+        "otherFocus": 0,
+        "maxGapMs": 47,
+        "stable": true
+      },
+      "result": {
+        "attempted": true,
+        "sent": true,
+        "before": {
+          "primary": "solo",
+          "secondary": "display"
+        },
+        "after": {
+          "primary": "solo",
+          "secondary": "display"
+        }
+      },
+      "value": "Farbe",
+      "iPhone": "Blau, Ring, Ring",
+      "C10": "Türkis, Ring, Ring",
+      "pc": "ungestört"
+    },
+    {
+      "profile": "HG07",
+      "target": "phone",
+      "step": "icon",
+      "windows": {
+        "sampleStart": "2026-12-16T21:21:45.793+00:00",
+        "phases": {
+          "before": {
+            "samples": 38,
+            "missing": 0,
+            "otherActive": 0,
+            "otherFocus": 0,
+            "maxGapMs": 32
+          },
+          "during": {
+            "samples": 115,
+            "missing": 0,
+            "otherActive": 0,
+            "otherFocus": 0,
+            "maxGapMs": 47
+          },
+          "after": {
+            "samples": 37,
+            "missing": 0,
+            "otherActive": 0,
+            "otherFocus": 0,
+            "maxGapMs": 32
+          }
+        },
+        "focusDeviationIntervals": 0,
+        "firstOtherFocusMs": null,
+        "lastOtherFocusMs": null,
+        "durationMs": 3797,
+        "samples": 190,
+        "missing": 0,
+        "otherActive": 0,
+        "otherFocus": 0,
+        "maxGapMs": 47,
+        "stable": true
+      },
+      "result": {
+        "attempted": true,
+        "sent": true,
+        "before": {
+          "primary": "solo",
+          "secondary": "display"
+        },
+        "after": {
+          "primary": "solo",
+          "secondary": "display"
+        }
+      },
+      "value": "Symbol",
+      "iPhone": "Blau, Plus, Ring",
+      "C10": "Türkis, Ring, Ring",
+      "pc": "ungestört"
+    },
+    {
+      "profile": "HG07",
+      "target": "tablet",
+      "step": "reset",
+      "windows": {
+        "sampleStart": "2026-12-16T21:22:45.304+00:00",
+        "phases": {
+          "before": {
+            "samples": 38,
+            "missing": 0,
+            "otherActive": 0,
+            "otherFocus": 0,
+            "maxGapMs": 32
+          },
+          "during": {
+            "samples": 115,
+            "missing": 0,
+            "otherActive": 0,
+            "otherFocus": 0,
+            "maxGapMs": 32
+          },
+          "after": {
+            "samples": 37,
+            "missing": 0,
+            "otherActive": 0,
+            "otherFocus": 0,
+            "maxGapMs": 32
+          }
+        },
+        "focusDeviationIntervals": 0,
+        "firstOtherFocusMs": null,
+        "lastOtherFocusMs": null,
+        "durationMs": 3813,
+        "samples": 190,
+        "missing": 0,
+        "otherActive": 0,
+        "otherFocus": 0,
+        "maxGapMs": 32,
+        "stable": true
+      },
+      "result": {
+        "attempted": true,
+        "sent": true,
+        "before": {
+          "primary": "solo",
+          "secondary": "display"
+        },
+        "after": {
+          "primary": "solo",
+          "secondary": "display"
+        }
+      },
+      "value": "Basis",
+      "iPhone": "Blau, Plus, Ring",
+      "C10": "Blau, Ring, Ring",
+      "pc": "ungestört"
+    },
+    {
+      "profile": "HG07",
+      "target": "phone",
+      "step": "reset",
+      "windows": {
+        "sampleStart": "2026-12-16T21:23:49.165+00:00",
+        "phases": {
+          "before": {
+            "samples": 38,
+            "missing": 0,
+            "otherActive": 0,
+            "otherFocus": 0,
+            "maxGapMs": 32
+          },
+          "during": {
+            "samples": 117,
+            "missing": 0,
+            "otherActive": 0,
+            "otherFocus": 0,
+            "maxGapMs": 47
+          },
+          "after": {
+            "samples": 37,
+            "missing": 0,
+            "otherActive": 0,
+            "otherFocus": 0,
+            "maxGapMs": 32
+          }
+        },
+        "focusDeviationIntervals": 0,
+        "firstOtherFocusMs": null,
+        "lastOtherFocusMs": null,
+        "durationMs": 3844,
+        "samples": 192,
+        "missing": 0,
+        "otherActive": 0,
+        "otherFocus": 0,
+        "maxGapMs": 47,
+        "stable": true
+      },
+      "result": {
+        "attempted": true,
+        "sent": true,
+        "before": {
+          "primary": "solo",
+          "secondary": "display"
+        },
+        "after": {
+          "primary": "solo",
+          "secondary": "display"
+        }
+      },
+      "value": "Basis",
+      "iPhone": "Blau, Ring, Ring",
+      "C10": "Blau, Ring, Ring",
+      "pc": "ungestört"
+    }
+  ]
+}

@@ -1,0 +1,1369 @@
+{
+  "source": "simulation",
+  "transport": "stdio",
+  "cliMatches": true,
+  "calls": 30,
+  "live": false,
+  "attempts": [
+    {
+      "id": "N01",
+      "testNumber": 1,
+      "trigger": "selection",
+      "control": null,
+      "source": "simulation",
+      "start": {
+        "editor": "A",
+        "device": "A",
+        "counter": 0,
+        "session": 1
+      },
+      "windowMs": 1000,
+      "bridge": {
+        "paired": true,
+        "reply": null
+      },
+      "counter": {
+        "source": "unmeasured",
+        "before": 0,
+        "after": null,
+        "delta": null
+      },
+      "editor": {
+        "source": "editor-model",
+        "page": "B",
+        "dialog": null
+      },
+      "pageChange": [
+        {
+          "previous": "A",
+          "page": "B",
+          "atMs": 150,
+          "sameDevice": true
+        }
+      ],
+      "tablet": {
+        "source": "tablet-model",
+        "page": "B",
+        "atMs": 250
+      },
+      "device": {
+        "source": "pageChange+tablet-model",
+        "target": "B",
+        "reason": null
+      },
+      "trace": [],
+      "duplicateBlocked": false,
+      "retries": 0,
+      "firstDeviation": "unmeasured-counter",
+      "flowConfirmed": false,
+      "fullPressConfirmed": false,
+      "realTouch": "untested"
+    },
+    {
+      "id": "N02",
+      "testNumber": 2,
+      "trigger": "showDesktop",
+      "control": null,
+      "source": "simulation",
+      "start": {
+        "editor": "A",
+        "device": "A",
+        "counter": 0,
+        "session": 1
+      },
+      "windowMs": 1000,
+      "bridge": {
+        "paired": true,
+        "reply": null
+      },
+      "counter": {
+        "source": "unmeasured",
+        "before": 0,
+        "after": null,
+        "delta": null
+      },
+      "editor": {
+        "source": "editor-model",
+        "page": "B",
+        "dialog": "closed"
+      },
+      "pageChange": [
+        {
+          "previous": "A",
+          "page": "B",
+          "atMs": 150,
+          "sameDevice": true
+        }
+      ],
+      "tablet": {
+        "source": "tablet-model",
+        "page": "B",
+        "atMs": 250
+      },
+      "device": {
+        "source": "pageChange+tablet-model",
+        "target": "B",
+        "reason": null
+      },
+      "trace": [],
+      "duplicateBlocked": false,
+      "retries": 0,
+      "firstDeviation": "unmeasured-counter",
+      "flowConfirmed": false,
+      "fullPressConfirmed": false,
+      "realTouch": "untested"
+    },
+    {
+      "id": "N03",
+      "testNumber": 3,
+      "trigger": "runSecondLine",
+      "control": null,
+      "source": "simulation",
+      "start": {
+        "editor": "A",
+        "device": "A",
+        "counter": 0,
+        "session": 1
+      },
+      "windowMs": 1000,
+      "bridge": {
+        "paired": true,
+        "reply": null
+      },
+      "counter": {
+        "source": "unmeasured",
+        "before": 0,
+        "after": null,
+        "delta": null
+      },
+      "editor": {
+        "source": "editor-model",
+        "page": "A",
+        "dialog": "open"
+      },
+      "pageChange": [
+        {
+          "previous": "A",
+          "page": "B",
+          "atMs": 150,
+          "sameDevice": true
+        }
+      ],
+      "tablet": {
+        "source": "tablet-model",
+        "page": "B",
+        "atMs": 250
+      },
+      "device": {
+        "source": "pageChange+tablet-model",
+        "target": "B",
+        "reason": null
+      },
+      "trace": [],
+      "duplicateBlocked": false,
+      "retries": 0,
+      "firstDeviation": "unmeasured-counter",
+      "flowConfirmed": false,
+      "fullPressConfirmed": false,
+      "realTouch": "untested"
+    },
+    {
+      "id": "N04",
+      "testNumber": 4,
+      "trigger": "press",
+      "control": null,
+      "source": "simulation",
+      "start": {
+        "editor": "A",
+        "device": "A",
+        "counter": 0,
+        "session": 1
+      },
+      "windowMs": 1000,
+      "bridge": {
+        "paired": true,
+        "reply": null
+      },
+      "counter": {
+        "source": "counter-model",
+        "before": 0,
+        "after": 1,
+        "delta": 1
+      },
+      "editor": {
+        "source": "unmeasured",
+        "page": null,
+        "dialog": null
+      },
+      "pageChange": [
+        {
+          "previous": "A",
+          "page": "B",
+          "atMs": 150,
+          "sameDevice": true
+        }
+      ],
+      "tablet": {
+        "source": "tablet-model",
+        "page": "B",
+        "atMs": 250
+      },
+      "device": {
+        "source": "pageChange+tablet-model",
+        "target": "B",
+        "reason": null
+      },
+      "trace": [
+        "increment",
+        "go-B"
+      ],
+      "duplicateBlocked": false,
+      "retries": 0,
+      "firstDeviation": null,
+      "flowConfirmed": true,
+      "fullPressConfirmed": true,
+      "realTouch": "untested"
+    }
+  ],
+  "controls": [
+    {
+      "id": "N05",
+      "testNumber": 5,
+      "trigger": "press",
+      "control": "page-only",
+      "source": "simulation",
+      "start": {
+        "editor": "A",
+        "device": "A",
+        "counter": 0,
+        "session": 1
+      },
+      "windowMs": 1000,
+      "bridge": {
+        "paired": true,
+        "reply": null
+      },
+      "counter": {
+        "source": "counter-model",
+        "before": 0,
+        "after": 0,
+        "delta": 0
+      },
+      "editor": {
+        "source": "unmeasured",
+        "page": null,
+        "dialog": null
+      },
+      "pageChange": [
+        {
+          "previous": "A",
+          "page": "B",
+          "atMs": 150,
+          "sameDevice": true
+        }
+      ],
+      "tablet": {
+        "source": "tablet-model",
+        "page": "B",
+        "atMs": 250
+      },
+      "device": {
+        "source": "pageChange+tablet-model",
+        "target": "B",
+        "reason": null
+      },
+      "trace": [],
+      "duplicateBlocked": false,
+      "retries": 0,
+      "firstDeviation": "counter",
+      "flowConfirmed": false,
+      "fullPressConfirmed": false,
+      "realTouch": "untested"
+    },
+    {
+      "id": "N06",
+      "testNumber": 6,
+      "trigger": "press",
+      "control": "double-effect",
+      "source": "simulation",
+      "start": {
+        "editor": "A",
+        "device": "A",
+        "counter": 0,
+        "session": 1
+      },
+      "windowMs": 1000,
+      "bridge": {
+        "paired": true,
+        "reply": null
+      },
+      "counter": {
+        "source": "counter-model",
+        "before": 0,
+        "after": 2,
+        "delta": 2
+      },
+      "editor": {
+        "source": "unmeasured",
+        "page": null,
+        "dialog": null
+      },
+      "pageChange": [
+        {
+          "previous": "A",
+          "page": "B",
+          "atMs": 150,
+          "sameDevice": true
+        }
+      ],
+      "tablet": {
+        "source": "tablet-model",
+        "page": "B",
+        "atMs": 250
+      },
+      "device": {
+        "source": "pageChange+tablet-model",
+        "target": "B",
+        "reason": null
+      },
+      "trace": [
+        "increment",
+        "go-B"
+      ],
+      "duplicateBlocked": false,
+      "retries": 0,
+      "firstDeviation": "counter",
+      "flowConfirmed": false,
+      "fullPressConfirmed": false,
+      "realTouch": "untested"
+    },
+    {
+      "id": "N07",
+      "testNumber": 7,
+      "trigger": "press",
+      "control": "no-tablet",
+      "source": "simulation",
+      "start": {
+        "editor": "A",
+        "device": "A",
+        "counter": 0,
+        "session": 1
+      },
+      "windowMs": 1000,
+      "bridge": {
+        "paired": true,
+        "reply": null
+      },
+      "counter": {
+        "source": "counter-model",
+        "before": 0,
+        "after": 1,
+        "delta": 1
+      },
+      "editor": {
+        "source": "unmeasured",
+        "page": null,
+        "dialog": null
+      },
+      "pageChange": [
+        {
+          "previous": "A",
+          "page": "B",
+          "atMs": 150,
+          "sameDevice": true
+        }
+      ],
+      "tablet": null,
+      "device": {
+        "source": "pageChange+tablet-model",
+        "target": null,
+        "reason": "missing-tablet"
+      },
+      "trace": [
+        "increment",
+        "go-B"
+      ],
+      "duplicateBlocked": false,
+      "retries": 0,
+      "firstDeviation": "missing-tablet",
+      "flowConfirmed": false,
+      "fullPressConfirmed": false,
+      "realTouch": "untested"
+    },
+    {
+      "id": "N08",
+      "testNumber": 8,
+      "trigger": "press",
+      "control": "no-broadcast",
+      "source": "simulation",
+      "start": {
+        "editor": "A",
+        "device": "A",
+        "counter": 0,
+        "session": 1
+      },
+      "windowMs": 1000,
+      "bridge": {
+        "paired": true,
+        "reply": null
+      },
+      "counter": {
+        "source": "counter-model",
+        "before": 0,
+        "after": 1,
+        "delta": 1
+      },
+      "editor": {
+        "source": "unmeasured",
+        "page": null,
+        "dialog": null
+      },
+      "pageChange": [],
+      "tablet": {
+        "source": "tablet-model",
+        "page": "B",
+        "atMs": 250
+      },
+      "device": {
+        "source": "pageChange+tablet-model",
+        "target": null,
+        "reason": "missing-broadcast"
+      },
+      "trace": [
+        "increment",
+        "go-B"
+      ],
+      "duplicateBlocked": false,
+      "retries": 0,
+      "firstDeviation": "missing-broadcast",
+      "flowConfirmed": false,
+      "fullPressConfirmed": false,
+      "realTouch": "untested"
+    },
+    {
+      "id": "N09",
+      "testNumber": 9,
+      "trigger": "press",
+      "control": "late",
+      "source": "simulation",
+      "start": {
+        "editor": "A",
+        "device": "A",
+        "counter": 0,
+        "session": 1
+      },
+      "windowMs": 1000,
+      "bridge": {
+        "paired": true,
+        "reply": null
+      },
+      "counter": {
+        "source": "counter-model",
+        "before": 0,
+        "after": 1,
+        "delta": 1
+      },
+      "editor": {
+        "source": "unmeasured",
+        "page": null,
+        "dialog": null
+      },
+      "pageChange": [
+        {
+          "previous": "A",
+          "page": "B",
+          "atMs": 1001,
+          "sameDevice": true
+        }
+      ],
+      "tablet": {
+        "source": "tablet-model",
+        "page": "B",
+        "atMs": 250
+      },
+      "device": {
+        "source": "pageChange+tablet-model",
+        "target": null,
+        "reason": "late-broadcast"
+      },
+      "trace": [
+        "increment",
+        "go-B"
+      ],
+      "duplicateBlocked": false,
+      "retries": 0,
+      "firstDeviation": "late-broadcast",
+      "flowConfirmed": false,
+      "fullPressConfirmed": false,
+      "realTouch": "untested"
+    },
+    {
+      "id": "N10",
+      "testNumber": 10,
+      "trigger": "press",
+      "control": "two-devices",
+      "source": "simulation",
+      "start": {
+        "editor": "A",
+        "device": "A",
+        "counter": 0,
+        "session": 1
+      },
+      "windowMs": 1000,
+      "bridge": {
+        "paired": true,
+        "reply": null
+      },
+      "counter": {
+        "source": "counter-model",
+        "before": 0,
+        "after": 1,
+        "delta": 1
+      },
+      "editor": {
+        "source": "unmeasured",
+        "page": null,
+        "dialog": null
+      },
+      "pageChange": [
+        {
+          "previous": "A",
+          "page": "B",
+          "atMs": 150,
+          "sameDevice": true
+        }
+      ],
+      "tablet": {
+        "source": "tablet-model",
+        "page": "B",
+        "atMs": 250
+      },
+      "device": {
+        "source": "pageChange+tablet-model",
+        "target": null,
+        "reason": "ambiguous-device"
+      },
+      "trace": [
+        "increment",
+        "go-B"
+      ],
+      "duplicateBlocked": false,
+      "retries": 0,
+      "firstDeviation": "ambiguous-device",
+      "flowConfirmed": false,
+      "fullPressConfirmed": false,
+      "realTouch": "untested"
+    },
+    {
+      "id": "N11",
+      "testNumber": 11,
+      "trigger": "press",
+      "control": "manual",
+      "source": "simulation",
+      "start": {
+        "editor": "A",
+        "device": "A",
+        "counter": 0,
+        "session": 1
+      },
+      "windowMs": 1000,
+      "bridge": {
+        "paired": true,
+        "reply": null
+      },
+      "counter": {
+        "source": "counter-model",
+        "before": 0,
+        "after": 1,
+        "delta": 1
+      },
+      "editor": {
+        "source": "unmeasured",
+        "page": null,
+        "dialog": null
+      },
+      "pageChange": [
+        {
+          "previous": "A",
+          "page": "B",
+          "atMs": 150,
+          "sameDevice": true
+        }
+      ],
+      "tablet": {
+        "source": "tablet-model",
+        "page": "B",
+        "atMs": 250
+      },
+      "device": {
+        "source": "pageChange+tablet-model",
+        "target": null,
+        "reason": "manual-change"
+      },
+      "trace": [
+        "increment",
+        "go-B"
+      ],
+      "duplicateBlocked": false,
+      "retries": 0,
+      "firstDeviation": "manual-change",
+      "flowConfirmed": false,
+      "fullPressConfirmed": false,
+      "realTouch": "untested"
+    },
+    {
+      "id": "N12",
+      "testNumber": 12,
+      "trigger": "press",
+      "control": "reconnect",
+      "source": "simulation",
+      "start": {
+        "editor": "A",
+        "device": "A",
+        "counter": 0,
+        "session": 1
+      },
+      "windowMs": 1000,
+      "bridge": {
+        "paired": true,
+        "reply": null
+      },
+      "counter": {
+        "source": "counter-model",
+        "before": 0,
+        "after": 1,
+        "delta": 1
+      },
+      "editor": {
+        "source": "unmeasured",
+        "page": null,
+        "dialog": null
+      },
+      "pageChange": [
+        {
+          "previous": "A",
+          "page": "B",
+          "atMs": 150,
+          "sameDevice": true
+        }
+      ],
+      "tablet": {
+        "source": "tablet-model",
+        "page": "B",
+        "atMs": 250
+      },
+      "device": {
+        "source": "pageChange+tablet-model",
+        "target": null,
+        "reason": "session-changed"
+      },
+      "trace": [
+        "increment",
+        "go-B"
+      ],
+      "duplicateBlocked": false,
+      "retries": 0,
+      "firstDeviation": "session-changed",
+      "flowConfirmed": false,
+      "fullPressConfirmed": false,
+      "realTouch": "untested"
+    },
+    {
+      "id": "N13",
+      "testNumber": 13,
+      "trigger": "press",
+      "control": "cancel",
+      "source": "simulation",
+      "start": {
+        "editor": "A",
+        "device": "A",
+        "counter": 0,
+        "session": 1
+      },
+      "windowMs": 1000,
+      "bridge": {
+        "paired": true,
+        "reply": null
+      },
+      "counter": {
+        "source": "counter-model",
+        "before": 0,
+        "after": 0,
+        "delta": 0
+      },
+      "editor": {
+        "source": "unmeasured",
+        "page": null,
+        "dialog": null
+      },
+      "pageChange": [],
+      "tablet": {
+        "source": "tablet-model",
+        "page": "A",
+        "atMs": 250
+      },
+      "device": {
+        "source": "pageChange+tablet-model",
+        "target": null,
+        "reason": "cancelled"
+      },
+      "trace": [],
+      "duplicateBlocked": false,
+      "retries": 0,
+      "firstDeviation": "cancelled",
+      "flowConfirmed": false,
+      "fullPressConfirmed": false,
+      "realTouch": "untested"
+    },
+    {
+      "id": "N14",
+      "testNumber": 14,
+      "trigger": "press",
+      "control": "wrong-target",
+      "source": "simulation",
+      "start": {
+        "editor": "A",
+        "device": "A",
+        "counter": 0,
+        "session": 1
+      },
+      "windowMs": 1000,
+      "bridge": {
+        "paired": true,
+        "reply": null
+      },
+      "counter": {
+        "source": "counter-model",
+        "before": 0,
+        "after": 1,
+        "delta": 1
+      },
+      "editor": {
+        "source": "unmeasured",
+        "page": null,
+        "dialog": null
+      },
+      "pageChange": [
+        {
+          "previous": "A",
+          "page": "B",
+          "atMs": 150,
+          "sameDevice": true
+        }
+      ],
+      "tablet": {
+        "source": "tablet-model",
+        "page": "A",
+        "atMs": 250
+      },
+      "device": {
+        "source": "pageChange+tablet-model",
+        "target": null,
+        "reason": "conflict"
+      },
+      "trace": [
+        "increment",
+        "go-B"
+      ],
+      "duplicateBlocked": false,
+      "retries": 0,
+      "firstDeviation": "conflict",
+      "flowConfirmed": false,
+      "fullPressConfirmed": false,
+      "realTouch": "untested"
+    },
+    {
+      "id": "N15",
+      "testNumber": 15,
+      "trigger": "press",
+      "control": "foreign-device",
+      "source": "simulation",
+      "start": {
+        "editor": "A",
+        "device": "A",
+        "counter": 0,
+        "session": 1
+      },
+      "windowMs": 1000,
+      "bridge": {
+        "paired": true,
+        "reply": null
+      },
+      "counter": {
+        "source": "counter-model",
+        "before": 0,
+        "after": 1,
+        "delta": 1
+      },
+      "editor": {
+        "source": "unmeasured",
+        "page": null,
+        "dialog": null
+      },
+      "pageChange": [
+        {
+          "previous": "A",
+          "page": "B",
+          "atMs": 150,
+          "sameDevice": false
+        }
+      ],
+      "tablet": {
+        "source": "tablet-model",
+        "page": "B",
+        "atMs": 250
+      },
+      "device": {
+        "source": "pageChange+tablet-model",
+        "target": null,
+        "reason": "foreign-device"
+      },
+      "trace": [
+        "increment",
+        "go-B"
+      ],
+      "duplicateBlocked": false,
+      "retries": 0,
+      "firstDeviation": "foreign-device",
+      "flowConfirmed": false,
+      "fullPressConfirmed": false,
+      "realTouch": "untested"
+    },
+    {
+      "id": "N16",
+      "testNumber": 16,
+      "trigger": "press",
+      "control": "duplicate-broadcast",
+      "source": "simulation",
+      "start": {
+        "editor": "A",
+        "device": "A",
+        "counter": 0,
+        "session": 1
+      },
+      "windowMs": 1000,
+      "bridge": {
+        "paired": true,
+        "reply": null
+      },
+      "counter": {
+        "source": "counter-model",
+        "before": 0,
+        "after": 1,
+        "delta": 1
+      },
+      "editor": {
+        "source": "unmeasured",
+        "page": null,
+        "dialog": null
+      },
+      "pageChange": [
+        {
+          "previous": "A",
+          "page": "B",
+          "atMs": 150,
+          "sameDevice": true
+        },
+        {
+          "previous": "A",
+          "page": "B",
+          "atMs": 175,
+          "sameDevice": true
+        }
+      ],
+      "tablet": {
+        "source": "tablet-model",
+        "page": "B",
+        "atMs": 250
+      },
+      "device": {
+        "source": "pageChange+tablet-model",
+        "target": null,
+        "reason": "ambiguous-broadcast"
+      },
+      "trace": [
+        "increment",
+        "go-B"
+      ],
+      "duplicateBlocked": false,
+      "retries": 0,
+      "firstDeviation": "ambiguous-broadcast",
+      "flowConfirmed": false,
+      "fullPressConfirmed": false,
+      "realTouch": "untested"
+    },
+    {
+      "id": "N17",
+      "testNumber": 17,
+      "trigger": "press",
+      "control": "duplicate-trigger",
+      "source": "simulation",
+      "start": {
+        "editor": "A",
+        "device": "A",
+        "counter": 0,
+        "session": 1
+      },
+      "windowMs": 1000,
+      "bridge": {
+        "paired": true,
+        "reply": null
+      },
+      "counter": {
+        "source": "counter-model",
+        "before": 0,
+        "after": 1,
+        "delta": 1
+      },
+      "editor": {
+        "source": "unmeasured",
+        "page": null,
+        "dialog": null
+      },
+      "pageChange": [
+        {
+          "previous": "A",
+          "page": "B",
+          "atMs": 150,
+          "sameDevice": true
+        }
+      ],
+      "tablet": {
+        "source": "tablet-model",
+        "page": "B",
+        "atMs": 250
+      },
+      "device": {
+        "source": "pageChange+tablet-model",
+        "target": "B",
+        "reason": null
+      },
+      "trace": [
+        "increment",
+        "go-B"
+      ],
+      "duplicateBlocked": true,
+      "retries": 0,
+      "firstDeviation": "duplicate-trigger",
+      "flowConfirmed": false,
+      "fullPressConfirmed": false,
+      "realTouch": "untested"
+    },
+    {
+      "id": "N18",
+      "testNumber": 18,
+      "trigger": "event",
+      "control": "ack-only",
+      "source": "simulation",
+      "start": {
+        "editor": "A",
+        "device": "A",
+        "counter": 0,
+        "session": 1
+      },
+      "windowMs": 1000,
+      "bridge": {
+        "paired": true,
+        "reply": true
+      },
+      "counter": {
+        "source": "counter-model",
+        "before": 0,
+        "after": 0,
+        "delta": 0
+      },
+      "editor": {
+        "source": "unmeasured",
+        "page": null,
+        "dialog": null
+      },
+      "pageChange": [],
+      "tablet": {
+        "source": "tablet-model",
+        "page": "A",
+        "atMs": 250
+      },
+      "device": {
+        "source": "pageChange+tablet-model",
+        "target": null,
+        "reason": "missing-broadcast"
+      },
+      "trace": [],
+      "duplicateBlocked": false,
+      "retries": 0,
+      "firstDeviation": "counter",
+      "flowConfirmed": false,
+      "fullPressConfirmed": false,
+      "realTouch": "untested"
+    },
+    {
+      "id": "N19",
+      "testNumber": 19,
+      "trigger": "event",
+      "control": "event",
+      "source": "simulation",
+      "start": {
+        "editor": "A",
+        "device": "A",
+        "counter": 0,
+        "session": 1
+      },
+      "windowMs": 1000,
+      "bridge": {
+        "paired": true,
+        "reply": true
+      },
+      "counter": {
+        "source": "counter-model",
+        "before": 0,
+        "after": 1,
+        "delta": 1
+      },
+      "editor": {
+        "source": "unmeasured",
+        "page": null,
+        "dialog": null
+      },
+      "pageChange": [
+        {
+          "previous": "A",
+          "page": "B",
+          "atMs": 150,
+          "sameDevice": true
+        }
+      ],
+      "tablet": {
+        "source": "tablet-model",
+        "page": "B",
+        "atMs": 250
+      },
+      "device": {
+        "source": "pageChange+tablet-model",
+        "target": "B",
+        "reason": null
+      },
+      "trace": [
+        "increment",
+        "go-B"
+      ],
+      "duplicateBlocked": false,
+      "retries": 0,
+      "firstDeviation": null,
+      "flowConfirmed": true,
+      "fullPressConfirmed": false,
+      "realTouch": "untested"
+    },
+    {
+      "id": "N20",
+      "testNumber": 20,
+      "trigger": "event",
+      "control": "denied",
+      "source": "simulation",
+      "start": {
+        "editor": "A",
+        "device": "A",
+        "counter": 0,
+        "session": 1
+      },
+      "windowMs": 1000,
+      "bridge": {
+        "paired": true,
+        "reply": null
+      },
+      "counter": {
+        "source": "counter-model",
+        "before": 0,
+        "after": 0,
+        "delta": 0
+      },
+      "editor": {
+        "source": "unmeasured",
+        "page": null,
+        "dialog": null
+      },
+      "pageChange": [],
+      "tablet": {
+        "source": "tablet-model",
+        "page": "A",
+        "atMs": 250
+      },
+      "device": {
+        "source": "pageChange+tablet-model",
+        "target": null,
+        "reason": "missing-broadcast"
+      },
+      "trace": [],
+      "duplicateBlocked": false,
+      "retries": 0,
+      "firstDeviation": "denied",
+      "flowConfirmed": false,
+      "fullPressConfirmed": false,
+      "realTouch": "untested"
+    },
+    {
+      "id": "N21",
+      "testNumber": 21,
+      "trigger": "event",
+      "control": "offline",
+      "source": "simulation",
+      "start": {
+        "editor": "A",
+        "device": "A",
+        "counter": 0,
+        "session": 1
+      },
+      "windowMs": 1000,
+      "bridge": {
+        "paired": false,
+        "reply": null
+      },
+      "counter": {
+        "source": "counter-model",
+        "before": 0,
+        "after": 0,
+        "delta": 0
+      },
+      "editor": {
+        "source": "unmeasured",
+        "page": null,
+        "dialog": null
+      },
+      "pageChange": [],
+      "tablet": {
+        "source": "tablet-model",
+        "page": "A",
+        "atMs": 250
+      },
+      "device": {
+        "source": "pageChange+tablet-model",
+        "target": null,
+        "reason": "missing-broadcast"
+      },
+      "trace": [],
+      "duplicateBlocked": false,
+      "retries": 0,
+      "firstDeviation": "offline",
+      "flowConfirmed": false,
+      "fullPressConfirmed": false,
+      "realTouch": "untested"
+    },
+    {
+      "id": "N22",
+      "testNumber": 22,
+      "trigger": "press",
+      "control": "late-tablet",
+      "source": "simulation",
+      "start": {
+        "editor": "A",
+        "device": "A",
+        "counter": 0,
+        "session": 1
+      },
+      "windowMs": 1000,
+      "bridge": {
+        "paired": true,
+        "reply": null
+      },
+      "counter": {
+        "source": "counter-model",
+        "before": 0,
+        "after": 1,
+        "delta": 1
+      },
+      "editor": {
+        "source": "unmeasured",
+        "page": null,
+        "dialog": null
+      },
+      "pageChange": [
+        {
+          "previous": "A",
+          "page": "B",
+          "atMs": 150,
+          "sameDevice": true
+        }
+      ],
+      "tablet": {
+        "source": "tablet-model",
+        "page": "B",
+        "atMs": 1001
+      },
+      "device": {
+        "source": "pageChange+tablet-model",
+        "target": null,
+        "reason": "late-tablet"
+      },
+      "trace": [
+        "increment",
+        "go-B"
+      ],
+      "duplicateBlocked": false,
+      "retries": 0,
+      "firstDeviation": "late-tablet",
+      "flowConfirmed": false,
+      "fullPressConfirmed": false,
+      "realTouch": "untested"
+    },
+    {
+      "id": "N23",
+      "testNumber": 23,
+      "trigger": "event",
+      "control": "stale-reply",
+      "source": "simulation",
+      "start": {
+        "editor": "A",
+        "device": "A",
+        "counter": 0,
+        "session": 1
+      },
+      "windowMs": 1000,
+      "bridge": {
+        "paired": true,
+        "reply": false
+      },
+      "counter": {
+        "source": "counter-model",
+        "before": 0,
+        "after": 0,
+        "delta": 0
+      },
+      "editor": {
+        "source": "unmeasured",
+        "page": null,
+        "dialog": null
+      },
+      "pageChange": [],
+      "tablet": {
+        "source": "tablet-model",
+        "page": "A",
+        "atMs": 250
+      },
+      "device": {
+        "source": "pageChange+tablet-model",
+        "target": null,
+        "reason": "missing-broadcast"
+      },
+      "trace": [],
+      "duplicateBlocked": false,
+      "retries": 0,
+      "firstDeviation": "stale-reply",
+      "flowConfirmed": false,
+      "fullPressConfirmed": false,
+      "realTouch": "untested"
+    },
+    {
+      "id": "N24",
+      "testNumber": 24,
+      "trigger": "press",
+      "control": "wrong-start",
+      "source": "simulation",
+      "start": {
+        "editor": "A",
+        "device": "A",
+        "counter": 0,
+        "session": 1
+      },
+      "windowMs": 1000,
+      "bridge": {
+        "paired": true,
+        "reply": null
+      },
+      "counter": {
+        "source": "counter-model",
+        "before": 0,
+        "after": 1,
+        "delta": 1
+      },
+      "editor": {
+        "source": "unmeasured",
+        "page": null,
+        "dialog": null
+      },
+      "pageChange": [
+        {
+          "previous": "B",
+          "page": "B",
+          "atMs": 150,
+          "sameDevice": true
+        }
+      ],
+      "tablet": {
+        "source": "tablet-model",
+        "page": "B",
+        "atMs": 250
+      },
+      "device": {
+        "source": "pageChange+tablet-model",
+        "target": null,
+        "reason": "wrong-start"
+      },
+      "trace": [
+        "increment",
+        "go-B"
+      ],
+      "duplicateBlocked": false,
+      "retries": 0,
+      "firstDeviation": "wrong-start",
+      "flowConfirmed": false,
+      "fullPressConfirmed": false,
+      "realTouch": "untested"
+    },
+    {
+      "id": "N25",
+      "testNumber": 25,
+      "trigger": "press",
+      "control": "wrong-order",
+      "source": "simulation",
+      "start": {
+        "editor": "A",
+        "device": "A",
+        "counter": 0,
+        "session": 1
+      },
+      "windowMs": 1000,
+      "bridge": {
+        "paired": true,
+        "reply": null
+      },
+      "counter": {
+        "source": "counter-model",
+        "before": 0,
+        "after": 1,
+        "delta": 1
+      },
+      "editor": {
+        "source": "unmeasured",
+        "page": null,
+        "dialog": null
+      },
+      "pageChange": [
+        {
+          "previous": "A",
+          "page": "B",
+          "atMs": 150,
+          "sameDevice": true
+        }
+      ],
+      "tablet": {
+        "source": "tablet-model",
+        "page": "B",
+        "atMs": 250
+      },
+      "device": {
+        "source": "pageChange+tablet-model",
+        "target": "B",
+        "reason": null
+      },
+      "trace": [
+        "go-B",
+        "increment"
+      ],
+      "duplicateBlocked": false,
+      "retries": 0,
+      "firstDeviation": "order",
+      "flowConfirmed": false,
+      "fullPressConfirmed": false,
+      "realTouch": "untested"
+    }
+  ]
+}

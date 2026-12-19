@@ -1,0 +1,32 @@
+{
+  "source": "archive",
+  "revision": "halten-r001",
+  "archive": "FX-Halteprobe-r001.tpz2",
+  "sha256": "d5e240258e181ab969cc297f20679bb2dce3bd5d34546c88a17dd218695ceb1c",
+  "bytes": 3783,
+  "pages": 1,
+  "pulse": {
+    "title": "Tippen",
+    "timerMs": 350
+  },
+  "hold": {
+    "title": "Halten",
+    "temporary": "Gehalten",
+    "timerMs": null,
+    "actions": 0
+  },
+  "rejected": [
+    "positions",
+    "id",
+    "label",
+    "rest",
+    "extra",
+    "pulse",
+    "press",
+    "hold",
+    "unexpected"
+  ],
+  "live": null,
+  "phone": null,
+  "plugin": false
+}

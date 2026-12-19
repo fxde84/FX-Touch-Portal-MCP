@@ -1,0 +1,139 @@
+{
+  "source": "archive",
+  "live": false,
+  "phone": null,
+  "plugin": {
+    "component": "de.fxde84.fxtest",
+    "api": 10,
+    "manifestVersion": 2,
+    "profiles": [
+      {
+        "profile": "ping",
+        "event": "de.fxde84.fxtest.ping.start",
+        "reply": "de.fxde84.fxtest.ping.reply",
+        "dataFields": 1,
+        "hold": false,
+        "change": false
+      },
+      {
+        "profile": "discord.status",
+        "event": "de.fxde84.fxtest.discord.status.start",
+        "reply": "de.fxde84.fxtest.discord.status.reply",
+        "dataFields": 4,
+        "hold": false,
+        "change": false
+      },
+      {
+        "profile": "discord.target",
+        "event": "de.fxde84.fxtest.discord.target.start",
+        "reply": "de.fxde84.fxtest.discord.target.reply",
+        "dataFields": 1,
+        "hold": false,
+        "change": true
+      },
+      {
+        "profile": "discord.return",
+        "event": "de.fxde84.fxtest.discord.return.start",
+        "reply": "de.fxde84.fxtest.discord.return.reply",
+        "dataFields": 1,
+        "hold": false,
+        "change": true
+      },
+      {
+        "profile": "discord.cards",
+        "event": "de.fxde84.fxtest.discord.cards.start",
+        "reply": "de.fxde84.fxtest.discord.cards.reply",
+        "dataFields": 28,
+        "hold": false,
+        "change": false
+      }
+    ],
+    "states": 0,
+    "connectors": 0,
+    "declared": true,
+    "installed": null,
+    "configured": null,
+    "live": null,
+    "sources": [
+      "r002-reference",
+      "r003-offline"
+    ]
+  },
+  "laboratory": {
+    "pages": 4,
+    "buttonsAndLabels": 14,
+    "values": 1,
+    "packages": [
+      {
+        "pages": 2,
+        "navigationLinks": 2,
+        "types": {
+          "CALCULATE_STATES_ACTION": 1,
+          "GOTO_PAGE_ACTION": 2,
+          "SET_CUSTOM_STATE_ACTION": 1
+        },
+        "declaredValues": 1,
+        "externalValueIds": [],
+        "archive": "FX-Labor-AB-r001.tpz2"
+      },
+      {
+        "pages": 1,
+        "navigationLinks": 0,
+        "types": {
+          "CHANGE_BUTTON_VISUALS_ACTION": 2,
+          "TIMER_ACTION": 1
+        },
+        "declaredValues": 0,
+        "externalValueIds": [],
+        "archive": "FX-Standardtaste-r001.tpz2"
+      },
+      {
+        "pages": 1,
+        "navigationLinks": 0,
+        "types": {
+          "AUTO_UPDATE_EVENT": 1,
+          "CALCULATE_STATES_ACTION": 2,
+          "CHANGE_BUTTON_VISUALS_ACTION": 6,
+          "EXTENDED_IF_STATEMENT": 1,
+          "LOGIC_IF_END_ACTION": 1,
+          "SET_CUSTOM_STATE_ACTION": 1,
+          "TIMER_ACTION": 3
+        },
+        "declaredValues": 0,
+        "externalValueIds": [
+          "_fxlab_ab_r001_count"
+        ],
+        "archive": "FX-Wertprobe-r001.tpz2"
+      }
+    ]
+  },
+  "rejected": [
+    "component",
+    "declaration-count",
+    "capabilities",
+    "pair",
+    "ticket",
+    "action-kind",
+    "fields",
+    "access",
+    "size",
+    "zip",
+    "zip",
+    "members",
+    "members",
+    "version",
+    "duplicate-key",
+    "missing-value",
+    "page-id",
+    "page-title",
+    "button-id",
+    "matrix",
+    "extent",
+    "hidden",
+    "extra",
+    "action",
+    "destination",
+    "binding",
+    "duplicate-value"
+  ]
+}

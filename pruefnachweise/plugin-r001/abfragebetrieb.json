@@ -1,0 +1,112 @@
+{
+  "profile": "media.demo.status",
+  "source": "simulation",
+  "transport": "stdio",
+  "live": false,
+  "policy": {
+    "minMs": 250,
+    "maxMs": 1000,
+    "bridgeMs": 350,
+    "callMs": 2500,
+    "totalMs": 20000,
+    "maxCalls": 12
+  },
+  "virtualPause": "passed",
+  "processes": 7,
+  "calls": 10,
+  "elapsedMs": 5849,
+  "results": [
+    {
+      "processNumber": 1,
+      "fault": "ok",
+      "startMs": 147,
+      "durationMs": 31,
+      "result": "stopped",
+      "playback": "stopped",
+      "nextGapMs": 250
+    },
+    {
+      "processNumber": 1,
+      "fault": "ok",
+      "startMs": 436,
+      "durationMs": 3,
+      "result": "stopped",
+      "playback": "stopped",
+      "nextGapMs": 250
+    },
+    {
+      "processNumber": 2,
+      "fault": "missing",
+      "startMs": 741,
+      "durationMs": 390,
+      "result": "timeout",
+      "playback": null,
+      "nextGapMs": 500
+    },
+    {
+      "processNumber": 2,
+      "fault": "missing",
+      "startMs": 1633,
+      "durationMs": 360,
+      "result": "timeout",
+      "playback": null,
+      "nextGapMs": 1000
+    },
+    {
+      "processNumber": 3,
+      "fault": "old",
+      "startMs": 2994,
+      "durationMs": 387,
+      "result": "stale-ticket",
+      "playback": null,
+      "nextGapMs": 1000
+    },
+    {
+      "processNumber": 4,
+      "fault": "ok",
+      "startMs": 4387,
+      "durationMs": 36,
+      "result": "stopped",
+      "playback": "stopped",
+      "nextGapMs": 250
+    },
+    {
+      "processNumber": 4,
+      "fault": "ok",
+      "startMs": 4673,
+      "durationMs": 2,
+      "result": "stopped",
+      "playback": "stopped",
+      "nextGapMs": 250
+    },
+    {
+      "processNumber": 5,
+      "fault": "offline",
+      "startMs": 4926,
+      "durationMs": 6,
+      "result": "bridge-offline",
+      "playback": null,
+      "nextGapMs": 500
+    },
+    {
+      "processNumber": 6,
+      "fault": "ok",
+      "startMs": 5441,
+      "durationMs": 36,
+      "result": "stopped",
+      "playback": "stopped",
+      "nextGapMs": 250
+    },
+    {
+      "processNumber": 7,
+      "fault": "missing",
+      "startMs": 5729,
+      "durationMs": 108,
+      "result": "cancelled",
+      "playback": null,
+      "nextGapMs": null
+    }
+  ],
+  "cleanup": true,
+  "passed": true
+}

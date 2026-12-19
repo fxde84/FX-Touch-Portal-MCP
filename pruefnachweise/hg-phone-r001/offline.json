@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-16",
+  "revision": "hg-phone-r001",
+  "archive": {
+    "api": 10,
+    "version": 1,
+    "members": [
+      "fxhgphone/entry.tp"
+    ],
+    "autoStart": false,
+    "events": 2,
+    "sha256": "3c6e477e766464095c5ebc6530fa6214e555a7738eab9eb02dd825e8927369fc",
+    "manifestSha256": "e35917ddb1463251659170e8371d11198cd80ac1c8ead40da2b065bf954366a1"
+  },
+  "tabletArchiveUnchanged": true,
+  "simulation": {
+    "usesTouchPortal": false,
+    "transport": "socketpair",
+    "tests": 14,
+    "passed": 14,
+    "previous": 9,
+    "additional": [
+      "phone_archive",
+      "phone_dispatch",
+      "phone_guards",
+      "phone_review",
+      "phone_routes"
+    ]
+  }
+}

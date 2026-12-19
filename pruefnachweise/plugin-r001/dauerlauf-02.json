@@ -1,0 +1,63 @@
+{
+  "source": "simulation",
+  "transport": "stdio",
+  "live": false,
+  "limits": {
+    "minutes": 12,
+    "periodMs": 1000,
+    "replyMs": 3500,
+    "maxRssMiB": 256,
+    "maxHeapMiB": 128,
+    "maxRssGrowthMiB": 64,
+    "maxSockets": 10,
+    "maxTimers": 12,
+    "closeMs": 5000
+  },
+  "elapsedMs": 720009,
+  "completed": 720,
+  "skipped": 0,
+  "counters": {
+    "list_profiles": 1,
+    "run_test": 3,
+    "get_states": 720,
+    "get_status": 72,
+    "get_test_report": 4
+  },
+  "errors": 0,
+  "earlyChecks": 2,
+  "expiryChecks": 2,
+  "peakReplyMs": 40,
+  "measurements": 143,
+  "peakRssMiB": 68.6,
+  "peakHeapMiB": 24.4,
+  "rssMedianGrowthMiB": 7.9,
+  "peakSockets": 3,
+  "peakTimers": 0,
+  "initial": {
+    "event": "start",
+    "sockets": 0,
+    "timers": 0,
+    "rss": 42471424,
+    "heapUsed": 4298016
+  },
+  "last": {
+    "event": "exit",
+    "sockets": 0,
+    "timers": 0,
+    "rss": 71389184,
+    "heapUsed": 20715912
+  },
+  "closeMs": 11,
+  "checks": {
+    "duration": true,
+    "samples": true,
+    "replies": true,
+    "reports": true,
+    "rss": true,
+    "heap": true,
+    "handles": true,
+    "exit": true,
+    "cleanup": true
+  },
+  "passed": true
+}
