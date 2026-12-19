@@ -4,6 +4,9 @@ const {serve} = require('../../packages/protocol/stdio.cjs');
 
 function select(args) {
   const [mode,fault='ok',...other] = args;
+  if (args.length===1 && mode==='--jobs-simulation') {
+    return require('../../modules/jobs/simulation.cjs');
+  }
   if (args.length===1 && mode==='--ausrichtung-live') {
     return require('../../modules/orientation/live.cjs');
   }
