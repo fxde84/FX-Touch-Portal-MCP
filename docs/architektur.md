@@ -5,7 +5,7 @@
 1. Der Client startet [mcp.cjs](../mcp.cjs) mit genau einem Betriebsmodus. Die [Modusauswahl](../apps/mcp-server/index.cjs) entscheidet, welche Module verfügbar sind. Der Standardaufruf ohne Modus wird abgelehnt.
 2. [stdio](../packages/protocol/stdio.cjs) übernimmt Werkzeugliste, Aufrufe, Abbruch und Prozessende. Die beiden Seitenlabore nutzen denselben Transport mit eigenen Simulationen.
 3. Das jeweilige [Fachmodul](../modules) prüft seine festen Eingabefelder. In der Simulation sind nur registrierte Adapter und benannte Prüfungen zulässig. [Die CLI](../apps/cli/index.cjs) arbeitet ausschließlich mit der allgemeinen Simulation.
-4. Der [Verbindungsdienst](../modules/connection/service.cjs) nutzt die lokale r002-Prüfung. Das Plugin unter [fxtest](../fxtest) behält Verzeichnis, Komponenten-ID und die bisherigen Profilverträge. [Der Paketbau](../scripts/pruefen.py) erwartet diese Pfade.
+4. Der [Verbindungsdienst](../modules/connection/service.cjs) nutzt die lokale r002-Prüfung. Der [lokale Client](../packages/bridge/client.cjs) prüft Sitzung und Referenzdateien. Der [Paketbau](../tools/verification/pruefen.py) übernimmt die Quellen aus [apps/touch-portal-plugin](../apps/touch-portal-plugin) und behält den internen Paketpfad `fxtest/`, die Komponenten-ID und die Profilverträge bei.
 
 ## Kompatibilität
 
@@ -13,7 +13,7 @@
 |---|---|---|
 | Server und CLI | 0.5.0 | Softwareversion aus package.json |
 | Lokaler Rundlauf | r002, Manifest 2, API 10 | Erwartet die exakte Referenzinstallation einschließlich eingerichtetem Ereignis und aktiver Sitzung |
-| Vergleichsarchiv | r003 | Historische Quellen unter referenz/r003 |
+| Vergleichsarchiv | r003 | Historische Quellen unter [references/r003](../references/r003) |
 | Simulationsmodell | r004 | Synthetische Daten für das bisherige Profilmodell |
 | Drehungsarchiv | r005, Manifest 3, API 10 | Zusätzliche Aktion für Ausrichtung, isoliert geprüft |
 
@@ -28,6 +28,6 @@ Die Pakete verwenden dieselbe Plugin-ID. Ein Wechsel kann eine bestehende Einric
 
 ## Prüfbereiche
 
-Die Tests unter `tests/` prüfen Verträge und Transport. Die Verzeichnisse `hg/`, `haltesignale/`, `seitenlabor/`, `hintergrund/` und `ausrichtung/` enthalten spezialisierte Versuche. Ältere Skripte für direkte Desktop-Aufrufe sind kein Teil des automatischen Live-Betriebs. Die Gesamtprüfung nutzt ausgewählte Offline-Einstiege und erstellt Seitenarchive in einer temporären Kopie. Originalexporte und Geräteabnahmen sind separat erforderlich.
+Die Tests unter `tests/` prüfen Verträge und Transport. Die [Experimente](../experiments) enthalten Versuche zu Anzeige, Fokus, Haltesignalen und Seitenaufbau. Das [Drehungsmodul](../modules/orientation) trennt Dienst, Seitengeneratoren, Ereignisse und Prüfungen. Ältere Skripte für direkte Desktop-Aufrufe sind kein Teil des automatischen Live-Betriebs. Die Gesamtprüfung nutzt ausgewählte Offline-Einstiege und erstellt Seitenarchive in einer temporären Kopie. Originalexporte und Geräteabnahmen sind separat erforderlich.
 
 Neue Touch-Portal-Seiten benötigen in beiden Ausrichtungen eine sichtbare Taste „Zurück zu Main“ mit direktem Ziel `(main)`.

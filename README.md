@@ -56,4 +56,4 @@ python -B scripts/gesamt.py
 
 Der zweite Befehl umfasst die Node-Tests, Archivvergleiche, Labor- und Browserprüfungen und isolierte Prozessläufe. Er benötigt einen Git-Klon und lokale Loopback-Verbindungen. Das Ergebnis steht bei Erfolg in `.build/gesamt.json`. Desktop und Geräte werden separat geprüft. Es erfolgen keine Installation und kein Zugriff auf Discord oder OBS.
 
-[Architektur und Prüfgrenzen](docs/architektur.md) · [Hintergrundaufträge](docs/auftraege.md) · [Änderungen](CHANGELOG.md) · [Planung](ROADMAP.md)
+[Projektstruktur](docs/struktur.md) · [Architektur und Prüfgrenzen](docs/architektur.md) · [Hintergrundaufträge](docs/auftraege.md) · [Änderungen](CHANGELOG.md) · [Planung](ROADMAP.md)
