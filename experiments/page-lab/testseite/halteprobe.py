@@ -1,12 +1,10 @@
 """Zwei optische Standardtasten. Kein Plugin, kein Wert und keine Tastatureingabe."""
 from io import BytesIO
-from pathlib import Path
 from zipfile import ZipFile, ZipInfo
 
-from bauen import compact
+from bauen import OUTPUT, compact
 from standardtaste import DOWN, appearance, feedback, page as template, standardtaste
 
-from bauen import OUTPUT
 PACKAGE = OUTPUT / "FX-Halteprobe-r001.tpz2"
 
 

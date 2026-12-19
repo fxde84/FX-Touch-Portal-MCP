@@ -2,7 +2,7 @@
 import json
 
 import anzeige as original
-from werkbank import OUTPUT, HERE
+from werkbank import OUTPUT
 
 TITLE = 'FX Anzeige A r001'
 PLUGIN = 'de.fxde84.fxhgsolo'

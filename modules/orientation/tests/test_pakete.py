@@ -1,7 +1,7 @@
 """Archivkontrollen und Übergabe der eingebetteten Testinhalte an den Offline-Browser."""
 import _pages
 import json
-from pakete import OUTPUT, HERE, inspect_package, package, compact
+from pakete import OUTPUT, inspect_package, package, compact
 
 
 def extract():

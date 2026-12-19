@@ -1,6 +1,6 @@
 """Native Drehprobe für ein Tablet. Das vorhandene r006-Ereignis liefert die Richtung."""
 import json
-from pakete import OUTPUT, HERE, standardtaste, page, package, write, compact, check
+from pakete import OUTPUT, standardtaste, page, package, write, compact, check
 from zustand_r004 import op
 from ereignis_r006 import VALUES as SENSOR, ref
 from nativ_r005 import KEYS, switch, value

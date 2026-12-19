@@ -1,12 +1,10 @@
 """Eine neutrale Seite für den Gerätevergleich. Kein Zugriff auf Touch Portal."""
 from io import BytesIO
-from pathlib import Path
 from zipfile import ZipFile, ZipInfo
 
-from bauen import compact
+from bauen import OUTPUT, compact
 from standardtaste import feedback, page as template, standardtaste
 
-from bauen import OUTPUT
 PACKAGE = OUTPUT / "FX-Sichtprobe-r001.tpz2"
 LABELS = (
     ("Links", "Größe", "Zwei Wörter", "Rechts"),

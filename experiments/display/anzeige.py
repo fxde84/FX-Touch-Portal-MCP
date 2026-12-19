@@ -7,7 +7,7 @@ from struct import pack
 from zipfile import ZipFile
 from zlib import compress, crc32
 
-from werkbank import OUTPUT, HERE, archive, package
+from werkbank import OUTPUT, archive, package
 from standardtaste import READY, DOWN, appearance, page, standardtaste
 
 TITLE = 'FX Anzeige r001'

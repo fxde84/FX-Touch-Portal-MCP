@@ -1,12 +1,10 @@
 """Eine lokale Testseite für den vorhandenen A/B-Laborzähler. Kein Profilzugriff."""
 from io import BytesIO
-from pathlib import Path
 from zipfile import ZipFile, ZipInfo
 
-from bauen import REF, VALUE, color, compact, increment, reset
+from bauen import OUTPUT, REF, VALUE, color, compact, increment, reset
 from standardtaste import feedback, page as blank_with_sample, standardtaste
 
-from bauen import OUTPUT
 PACKAGE = OUTPUT / "FX-Wertprobe-r001.tpz2"
 
 

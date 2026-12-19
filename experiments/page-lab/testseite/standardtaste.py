@@ -1,12 +1,9 @@
 """Sichtbare Labortasten und eine isolierte Druckprobe. Kein Profilzugriff."""
 from io import BytesIO
-from pathlib import Path
 from zipfile import ZipFile, ZipInfo
 
-from bauen import color, compact, tile
+from bauen import OUTPUT, color, compact, tile
 
-HERE = Path(__file__).resolve().parent
-from bauen import OUTPUT
 PACKAGE = OUTPUT / "FX-Standardtaste-r001.tpz2"
 PAPER = "0B1826"
 INK = "FFFFFF"

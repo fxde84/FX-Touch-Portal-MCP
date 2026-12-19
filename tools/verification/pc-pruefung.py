@@ -37,14 +37,27 @@ def audit():
     verify(__debug__ and OUT.resolve() == OUT, "Buildordner oder Python-Modus prüfen")
     OUT.mkdir(exist_ok=True)
     before = session_dirs()
-    run(*PY, "scripts/gesamt.py", timeout=180)
-    report = json.loads((OUT / "r004.json").read_bytes())
+    run(*PY, "scripts/gesamt.py", timeout=600)
+    report = json.loads((OUT / "gesamt.json").read_bytes())
     original = reference("r004/offline")
-    verify(report["archive"] == original["archive"], "r003-Prüfpaket weicht ab")
-    verify(report["simulation"] == original["simulation"], "Abweichung vom CLI/MCP-Vergleich")
+    verify(report["archives"]["r003"] == original["archive"], "r003-Prüfpaket weicht ab")
+    previous = original["simulation"]
+    simulation = report["simulation"]
+    for key in ("transport", "cliMatches", "states", "cases", "errors"):
+        verify(simulation[key] == previous[key], "Abweichung im Vergleich " + key)
+    verify(simulation["status"] == {**previous["status"], "version": report["version"]},
+           "Geänderter Rundlauf")
+    verify(simulation["connection"] == {**simulation["status"], "roundtrip": "untested"},
+           "Status mit Seiteneffekt")
+    tools = previous["tools"].copy()
+    tools.insert(1, "run_connection_test")
+    tools.append("get_capabilities")
+    verify(simulation["tools"] == tools, "Werkzeugliste weicht ab")
+    verify([tool["name"] for tool in simulation["capabilities"]["tools"]] == tools, "Katalog weicht ab")
     old, current = (dict(item["reference"]) for item in (original, report))
     python = current.pop("python")
     old.pop("python")
+    old["base"] = "r002"
     verify(old == current, "r002-Referenz weicht ab")
     run("node", "experiments/page-lab/editor-test.cjs", "--check")
     navigation = reference("r004/editor-navigation")
@@ -73,7 +86,7 @@ def audit():
         "source": "archive-and-simulation", "live": False, "phone": None,
         "runtime": {"node": current["node"], "python": python},
         "r002Matches": True, "r003Matches": True, "tests": report["tests"],
-        "main": {"matchesR004": True, "cases": len(report["simulation"]["cases"]),
+        "main": {"matchesR004Cases": True, "cases": len(report["simulation"]["cases"]),
                  "tools": len(report["simulation"]["tools"])},
         "editor": {"navigation": len(navigation["attempts"]) + len(navigation["controls"]),
                    "values": len(values["values"]), "hold": len(hold["attempts"]),
@@ -97,7 +110,12 @@ if __name__ == "__main__":
         verify(result["runtime"]["python"].startswith("3.12."), "Python 3.12 erforderlich")
         # Der Python-Patchstand ist dokumentiert. Alle Archivprüfsummen müssen trotzdem stimmen.
         verify(result["runtime"]["node"] == expected["runtime"]["node"], "Node-Version weicht ab")
-        verify({**result, "runtime": expected["runtime"]} == expected, "PC-Beleg weicht ab")
+        # r004 hatte fünf Werkzeuge und weniger Tests. Die Referenz bleibt unverändert.
+        verify(result["tests"]["pass"] == result["tests"]["tests"] >= expected["tests"]["tests"],
+               "Fehlende Testfälle")
+        verify(result["main"]["cases"] == expected["main"]["cases"], "Andere Fallzahl")
+        for key in expected.keys() - {"runtime", "main", "tests"}:
+            verify(result[key] == expected[key], "PC-Beleg weicht ab bei " + key)
         print("PC-Prüfung bestanden | Offline-Beleg bestätigt | Dauerlauf separat")
     else:
         print(json.dumps(result, indent=2, ensure_ascii=False))

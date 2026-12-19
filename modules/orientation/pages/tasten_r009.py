@@ -1,6 +1,6 @@
 """Native Einzelprobe für Druckquelle, Buttonoptik und getrennte Schaltwerte."""
 import json
-from pakete import OUTPUT, HERE, standardtaste, page, package, write, compact
+from pakete import OUTPUT, standardtaste, page, package, write, compact
 from zustand_r004 import op, appearance, COLORS
 from bauen import color
 

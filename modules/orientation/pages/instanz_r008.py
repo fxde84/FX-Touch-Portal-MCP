@@ -1,6 +1,6 @@
 """Zwei native Ziele ohne eigene Navigation. Die Instanz wählt das Windows-Ereignis."""
 import json
-from pakete import OUTPUT, HERE, standardtaste, package, write, compact, check
+from pakete import OUTPUT, standardtaste, package, write, compact, check
 import automatik_r007 as prior
 
 FILE = OUTPUT / 'FX-Drehung-Instanz-r008.tpz2'

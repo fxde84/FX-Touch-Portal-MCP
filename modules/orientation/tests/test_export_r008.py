@@ -4,9 +4,10 @@ import json
 from hashlib import sha256
 from io import BytesIO
 from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
-from instanz_r008 import HERE, archive, check
+from instanz_r008 import archive, check
+from pakete import ROOT
 
-SOURCE = HERE.parents[2] / '.local' / 'exports' / 'orientation'
+SOURCE = ROOT / '.local' / 'exports' / 'orientation'
 FOLDER = SOURCE / 'export-r008'
 TPZ = 'FX-Drehung-r008.tpz2'
 TPE = 'FX-r008-Drehung-je-Instanz.tpe'

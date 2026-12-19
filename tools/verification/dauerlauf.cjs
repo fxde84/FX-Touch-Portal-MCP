@@ -47,7 +47,7 @@ async function run() {
   let elapsedMs,closeMs,completed=0,expiryChecks=0,earlyChecks=0,skipped=0;
   try {
     await client.connect(transport,{timeout:5000});
-    assert.equal((await client.listTools()).tools.length,5);
+    assert.equal((await client.listTools()).tools.length,7);
     const {profiles,limits:policy}=await call('list_profiles');
     assert.equal(policy.ttlMs,300000);
     assert.equal(profiles.length,5);
@@ -82,7 +82,7 @@ async function run() {
       assert.ok(!data.error && data.state);
       assert.equal(data.valid,profile!=='tp.obs.stream.status');
       if (completed%10===0) {
-        assert.equal((await call('get_status',{roundtrip:true})).roundtrip,'passed');
+        assert.equal((await call('run_connection_test',{})).roundtrip,'passed');
         assert.equal(files().filter(f=>!before.includes(f)).length,1);
       }
       completed++;

@@ -31,6 +31,7 @@ run(sys.executable, "-B", "tools/verification/pruefen.py")
 archives = {rev: json.loads((OUT / file).read_bytes()) for rev, file in
             [("r003", "offline-pruefung.json"), ("r005", "offline-pruefung-r005.json")]}
 assert all(item["revision"] == rev for rev, item in archives.items())
+run(sys.executable, "-B", "experiments/page-lab/pakete.py")
 print("r003 · Manifest, Paketinhalt und lokale Simulation geprüft")
 run("node", "modules/orientation/tests/test.cjs")
 run("node", "modules/orientation/tests/test_live.cjs")

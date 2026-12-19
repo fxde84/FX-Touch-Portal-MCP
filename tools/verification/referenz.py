@@ -18,7 +18,9 @@ with tempfile.TemporaryDirectory(dir=OUT, prefix="r002-") as tmp:
     evidence = Path("pruefnachweise/uebergang")
     for path in [Path("referenz/r002-entry.json"), evidence / "quellabgleich.json",
                  evidence / "offline-pruefung.json"]:
-        project = Path('references' if path.parts[0] == 'referenz' else 'references/evidence', *path.parts[1:])
+        # Historische Archivpfade bleiben im Referenzbaum unverändert.
+        base = "references" if path.parts[0] == "referenz" else "references/evidence"
+        project = Path(base, *path.parts[1:])
         assert (ROOT / project).read_bytes() == (work / path).read_bytes(), path
     sources = json.loads((work / evidence / "quellabgleich.json").read_bytes())
     for item in sources:
@@ -30,6 +32,13 @@ with tempfile.TemporaryDirectory(dir=OUT, prefix="r002-") as tmp:
     result = json.loads(report.read_bytes())
     for key in ("manifest", "profiles", "simulation", "runtime"):
         assert result[key] == old[key], key
+    artifact = "fx-testbruecke-r002-vergleich.tpp"
+    payload = (work / ".build" / artifact).read_bytes()
+    assert hashlib.sha256(payload).hexdigest() == result["sha256"]
+    target = OUT / artifact
+    if target.is_symlink():
+        raise ValueError("Ungültiges Archivziel")
+    target.write_bytes(payload)
     print(json.dumps({"base": BASE, "sources": len(sources), "unchanged": True,
                       "simulationMatches": True, "packageMatches": result["sha256"] == old["sha256"],
                       "sha256": result["sha256"], "python": sys.version.split()[0], "node": result["node"]}))
