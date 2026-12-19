@@ -1,8 +1,8 @@
 'use strict';
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const {compile,parseProfiles,base,extend} = require('../fxtest/catalog.cjs');
-const {cards} = require('../offline/discord.cjs');
+const {compile,parseProfiles,base,extend} = require('../apps/touch-portal-plugin/fxtest/catalog.cjs');
+const {cards} = require('../integrations/discord/discord.cjs');
 
 test('B05 · geschlossene Profile und eindeutige Schlüssel', () => {
   assert.throws(()=>parseProfiles('{"p":{},"p":{}}'));

@@ -1,5 +1,5 @@
 'use strict';
-const {createService,tools} = require('../../offline/service.cjs');
+const {createService,tools} = require('../../simulation/service.cjs');
 const {createInterface} = require('node:readline');
 async function main() {
   const [mode,tool,json='{}',fault,...rest] = process.argv.slice(2);

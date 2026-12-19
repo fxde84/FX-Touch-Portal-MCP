@@ -9,12 +9,12 @@ const {createInterface} = require('node:readline');
 const {execFile} = require('node:child_process');
 const {promisify} = require('node:util');
 const {setTimeout:wait} = require('node:timers/promises');
-const {id,ids,bridge,profiles,session} = require('../fxtest/core.cjs');
-const reference = require('../referenz/r002-entry.json');
+const {id,ids,bridge,profiles,session} = require('../apps/touch-portal-plugin/fxtest/core.cjs');
+const reference = require('../references/r002-entry.json');
 const cat = reference.categories[0];
 
 test('r002 · alle Profilverträge und Manifest-IDs', () => {
-  const original = require('../referenz/r002/fxtest/profiles.json');
+  const original = require('../references/r002/fxtest/profiles.json');
   assert.deepEqual(profiles,original);
   assert.equal(reference.id,id);
   assert.equal(reference.version,2);
@@ -69,7 +69,7 @@ test('r002 · Original-CLI mit fünf Profilen und Sammelprüfung in eigener Sitz
   const run = (...args) => promisify(execFile)(process.execPath,args,{
     env:{...process.env,LOCALAPPDATA:base},windowsHide:true,timeout:3000
   });
-  const read = async (...args) => JSON.parse((await run('test.cjs',...args)).stdout);
+  const read = async (...args) => JSON.parse((await run('apps/touch-portal-plugin/test.cjs',...args)).stdout);
   assert.deepEqual(await read('health'),{paired:true});
   for (const name of Object.keys(profiles)) {
     if (profiles[name].change) {
@@ -84,7 +84,7 @@ test('r002 · Original-CLI mit fünf Profilen und Sammelprüfung in eigener Sitz
       assert.deepEqual(await read(name),{name,reply:true,values});
     }
   }
-  const summary = await run('pruefen.cjs');
+  const summary = await run('apps/touch-portal-plugin/pruefen.cjs');
   assert.match(summary.stdout,/Discord Connected .*Weitere Personen 0 .*Mute On .*Deafen Off/);
   assert.deepEqual(events,[...Object.keys(profiles),'discord.cards','discord.status']);
 });

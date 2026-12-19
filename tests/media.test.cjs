@@ -2,7 +2,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const {connect,cli} = require('./client.cjs');
-const {replay} = require('../offline/media.cjs');
+const {replay} = require('../integrations/media/media.cjs');
 
 function comparable({reportId,createdAt,durationMs,...data}) {
   assert.ok(reportId && Date.parse(createdAt) && durationMs>=0);

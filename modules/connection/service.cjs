@@ -2,8 +2,8 @@
 // MCP-L01 · nur der lokale r002-Rundlauf. Der Transport legt den Modus beim Start fest.
 const {z} = require('zod');
 const {isDeepStrictEqual:same} = require('node:util');
-const {id} = require('../../fxtest/core.cjs');
-const {localClient} = require('../../hintergrund/probe.cjs');
+const {id} = require('../../apps/touch-portal-plugin/fxtest/core.cjs');
+const {localClient} = require('../../packages/bridge/client.cjs');
 const {version} = require('../../package.json');
 
 const policy = Object.freeze({calls:5, pauseMs:5000, callMs:6500, lifetimeMs:60000});

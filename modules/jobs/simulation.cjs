@@ -1,7 +1,7 @@
 'use strict';
 const {z} = require('zod');
-const {cases} = require('../../offline/registry.cjs');
-const offline = require('../../offline/service.cjs');
+const {cases} = require('../../simulation/registry.cjs');
+const offline = require('../../simulation/service.cjs');
 
 const source = 'simulation';
 const jobId = z.uuidv4();

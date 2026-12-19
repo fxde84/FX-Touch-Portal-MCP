@@ -2,7 +2,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const {connect,cli} = require('./client.cjs');
-const {snapshot,fixture,decodeEvent} = require('../offline/obs.cjs');
+const {snapshot,fixture,decodeEvent} = require('../integrations/obs/obs.cjs');
 
 test('B13 · OBS-Protokoll 5.x · nur Version, Status und Ausgangsereignis',()=>{
   const requests = [];

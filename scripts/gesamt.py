@@ -25,30 +25,30 @@ def temporary():
 
 
 before = temporary()
-reference = json.loads(run(sys.executable, "-B", "scripts/referenz.py"))
+reference = json.loads(run(sys.executable, "-B", "tools/verification/referenz.py"))
 print("r002 · sechs Quellprüfsummen und Übergangssimulation bestätigt")
-run(sys.executable, "-B", "scripts/pruefen.py")
+run(sys.executable, "-B", "tools/verification/pruefen.py")
 archives = {rev: json.loads((OUT / file).read_bytes()) for rev, file in
             [("r003", "offline-pruefung.json"), ("r005", "offline-pruefung-r005.json")]}
 assert all(item["revision"] == rev for rev, item in archives.items())
 print("r003 · Manifest, Paketinhalt und lokale Simulation geprüft")
-run("node", "ausrichtung/test.cjs")
-run("node", "ausrichtung/test_live.cjs")
+run("node", "modules/orientation/tests/test.cjs")
+run("node", "modules/orientation/tests/test_live.cjs")
 print("r005 · Prüfarchiv, Drehsimulation und isolierter MCP-Leseweg geprüft")
 tests = run("node", "--test", "--test-reporter=tap", *sorted(str(p) for p in (ROOT / "tests").glob("*.test.cjs")))
 counts = {k: int(v) for k, v in re.findall(r"^# (tests|pass|fail|skipped|todo|cancelled) (\d+)$", tests, re.M)}
 assert counts["tests"] == counts["pass"] > 0
 print(f'{counts["pass"]} Tests bestanden')
-results = json.loads(run("node", "scripts/vergleich.cjs"))
+results = json.loads(run("node", "tools/verification/vergleich.cjs"))
 assert not temporary().difference(before), "Neue Testordner verblieben"
 print("CLI und MCP stimmen überein. Keine neuen Sitzungsordner.")
 labor = json.loads(run(sys.executable, "-B", "tools/verification/labor.py"))
 print(f"{len(labor)} Labor- und Browser-Schritte bestanden")
 checks = [
-    ["seitenlabor/test.cjs"], ["seitenlabor/editor-test.cjs", "--check"],
-    ["haltesignale/test.cjs", "--check"], ["hintergrund/test.cjs", "--check"],
-    ["hintergrund/host-test.cjs", "--check"], ["hintergrund/mcp-test.cjs", "--check"],
-    ["hintergrund/serien-test.cjs", "--stdio"]
+    ["experiments/page-lab/test.cjs"], ["experiments/page-lab/editor-test.cjs", "--check"],
+    ["experiments/hold-signals/test.cjs", "--check"], ["experiments/background/test.cjs", "--check"],
+    ["experiments/background/host-test.cjs", "--check"], ["experiments/background/mcp-test.cjs", "--check"],
+    ["experiments/background/serien-test.cjs", "--stdio"]
 ]
 for command in checks:
     run("node", *command)

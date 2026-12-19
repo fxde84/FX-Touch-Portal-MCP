@@ -8,10 +8,10 @@ function select(args) {
     return require('../../modules/jobs/simulation.cjs');
   }
   if (args.length===1 && mode==='--ausrichtung-live') {
-    return require('../../modules/orientation/live.cjs');
+    return require('../../modules/orientation/src/live.cjs');
   }
   if (args.length===1 && mode==='--ausrichtung-simulation') {
-    return require('../../modules/orientation/simulation.cjs');
+    return require('../../modules/orientation/src/simulation.cjs');
   }
   if (args.length===1 && (mode==='--live-rundlauf' || mode==='--host-rundlauf')) {
     const live=require('../../modules/connection/service.cjs');
@@ -19,9 +19,9 @@ function select(args) {
     // Host startet stdio bereits zur Werkzeugerkennung. Die Prüfung beginnt erst beim Aufruf.
     return {source:live.source,tools:live.hostTools,createService:live.createHostService};
   }
-  if (mode!=='--simulation' || other.length || !require('../../offline/simulation.cjs').faults.includes(fault))
+  if (mode!=='--simulation' || other.length || !require('../../simulation/simulation.cjs').faults.includes(fault))
     throw Error('mode');
-  const sim=require('../../offline/service.cjs');
+  const sim=require('../../simulation/service.cjs');
   return {source:'simulation',tools:sim.tools,createService:()=>sim.createService(mode,fault)};
 }
 

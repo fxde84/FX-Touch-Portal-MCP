@@ -11,7 +11,7 @@ __pycache__/
 session.json
 session.json.*
 probe-*/
-fxtest/entry.tp
+apps/touch-portal-plugin/fxtest/entry.tp
 *.log
 /.*/
 !/.github/

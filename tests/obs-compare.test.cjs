@@ -2,7 +2,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const {connect,cli} = require('./client.cjs');
-const {compare} = require('../offline/obs-compare.cjs');
+const {compare} = require('../integrations/obs/obs-compare.cjs');
 const obs = 'obs.stream.status', tp = 'tp.obs.stream.status';
 
 test('B10 · Empfangsalter beider Quellen, ungültige Zeiten und Zuordnung',()=>{

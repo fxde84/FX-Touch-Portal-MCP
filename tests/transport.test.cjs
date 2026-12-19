@@ -7,9 +7,9 @@ const net = require('node:net');
 const {once} = require('node:events');
 const {setTimeout:wait} = require('node:timers/promises');
 const {createInterface} = require('node:readline');
-const {bridge,query,session,ids} = require('../fxtest/core.cjs');
-const {simulate} = require('../offline/simulation.cjs');
-const {createService} = require('../offline/service.cjs');
+const {bridge,query,session,ids} = require('../apps/touch-portal-plugin/fxtest/core.cjs');
+const {simulate} = require('../simulation/simulation.cjs');
+const {createService} = require('../simulation/service.cjs');
 
 test('B03/MCP05 · Sitzungswechsel, direkte Schreibversuche und manipulierte Testdatei',async t=>{
   const first = await simulate();

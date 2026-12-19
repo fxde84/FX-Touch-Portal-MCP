@@ -6,8 +6,8 @@ const {spawnSync,spawn} = require('node:child_process');
 const {once} = require('node:events');
 const {createInterface} = require('node:readline');
 const {setTimeout:wait} = require('node:timers/promises');
-const {createService} = require('../offline/service.cjs');
-const {reports,limits} = require('../offline/reports.cjs');
+const {createService} = require('../simulation/service.cjs');
+const {reports,limits} = require('../simulation/reports.cjs');
 const {connect,cli} = require('./client.cjs');
 
 const names = ['get_status','run_connection_test','list_profiles','get_states','run_test','get_test_report','get_capabilities'];
