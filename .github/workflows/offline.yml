@@ -1,0 +1,26 @@
+name: Offline-Prüfung
+on:
+  push:
+    branches: [main, 'funktion/**', 'fix/**', 'doku/**']
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  pruefen:
+    runs-on: windows-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: python -u -B scripts/gesamt.py
+        env:
+          PYTHONUTF8: '1'

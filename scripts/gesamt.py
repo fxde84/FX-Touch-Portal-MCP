@@ -14,21 +14,23 @@ if not __debug__ or OUT.resolve() != OUT:
 
 
 def run(*command):
-    return subprocess.run(command, cwd=ROOT, timeout=90, check=True, capture_output=True,
+    return subprocess.run(command, cwd=ROOT, timeout=150, check=True, stdout=subprocess.PIPE,
                           env={**os.environ, "PYTHONIOENCODING": "utf-8"},
                           encoding="utf-8").stdout.strip()
 
 
 def temporary():
     return {entry.name for entry in OUT.iterdir()
-            if entry.name.startswith(("isolated-", "contract-", "transport-", "simulation-", "r002-"))}
+            if entry.name.startswith(("labor-", "orientation-", "isolated-", "contract-", "transport-", "simulation-", "r002-"))}
 
 
 before = temporary()
 reference = json.loads(run(sys.executable, "-B", "scripts/referenz.py"))
 print("r002 · sechs Quellprüfsummen und Übergangssimulation bestätigt")
 run(sys.executable, "-B", "scripts/pruefen.py")
-archive = json.loads((OUT / "offline-pruefung.json").read_bytes())
+archives = {rev: json.loads((OUT / file).read_bytes()) for rev, file in
+            [("r003", "offline-pruefung.json"), ("r005", "offline-pruefung-r005.json")]}
+assert all(item["revision"] == rev for rev, item in archives.items())
 print("r003 · Manifest, Paketinhalt und lokale Simulation geprüft")
 run("node", "ausrichtung/test.cjs")
 run("node", "ausrichtung/test_live.cjs")
@@ -40,11 +42,25 @@ print(f'{counts["pass"]} Tests bestanden')
 results = json.loads(run("node", "scripts/vergleich.cjs"))
 assert not temporary().difference(before), "Neue Testordner verblieben"
 print("CLI und MCP stimmen überein. Keine neuen Sitzungsordner.")
-report = {"reference": reference, "archive": archive, "tests": counts, "simulation": results,
+labor = json.loads(run(sys.executable, "-B", "tools/verification/labor.py"))
+print(f"{len(labor)} Labor- und Browser-Schritte bestanden")
+checks = [
+    ["seitenlabor/test.cjs"], ["seitenlabor/editor-test.cjs", "--check"],
+    ["haltesignale/test.cjs", "--check"], ["hintergrund/test.cjs", "--check"],
+    ["hintergrund/host-test.cjs", "--check"], ["hintergrund/mcp-test.cjs", "--check"],
+    ["hintergrund/serien-test.cjs", "--stdio"]
+]
+for command in checks:
+    run("node", *command)
+    print(command[0], "bestanden", flush=True)
+assert not temporary().difference(before), "Neue Testordner verblieben"
+version = json.loads((ROOT / "package.json").read_bytes())["version"]
+report = {"version": version, "labor": labor, "checks": checks,
+          "reference": reference, "archives": archives, "tests": counts, "simulation": results,
           "live": {"configuration": "unchanged", "installation": "untested", "desktop": "untested",
                    "independentTarget": "untested", "tablet": "untested"}}
-target = OUT / "r004.json"
+target = OUT / "gesamt.json"
 target.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
-print("Bereinigtes Ergebnis in .build/r004.json")
+print("Bereinigtes Ergebnis in .build/gesamt.json")
 if not reference["packageMatches"]:
     print("r002-Paket weicht ab. Node-Pfad und Paketinhalt vor Übernahme vergleichen.")
