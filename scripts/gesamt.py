@@ -14,9 +14,14 @@ if not __debug__ or OUT.resolve() != OUT:
 
 
 def run(*command):
-    return subprocess.run(command, cwd=ROOT, timeout=150, check=True, stdout=subprocess.PIPE,
+    process = subprocess.run(command, cwd=ROOT, timeout=150, stdout=subprocess.PIPE,
                           env={**os.environ, "PYTHONIOENCODING": "utf-8"},
-                          encoding="utf-8").stdout.strip()
+                          encoding="utf-8")
+    if process.returncode:
+        if "--test-reporter=tap" in command:
+            print(process.stdout, file=sys.stderr)
+        process.check_returncode()
+    return process.stdout.strip()
 
 
 def temporary():

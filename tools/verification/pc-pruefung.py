@@ -20,7 +20,9 @@ def verify(ok, reason):
 def run(*args, timeout=60):
     process = subprocess.run(args, cwd=ROOT, timeout=timeout, capture_output=True,
                              env={**os.environ, "PYTHONIOENCODING": "utf-8"})
-    verify(process.returncode == 0, "Einzelprüfung fehlgeschlagen: " + " ".join(args[1:]))
+    if process.returncode:
+        sys.stderr.write(process.stderr.decode("utf-8", errors="replace"))
+        raise SystemExit("Einzelprüfung fehlgeschlagen: " + " ".join(args[1:]))
     return process.stdout
 
 
