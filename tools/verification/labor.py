@@ -1,5 +1,6 @@
 """Paketgeneratoren nur in einer frischen Arbeitskopie ausführen."""
 from pathlib import Path
+import os
 import shutil
 import subprocess
 import sys
@@ -26,11 +27,14 @@ def verify():
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(ROOT / path, target)
         (work / ".build").mkdir()
+        # Windows kann TEMP im 8.3-Format liefern. Tests benötigen den kanonischen Pfad.
+        scratch = str((work / ".build").resolve(strict=True))
+        env = {**os.environ, "TEMP": scratch, "TMP": scratch, "TMPDIR": scratch}
         steps = []
 
         def run(script, *args):
             cmd = [sys.executable, "-B", script] if script.endswith(".py") else ["node", script, sys.executable]
-            subprocess.run([*cmd, *args], cwd=work, check=True, timeout=60, stdout=subprocess.DEVNULL)
+            subprocess.run([*cmd, *args], cwd=work, env=env, check=True, timeout=60, stdout=subprocess.DEVNULL)
             steps.append(script)
 
         for name in ("bauen", "standardtaste", "wertprobe", "halteprobe", "sichtprobe"):
