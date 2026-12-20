@@ -1,0 +1,18 @@
+{
+  "seiten": ["\\FX S01 Hoch.tml", "\\FX S01 Quer.tml"],
+  "werte": [
+    "_fx_s01_01", "_fx_s01_02", "_fx_s01_03", "_fx_s01_04",
+    "_fx_s01_05", "_fx_s01_06", "_fx_s01_07", "_fx_s01_08",
+    "_fx_s01_modus"
+  ],
+  "ereignis": {
+    "name": "FX S01 Drehung je Instanz",
+    "ausloeser": "DEVICE_ROTATED_EVENT",
+    "moduswert": "_fx_s01_modus",
+    "instanz": "$local{DeviceRotationInstanceName}",
+    "ziele": {
+      "1": "\\FX S01 Hoch.tml",
+      "2": "\\FX S01 Quer.tml"
+    }
+  }
+}
