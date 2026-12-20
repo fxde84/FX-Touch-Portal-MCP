@@ -41,10 +41,16 @@ print("r003 · Manifest, Paketinhalt und lokale Simulation geprüft")
 run("node", "modules/orientation/tests/test.cjs")
 run("node", "modules/orientation/tests/test_live.cjs")
 print("r005 · Prüfarchiv, Drehsimulation und isolierter MCP-Leseweg geprüft")
-tests = run("node", "--test", "--test-reporter=tap", *sorted(str(p) for p in (ROOT / "tests").glob("*.test.cjs")))
+tests = run("node", "--test", "--test-reporter=tap",
+            *sorted(str(p) for p in (ROOT / "tests").glob("*.test.cjs")),
+            "modules/connection/tool-status.test.cjs", "experiments/background/seitenstand/test.cjs")
 counts = {k: int(v) for k, v in re.findall(r"^# (tests|pass|fail|skipped|todo|cancelled) (\d+)$", tests, re.M)}
 assert counts["tests"] == counts["pass"] > 0
 print(f'{counts["pass"]} Tests bestanden')
+run(sys.executable, "-B", "experiments/page-lab/abhaengigkeiten/test_abhaengigkeiten.py")
+print("Paketabhängigkeiten geprüft")
+modules = json.loads(run("node", "tools/verification/fachmodule.cjs", sys.executable))
+print("Gemeinsame Offline-Prüfung der Fachmodule bestanden")
 results = json.loads(run("node", "tools/verification/vergleich.cjs"))
 assert not temporary().difference(before), "Neue Testordner verblieben"
 print("CLI und MCP stimmen überein. Keine neuen Sitzungsordner.")
@@ -61,7 +67,7 @@ for command in checks:
     print(command[0], "bestanden", flush=True)
 assert not temporary().difference(before), "Neue Testordner verblieben"
 version = json.loads((ROOT / "package.json").read_bytes())["version"]
-report = {"version": version, "labor": labor, "checks": checks,
+report = {"version": version, "labor": labor, "checks": checks, "modules": modules,
           "reference": reference, "archives": archives, "tests": counts, "simulation": results,
           "live": {"configuration": "unchanged", "installation": "untested", "desktop": "untested",
                    "independentTarget": "untested", "tablet": "untested"}}
