@@ -15,7 +15,7 @@ if not __debug__ or OUT.resolve() != OUT:
 
 def run(*command):
     process = subprocess.run(command, cwd=ROOT, timeout=150, stdout=subprocess.PIPE,
-                          env={**os.environ, "PYTHONIOENCODING": "utf-8"},
+                          env={**os.environ, "PYTHONIOENCODING": "utf-8", "FX_TP_PYTHON": sys.executable},
                           encoding="utf-8")
     if process.returncode:
         if "--test-reporter=tap" in command:
@@ -43,11 +43,14 @@ run("node", "modules/orientation/tests/test_live.cjs")
 print("r005 · Prüfarchiv, Drehsimulation und isolierter MCP-Leseweg geprüft")
 tests = run("node", "--test", "--test-reporter=tap",
             *sorted(str(p) for p in (ROOT / "tests").glob("*.test.cjs")),
-            "modules/connection/tool-status.test.cjs", "experiments/background/seitenstand/test.cjs")
+            "modules/connection/tool-status.test.cjs", "experiments/background/seitenstand/test.cjs",
+            "experiments/background/seitenstand/mcp.test.cjs", "experiments/page-lab/abhaengigkeiten/mcp.test.cjs",
+            "modules/fachmodule/service.test.cjs")
 counts = {k: int(v) for k, v in re.findall(r"^# (tests|pass|fail|skipped|todo|cancelled) (\d+)$", tests, re.M)}
 assert counts["tests"] == counts["pass"] > 0
 print(f'{counts["pass"]} Tests bestanden')
 run(sys.executable, "-B", "experiments/page-lab/abhaengigkeiten/test_abhaengigkeiten.py")
+run(sys.executable, "-B", "experiments/page-lab/abhaengigkeiten/test_mcp_szenario.py")
 print("Paketabhängigkeiten geprüft")
 modules = json.loads(run("node", "tools/verification/fachmodule.cjs", sys.executable))
 print("Gemeinsame Offline-Prüfung der Fachmodule bestanden")

@@ -7,6 +7,16 @@
 3. Das jeweilige [Fachmodul](../modules) prüft seine festen Eingabefelder. In der Simulation sind nur registrierte Adapter und benannte Prüfungen zulässig. [Die CLI](../apps/cli/index.cjs) arbeitet ausschließlich mit der allgemeinen Simulation.
 4. Der [Verbindungsdienst](../modules/connection/service.cjs) nutzt die lokale r002-Prüfung. Der [lokale Client](../packages/bridge/client.cjs) prüft Sitzung und Referenzdateien. Der [Paketbau](../tools/verification/pruefen.py) übernimmt die Quellen aus [apps/touch-portal-plugin](../apps/touch-portal-plugin) und behält den internen Paketpfad `fxtest/`, die Komponenten-ID und die Profilverträge bei.
 
+## Fachmodule im Simulationsmodus
+
+Der zusätzliche Modus `--fachmodule-simulation` nutzt einen eigenen [Dienst](../modules/fachmodule/service.cjs) mit dem gemeinsamen Werkzeugkatalog. `get_capabilities` erzeugt keine Gegenstelle. Der synthetische Verbindungsdienst wird erst bei `get_status` oder `run_connection_test` geöffnet. Der zuletzt beobachtete Probeaufruf wird pro Serversitzung gespeichert. `get_tool_status` bewertet den tatsächlichen Katalog mit [evaluateTool](../modules/connection/tool-status.cjs) und meldet das Ergebnis in `assessment`. `evidence` enthält den Namen und die Empfangszeit der zuletzt beobachteten Probe oder `null`. Die Zeit beschreibt eine Beobachtung in der Vergangenheit.
+
+Die Modi und Ergebnisse sind über `source: simulation`, `mode: fachmodule-simulation` und `receivedAt` gekennzeichnet. Bei einer erfolgreichen Verbindungsprobe wird `valid: true` ausdrücklich gesetzt. Seitenmeldungen und Paketstatus verändern die beobachtete Verbindungsprobe nicht.
+
+- [Seitenmeldungen](../experiments/background/seitenstand/mcp.cjs) erzeugen für jedes der sechs Szenarien ein neues Modell. Editor und sichtbare Geräteanzeige bleiben unbekannt.
+- [Paketabhängigkeiten](../experiments/page-lab/abhaengigkeiten/mcp.cjs) verwenden fünf synthetische Szenarien und einen lokalen Python-Interpreter. Die Ausführung ist auf zehn Sekunden und 16 KiB Prozessausgabe begrenzt. Abbruch und Abschluss bereinigen die temporären Dateien. Die Werkzeugargumente beschreiben ausschließlich das Szenario.
+- Ein belegter Dienst lehnt weitere Ausführungen mit `busy` ab. Der Werkzeugkatalog kann weiterhin gelesen werden. Abbruch oder Ende der Serversitzung beendet laufende Ausführungen und gibt die Gegenstelle frei.
+
 ## Kompatibilität
 
 | Komponente | Stand | Aussage |

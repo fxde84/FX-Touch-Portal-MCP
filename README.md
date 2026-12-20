@@ -39,6 +39,7 @@ Den absoluten Pfad an den lokalen Klon anpassen. Der Client startet Node direkt.
 | Startoption | Verfügbare Funktionen | Gerätezugriff |
 |---|---|---|
 | `--simulation` | Status, Verbindungstest, Profile, Zustände und feste Testfälle | keiner |
+| `--fachmodule-simulation` | Werkzeugbewertung, synthetische Seitenmeldungen, Paketabhängigkeiten und Verbindungstest | keiner |
 | `--jobs-simulation` | Testaufträge einreihen, abfragen und abbrechen | keiner |
 | `--ausrichtung-simulation` | Drehmeldungen und Seitenwechsel modellieren | keiner |
 | `--host-rundlauf` | Status und begrenzte Testreihen mit r002 | lokal, Ereignis nur bei aktivem Test |
@@ -47,9 +48,24 @@ Den absoluten Pfad an den lokalen Klon anpassen. Der Client startet Node direkt.
 
 `get_capabilities` meldet die Werkzeuge des gestarteten Servers. Ein Client kann die Auswahl weiter einschränken. Der Aufruf prüft weder eine Installation noch eine aktuelle Geräteverbindung.
 
+### Fachmodule ausprobieren
+
+Für die drei Offline-Fachmodule den MCP-Client mit `mcp.cjs` und genau dem Startargument `--fachmodule-simulation` starten. Ein laufender Touch-Portal-Desktop ist dafür nicht erforderlich. Der Modus prüft ausschließlich fest vorgegebene synthetische Fälle.
+
+| Werkzeug | Eingabe |
+|---|---|
+| `get_capabilities` | `{}` |
+| `get_status`, `run_connection_test` | `{}` |
+| `get_tool_status` | z. B. `{"tool":"get_status"}` |
+| `get_page_state` | `scenario` aus `before-info`, `startup`, `assigned-change`, `unassigned-change`, `disconnected`, `reconnected` |
+| `validate_page_package` | `scenario` aus `matching`, `missing`, `foreign`, `unknown`, `invalid-raster` |
+
+Die Werkzeugbewertung zeigt das Angebot und die letzte ausdrücklich aufgerufene synthetische Verbindungsprobe derselben Serversitzung. Seitenmeldungen und Paketprüfergebnisse sind unabhängig davon. Die Seitenprüfung startet Python mit festen Argumenten für eigene temporäre Dateien. Der MCP-Host kann den Interpreter über seine Umgebungsvariable `FX_TP_PYTHON` festlegen. Standard ist `python`.
+
 ## Entwicklung
 
 ```powershell
+$env:FX_TP_PYTHON = (Get-Command python).Source
 npm test
 python -B scripts/gesamt.py
 ```

@@ -3,6 +3,8 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const {spawnSync} = require('node:child_process');
+const {Client} = require('@modelcontextprotocol/client');
+const {StdioClientTransport} = require('@modelcontextprotocol/client/stdio');
 const {connect} = require('../../tests/client.cjs');
 const {evaluateTool} = require('../../modules/connection/tool-status.cjs');
 const {createModel} = require('../../experiments/background/seitenstand/modell.cjs');
@@ -18,7 +20,55 @@ function runPython(args, expectedExit) {
   return result.stdout;
 }
 
+async function verifyMcp(good,incomplete) {
+  const transport = new StdioClientTransport({command:process.execPath,
+    args:['mcp.cjs','--fachmodule-simulation'],env:{FX_TP_PYTHON:python},stderr:'pipe'});
+  const client = new Client({name:'fx-fachmodule-vergleich',version:'1.0.0'});
+  let errors = 0;
+  transport.stderr.on('data',()=>errors++);
+  client.onerror = ()=>errors++;
+  await client.connect(transport,{timeout:5000});
+  async function call(name,args={}) {
+    const result = await client.callTool({name,arguments:args},{timeout:15000});
+    const data = result.structuredContent;
+    assert.ok(data);
+    assert.equal(data.mode,'fachmodule-simulation');
+    assert.equal(data.source,'simulation');
+    assert.equal(Boolean(result.isError),Boolean(data.error));
+    return data;
+  }
+  try {
+    const expectedTools = ['get_capabilities','get_page_state','get_status','get_tool_status',
+      'run_connection_test','validate_page_package'];
+    assert.deepEqual((await client.listTools()).tools.map(tool=>tool.name).sort(),expectedTools);
+    assert.deepEqual((await call('get_capabilities')).tools.map(tool=>tool.name).sort(),expectedTools);
+
+    const initial = await call('get_tool_status',{tool:'validate_page_package'});
+    assert.equal(initial.assessment.connection,'untested');
+    assert.equal(initial.evidence,null);
+    assert.deepEqual((await call('validate_page_package',{scenario:'matching'})).report,good);
+    assert.deepEqual((await call('validate_page_package',{scenario:'missing'})).report,incomplete);
+    assert.equal((await call('get_page_state',{scenario:'startup'})).state.editor,'unknown');
+    assert.equal((await call('get_tool_status',{tool:'get_page_state'})).evidence,null);
+
+    assert.equal((await call('get_status')).paired,true);
+    const paired = await call('get_tool_status',{tool:'get_page_state'});
+    assert.equal(paired.assessment.connection,'paired');
+    assert.equal(paired.evidence.tool,'get_status');
+    assert.equal((await call('get_page_state',{scenario:'disconnected'})).state.connection,'disconnected');
+    assert.equal((await call('validate_page_package',{scenario:'invalid-raster'})).error,'invalid-package');
+    assert.deepEqual((await call('get_tool_status',{tool:'get_page_state'})).evidence,paired.evidence);
+    assert.equal((await call('run_connection_test')).roundtrip,'passed');
+    assert.equal((await call('get_tool_status',{tool:'run_connection_test'})).assessment.connection,'roundtrip-passed');
+    assert.equal((await call('validate_page_package',{scenario:'matching',path:'arbitrary'})).error,'invalid-input');
+  } finally {
+    await client.close();
+    assert.equal(errors,0);
+  }
+}
+
 async function verify() {
+  fs.mkdirSync(path.resolve('.build'),{recursive:true});
   const directory = fs.mkdtempSync(path.resolve('.build/fachmodule-'));
   try {
     runPython(['-c', 'import sys; from pathlib import Path; sys.path.insert(0, sys.argv[1]); from beispiele import create; create(Path(sys.argv[2]))',packageLab,directory],0);
@@ -58,8 +108,9 @@ async function verify() {
       assert.equal(pageModel.read().connection,'disconnected');
       assert.equal(evaluateTool(catalog,'get_status',evidence).connection,'paired');
       assert.equal(good.status,'passend');
-      return {packet:'passed',connection:'passed',pageMessages:'passed',boundaries:'passed'};
     } finally { await server.close(); }
+    await verifyMcp(good,incomplete);
+    return {packet:'passed',connection:'passed',pageMessages:'passed',boundaries:'passed',mcp:'passed'};
   } finally { fs.rmSync(directory,{recursive:true,force:true}); }
 }
 

@@ -7,7 +7,7 @@
     "node": ">=24"
   },
   "scripts": {
-    "test": "node --test tests/*.test.cjs modules/connection/tool-status.test.cjs experiments/background/seitenstand/test.cjs",
+    "test": "node --test tests/*.test.cjs modules/connection/tool-status.test.cjs experiments/background/seitenstand/test.cjs experiments/background/seitenstand/mcp.test.cjs experiments/page-lab/abhaengigkeiten/mcp.test.cjs modules/fachmodule/service.test.cjs",
     "mcp": "node mcp.cjs --simulation"
   },
   "devDependencies": {

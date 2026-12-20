@@ -4,6 +4,9 @@ const {serve} = require('../../packages/protocol/stdio.cjs');
 
 function select(args) {
   const [mode,fault='ok',...other] = args;
+  if (args.length===1 && mode==='--fachmodule-simulation') {
+    return require('../../modules/fachmodule/service.cjs').createMode();
+  }
   if (args.length===1 && mode==='--jobs-simulation') {
     return require('../../modules/jobs/simulation.cjs');
   }
@@ -27,6 +30,7 @@ function select(args) {
 
 function start(args) {
   const service = select(args);
+  if (service.inspect) return serve({name,version},service);
   const {catalog} = require('../../packages/protocol/capabilities.cjs');
   const inventory = catalog(args[0].slice(2),service.source,service.tools);
   serve({name,version},{...service,...inventory});
