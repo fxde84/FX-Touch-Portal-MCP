@@ -53,6 +53,29 @@ Der Test enthält Nachrichten und prüfbare Sollwerte. Es ist kein Dienst zum Au
 
 **18 von 18 Tests bestanden.** Die Prüfergebnisse betreffen ausschließlich die Simulation. Quellen- und Dateiprüfung erfolgten an den Referenzen und am Quellstand. Desktop und Geräte sind in W01 ungeprüft.
 
+## MCP-Leseadapter
+
+[mcp.cjs](mcp.cjs) stellt den Werkzeugdescriptor `get_page_state` und die Funktion `call(args, signal)` für den Simulationsmodus bereit. Das einzige Argument ist `scenario` mit einem der sechs festen Werte. Jeder Aufruf erzeugt ein unabhängiges Seitenmeldungsmodell.
+
+| Szenario | Synthetischer Ablauf |
+| --- | --- |
+| `before-info` | Verbindungsbeginn und Seitenwechsel vor der Kopplungsantwort |
+| `startup` | Kopplungsantwort mit leerem Startpfad und leerer Nebengeräteliste |
+| `assigned-change` | Zwei Nebengeräterollen, eindeutige Wechselmeldung für die erste Rolle |
+| `unassigned-change` | Wechselmeldung ohne Geräte-ID, dadurch unsichere Pfadmeldungen |
+| `disconnected` | Zuordenbarer Seitenwechsel mit anschließendem Verbindungsabbruch |
+| `reconnected` | Neue Kopplungsantwort nach Abbruch, verspätete Meldungen der alten Verbindung werden verworfen |
+
+Der Adapter liefert bei erfolgreicher Szenarioauswertung `{valid: true, scenario, state}`. Die Zustandsdaten enthalten ausschließlich die festgelegten synthetischen Testpfade, Namen und Rollen. Ein erfolgreich ausgewertetes Szenario kann eine getrennte Verbindung oder unbekannte Gerätezuordnung enthalten. Ungültige Eingaben liefern `{valid: false, error: 'invalid-input'}`, ein bereits abgebrochenes Signal liefert `{valid: false, error: 'cancelled'}`.
+
+Der Adapter arbeitet synchron im Speicher. Der gemeinsame MCP-Server ergänzt den Antwortumschlag mit Quelle, Modus und Empfangszeit.
+
+```powershell
+node --test experiments/background/seitenstand/test.cjs experiments/background/seitenstand/mcp.test.cjs
+```
+
+Die lokale Adapterprüfung umfasst alle sechs Szenarien, den Werkzeugdescriptor, ungültige Argumente, Abbruch und unabhängige Aufrufe. Die Prüfung umfasst den Modell- und Adapteraufruf. Der gemeinsame MCP-Transport wird separat geprüft.
+
 ## Späterer Windows-Vergleich (Plan)
 
 1. Im vorgesehenen Testbereich die tatsächliche Plugin-Revision, API und Desktopversion sowie Ausgangsseiten, Bindungen und Rückweg erfassen. Beobachtungspfad und Kopplung vorab prüfen. Die r002-Referenz liefert die Seitenfelder derzeit nicht an MCP weiter. Eine mögliche Erweiterung benötigt eine separate Schnittstellenprüfung.
@@ -66,3 +89,5 @@ Der Windows-Vergleich ist hier beschrieben und noch nicht ausgeführt.
 ## Rückweg
 
 Das Modell wird von keiner regulären Startdatei geladen. Der Rückbau besteht bei Bedarf im Entfernen dieses isolierten Versuchsverzeichnisses. Die Tests erzeugen keine dauerhaften Zustandsdaten.
+
+Der isolierte Adapter lässt sich vor der Serveranbindung durch Entfernen von `mcp.cjs` und `mcp.test.cjs` sowie dem zugehörigen Dokumentationsabschnitt zurückbauen. Das Seitenmeldungsmodell bleibt dabei verfügbar.
