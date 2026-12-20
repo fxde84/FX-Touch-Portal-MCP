@@ -52,3 +52,44 @@ globalen Ereignissen grundsätzlich nicht als vollständig bestimmen.
 Die Dateien sind Laborbeispiele für einen strukturellen Vergleich. Das
 vollständige Touch-Portal-Dateiformat, ein Import, die Ausführung der
 Aktionsfolge und die Wirkung auf Geräten liegen außerhalb des Prüfumfangs.
+
+## MCP-Adapter (S02)
+
+`mcp.cjs` exportiert den lesenden Werkzeugdescriptor `validate_page_package`
+und `call(args, signal)`. Der Adapter prüft ausschließlich die folgenden
+festen Szenarien mit dem vorhandenen Python-Generator und Dateiprüfer.
+
+| `scenario` | Ergebnis |
+|---|---|
+| `matching` | `valid: true`, Bericht `passend` |
+| `missing` | `valid: true`, Bericht `fehlend` |
+| `foreign` | `valid: true`, Bericht `fremd` |
+| `unknown` | `valid: true`, Bericht `unbekannt` |
+| `invalid-raster` | `valid: false`, `invalid-package` |
+
+Der Python-Interpreter wird durch die lokale Host-Variable `FX_TP_PYTHON`
+gewählt, mit `python` als Standard. Der Aufruf akzeptiert ausschließlich
+das Feld `scenario`. Der feste Python-Einstieg läuft in einem eigenen
+temporären Unterverzeichnis von `.build/page-lab`. Pro Adapter wird jeweils
+ein Kindprozess direkt gestartet und bei Abbruch, nach zehn Sekunden oder
+bei mehr als 16 KiB Gesamtausgabe beendet. Nach seinem Ende wird das
+temporäre Verzeichnis entfernt.
+
+Fehlerkennungen außerhalb der Paketbewertung sind `invalid-input`,
+`cancelled`, `busy`, `timeout`, `limit` und `package-check-failed`
+für fehlgeschlagene Prozess-, Datei- oder Antwortverarbeitung. Der Adapter
+prüft die ausgelesenen Berichte gegen die festen synthetischen Inhalte.
+Nur diese bekannten Berichte gelangen zum MCP-Aufrufer.
+
+Isolierte Fachtests im Projektstamm mit dem für den Host vorgesehenen
+Python-Interpreter ausführen.
+
+```powershell
+$s02Python = if ($env:FX_TP_PYTHON) { $env:FX_TP_PYTHON } else { 'python' }
+& $s02Python -B experiments/page-lab/abhaengigkeiten/test_abhaengigkeiten.py
+& $s02Python -B experiments/page-lab/abhaengigkeiten/test_mcp_szenario.py
+node --test experiments/page-lab/abhaengigkeiten/mcp.test.cjs
+```
+
+Diese Tests rufen den Adapter direkt auf. Die gemeinsame MCP-Integration
+und Prüfung über den stdio-Transport erfolgen separat.
