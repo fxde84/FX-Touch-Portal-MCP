@@ -93,3 +93,6 @@ node --test experiments/page-lab/abhaengigkeiten/mcp.test.cjs
 
 Diese Tests rufen den Adapter direkt auf. Die gemeinsame MCP-Integration
 und Prüfung über den stdio-Transport erfolgen separat.
+
+Der [Editorvergleich](editorvergleich/README.md) bereitet den getrennten
+Import-/Exportversuch mit denselben synthetischen Dateien vor.

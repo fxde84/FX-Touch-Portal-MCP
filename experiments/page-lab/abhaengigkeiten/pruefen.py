@@ -39,7 +39,7 @@ def visible_tiles(page, title):
     return [tile for row in grid[:rows] for tile in row[:columns] if tile]
 
 
-def read_pages(path):
+def read_page_archive(path):
     require(path.stat().st_size <= MAX_FILE, f"Dateigrenze: {path.name}")
     with ZipFile(path) as archive:
         require(sorted(archive.namelist()) == ["data.json", "version.json"], "TPZ2: Dateiliste")
@@ -48,6 +48,11 @@ def read_pages(path):
         require(json.loads(archive.read("version.json")) == {"version": 2}, "TPZ2: Version")
         data = json.loads(archive.read("data.json"))
     require(set(data) == {"pages", "values", "flows"}, "TPZ2: Datenstruktur")
+    return data
+
+
+def read_pages(path):
+    data = read_page_archive(path)
     pages = [json.loads(page) for page in data["pages"]]
     titles = ["\\" + page["KEY_TITLE"] + ".tml" for page in pages]
     values = [value["STATE_ID"] for value in data["values"]]
@@ -108,16 +113,14 @@ def compare_event(entry, expected, errors):
         compare(label + " Ende", end["KEY_TYPE"], "LOGIC_IF_END_ACTION")
 
 
-def inspect(pages_path, event_path=None, expected_path=None):
-    titles, values, errors = read_pages(pages_path)
-    events = read_events(event_path) if event_path is not None else []
+def compare_inventory(titles, values, errors, events, expected=None):
+    errors = list(errors)
     names = [entry["name"] for entry in events]
     report = dict(seiten=titles, werte=values, ereignisse=names, abweichungen=errors)
-    if expected_path is None:
+    if expected is None:
         report.update(status="unbekannt", hinweis="Keine Sollvorgabe für globale Ereignisse")
         return report
 
-    expected = read_json(expected_path)
     compare_list("Seitenziel", titles, expected["seiten"], errors)
     compare_list("Wert-ID", values, expected["werte"], errors)
     event = expected["ereignis"]
@@ -140,6 +143,14 @@ def inspect(pages_path, event_path=None, expected_path=None):
         status = "abweichend" if errors else "passend"
     report["status"] = status
     return report
+
+
+def inspect(pages_path, event_path=None, expected_path=None):
+    titles, values, errors = read_pages(pages_path)
+    events = read_events(event_path) if event_path is not None else []
+    expected = read_json(expected_path) if expected_path is not None else None
+    require(expected_path is None or isinstance(expected, dict), "Soll: Datenstruktur")
+    return compare_inventory(titles, values, errors, events, expected)
 
 
 def main():
