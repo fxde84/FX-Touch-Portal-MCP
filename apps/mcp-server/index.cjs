@@ -7,6 +7,9 @@ function select(args) {
   if (args.length===1 && mode==='--fachmodule-simulation') {
     return require('../../modules/fachmodule/service.cjs').createMode();
   }
+  if (args.length===1 && mode==='--verbindungsstatus-live') {
+    return require('../../modules/connection/read-status.cjs').createMode();
+  }
   if (args.length===1 && mode==='--jobs-simulation') {
     return require('../../modules/jobs/simulation.cjs');
   }

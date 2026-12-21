@@ -17,6 +17,12 @@ Die Modi und Ergebnisse sind über `source: simulation`, `mode: fachmodule-simul
 - [Paketabhängigkeiten](../experiments/page-lab/abhaengigkeiten/mcp.cjs) verwenden fünf synthetische Szenarien und einen lokalen Python-Interpreter. Die Ausführung ist auf zehn Sekunden und 16 KiB Prozessausgabe begrenzt. Abbruch und Abschluss bereinigen die temporären Dateien. Die Werkzeugargumente beschreiben ausschließlich das Szenario.
 - Ein belegter Dienst lehnt weitere Ausführungen mit `busy` ab. Der Werkzeugkatalog kann weiterhin gelesen werden. Abbruch oder Ende der Serversitzung beendet laufende Ausführungen und gibt die Gegenstelle frei.
 
+## Rein lesender Verbindungsstatus
+
+[Der Dienst](../modules/connection/read-status.cjs) für `--verbindungsstatus-live` verwendet den bestehenden r002-Hostdienst mit dem festen Profil `health`. Ausschließlich `get_status` kann die Statusabfrage anstoßen. Der Dienst übernimmt begrenzte Antwortfelder, Fehlercodes und die Reihenbegrenzung des Hostdienstes. Referenz- und Sitzungsprüfung bleiben Bestandteil des lokalen Clients. Die Angaben `manifest: 2` und `api: 10` stammen aus dem r002-Referenzvertrag. Die tatsächliche SDK-Version des Desktops bleibt ungeprüft. Nach einem Verbindungsfehler wird die Abfrage im laufenden Dienst beendet.
+
+`get_tool_status` verwendet den tatsächlich angebotenen Werkzeugkatalog und die letzte in dieser Serversitzung beobachtete Antwort. `assessment.connection` beschreibt diese vergangene Beobachtung, `evidence` kennzeichnet sie mit Zeitpunkt und `scope: historical`. Der aktuelle Verbindungszustand (`currentConnection`) bleibt ohne neue Abfrage unbekannt. Eine beobachtete fehlgeschlagene Statusabfrage ersetzt einen vorherigen positiven Befund. Ein Leerlauf, eine Abweisung aufgrund von Eingabe oder Ratenbegrenzung sowie die Werkzeugerkennung lösen keine neue Messung aus. Kopplungsantworten belegen die lokale Brücke, die Gerätewirkung bleibt separat zu prüfen.
+
 ## Kompatibilität
 
 | Komponente | Stand | Aussage |

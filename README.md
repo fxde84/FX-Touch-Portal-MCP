@@ -42,11 +42,16 @@ Den absoluten Pfad an den lokalen Klon anpassen. Der Client startet Node direkt.
 | `--fachmodule-simulation` | Werkzeugbewertung, synthetische Seitenmeldungen, Paketabhängigkeiten und Verbindungstest | keiner |
 | `--jobs-simulation` | Testaufträge einreihen, abfragen und abbrechen | keiner |
 | `--ausrichtung-simulation` | Drehmeldungen und Seitenwechsel modellieren | keiner |
+| `--verbindungsstatus-live` | Lokale r002-Kopplung lesen und Werkzeugstatus auswerten | lokale Statusabfrage, Gerätewirkung ungeprüft |
 | `--host-rundlauf` | Status und begrenzte Testreihen mit r002 | lokal, Ereignis nur bei aktivem Test |
 | `--live-rundlauf` | Eine zeitlich begrenzte Testreihe mit r002 | lokal, Ereignis nur bei aktivem Test |
 | `--ausrichtung-live` | Letzte Drehmeldung für phone oder tablet aus r005 lesen | lokal, Geräteabnahme offen |
 
 `get_capabilities` meldet die Werkzeuge des gestarteten Servers. Ein Client kann die Auswahl weiter einschränken. Der Aufruf prüft weder eine Installation noch eine aktuelle Geräteverbindung.
+
+### Verbindungsstatus lesen
+
+Der Modus `--verbindungsstatus-live` bietet `get_capabilities`, `get_status` und `get_tool_status` an. Der Modus setzt eine passende r002-Referenzinstallation voraus und ist bislang mit einer künstlichen Gegenstelle geprüft. `get_status` (`{}` oder `{"series":1}`) fragt die lokale Kopplung ausdrücklich ab. Es gelten fünf Aufrufe je 60 Sekunden und mindestens fünf Sekunden Pause zwischen Aufrufen. Eine folgende Reihe muss ausdrücklich angefordert werden. `get_tool_status` (z. B. `{"tool":"get_status"}`) zeigt die letzte Beobachtung dieser Serversitzung mit Zeitstempel im Feld `evidence`. `currentConnection` bleibt bei dieser passiven Bewertung unbekannt. Für eine Verbindungsmessung ist ein eigener Statusaufruf nötig. Das Werkzeugangebot umfasst ausschließlich Lesezugriffe.
 
 ### Fachmodule ausprobieren
 
