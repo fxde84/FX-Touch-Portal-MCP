@@ -43,7 +43,8 @@ run("node", "modules/orientation/tests/test_live.cjs")
 print("r005 · Prüfarchiv, Drehsimulation und isolierter MCP-Leseweg geprüft")
 tests = run("node", "--test", "--test-reporter=tap",
             *sorted(str(p) for p in (ROOT / "tests").glob("*.test.cjs")),
-            "modules/connection/tool-status.test.cjs", "experiments/background/seitenstand/test.cjs",
+            "modules/connection/tool-status.test.cjs", "modules/connection/read-status.test.cjs",
+            "experiments/background/seitenstand/test.cjs",
             "experiments/background/seitenstand/mcp.test.cjs", "experiments/page-lab/abhaengigkeiten/mcp.test.cjs",
             "modules/fachmodule/service.test.cjs")
 counts = {k: int(v) for k, v in re.findall(r"^# (tests|pass|fail|skipped|todo|cancelled) (\d+)$", tests, re.M)}
@@ -52,6 +53,11 @@ print(f'{counts["pass"]} Tests bestanden')
 run(sys.executable, "-B", "experiments/page-lab/abhaengigkeiten/test_abhaengigkeiten.py")
 run(sys.executable, "-B", "experiments/page-lab/abhaengigkeiten/test_mcp_szenario.py")
 print("Paketabhängigkeiten geprüft")
+run(sys.executable, "-B", "experiments/background/seitenstand/desktop/test_leseprobe.py")
+print("Passive Seitenleseprobe geprüft")
+run("node", "--test", "experiments/display/test_hg09_storage_reader.cjs")
+run("node", "experiments/display/test_hg09_storage.cjs")
+print("Befristete Speicherleseprobe geprüft")
 modules = json.loads(run("node", "tools/verification/fachmodule.cjs", sys.executable))
 print("Gemeinsame Offline-Prüfung der Fachmodule bestanden")
 results = json.loads(run("node", "tools/verification/vergleich.cjs"))
@@ -71,6 +77,7 @@ for command in checks:
 assert not temporary().difference(before), "Neue Testordner verblieben"
 version = json.loads((ROOT / "package.json").read_bytes())["version"]
 report = {"version": version, "labor": labor, "checks": checks, "modules": modules,
+          "additionalChecks": ["passive-page-reader", "storage-reader", "storage-probe"],
           "reference": reference, "archives": archives, "tests": counts, "simulation": results,
           "live": {"configuration": "unchanged", "installation": "untested", "desktop": "untested",
                    "independentTarget": "untested", "tablet": "untested"}}
