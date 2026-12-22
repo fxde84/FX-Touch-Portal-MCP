@@ -9,7 +9,7 @@ import unittest
 from zipfile import ZipFile
 
 from vorbereiten import TARGET, guest_package, prepare
-from vergleich import compare
+from vergleich import analyze_value_dependencies, compare
 
 
 class Editorvergleich(unittest.TestCase):
@@ -40,6 +40,37 @@ class Editorvergleich(unittest.TestCase):
         change(page)
         data["pages"][index] = json.dumps(page)
         return self.export(filename, data)
+
+    def value_usage_data(self):
+        data = deepcopy(self.data)
+        reference = json.loads(data["pages"][0])
+        readout = reference["BUTTONS"][0][0]
+        action = reference["BUTTONS"][4][1]["A"][0]
+        main = reference["BUTTONS"][5][1]
+
+        def button(key, read, write):
+            tile = deepcopy(readout)
+            tile.update(id="probe-" + key, T=key, E=[], A=[])
+            if read:
+                tile["E"].append(dict(readout["E"][0], kTxt="${value:" + key + "}"))
+            if write:
+                tile["A"].append(dict(action, kSI=key, kPN=key, kSV="TEST"))
+            return tile
+
+        data["pages"] = []
+        for index, (title, first, second) in enumerate((
+                ("Wertprobe A", button("text", True, False), button("aktion", False, True)),
+                ("Wertprobe B", button("beide", True, True), button("Kontrolle", False, False))), 1):
+            page = deepcopy(reference)
+            grid = [[{} for _ in range(15)] for _ in range(15)]
+            grid[0][:2] = [first, second]
+            grid[1][1] = dict(deepcopy(main), id=f"probe-main-{index}")
+            page.update(KEY_ID=f"probe-page-{index}", KEY_TITLE=title,
+                        KEY_ROWS=2, KEY_COLUMNS=2, BUTTONS=grid)
+            data["pages"].append(json.dumps(page))
+        data["values"] = [dict(deepcopy(value), STATE_ID=key, STATE_PRETTY_NAME=key)
+                          for key, value in zip(("text", "aktion", "beide", "unbenutzt"), data["values"])]
+        return data
 
     def test_quelle_und_manifest(self):
         self.assertEqual(self.manifest["dateipruefung"], dict(
@@ -72,6 +103,16 @@ class Editorvergleich(unittest.TestCase):
         )
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertEqual(json.loads(result.stdout)["paket"]["status"], "passend")
+
+        analysis = subprocess.run(
+            [sys.executable, "-I", "-B", "-X", "utf8", "-c",
+             "from pathlib import Path; import runpy, json; "
+             "analyze = runpy.run_path('pruefer/editorvergleich/vergleich.py')['analyze_value_dependencies']; "
+             "print(json.dumps(analyze([Path('export.tpz2')])))"],
+            cwd=guest, capture_output=True, encoding="utf-8", timeout=10,
+        )
+        self.assertEqual(analysis.returncode, 0, analysis.stderr)
+        self.assertEqual(json.loads(analysis.stdout), analyze_value_dependencies([exported]))
 
         (self.source / "fremd.tpe").write_text("abweichend", encoding="utf-8")
         bad = self.root / "abweichend.zip"
@@ -133,6 +174,126 @@ class Editorvergleich(unittest.TestCase):
         combined = compare(self.pages, [high, wide], self.event, self.expected)
         self.assertEqual(combined["readout"], dict(referenzen=16, fehlende_definitionen={}))
         self.assertEqual(combined["paket"]["status"], "passend")
+
+        dependencies = analyze_value_dependencies([exported], [value["STATE_ID"] for value in self.data["values"]])
+        self.assertEqual(dependencies["fehlende_benutzte_definitionen"],
+                         [f"_fx_s01_{n:02}" for n in range(1, 9)])
+        self.assertEqual(sum(row["readout"] for row in dependencies["werte"].values()), 16)
+        self.assertEqual(dependencies["werte"]["_fx_s01_modus"]["aktion"], 4)
+        self.assertEqual(dependencies["fehlende_unbenutzte_solldefinitionen"], [])
+        self.assertEqual(dependencies["sollvollstaendigkeit"], "unvollständig")
+
+    def test_wertverwendung_vier_faelle(self):
+        data = self.value_usage_data()
+        expected = [value["STATE_ID"] for value in data["values"]]
+        source = self.export("wertverwendung.tpz2", data)
+        result = analyze_value_dependencies([source], expected)
+        self.assertEqual(result["sollvollstaendigkeit"], "vollständig")
+        self.assertEqual(result["fehlende_benutzte_definitionen"], [])
+        self.assertEqual(result["fehlende_unbenutzte_solldefinitionen"], [])
+        expected_usage = {
+            "text": ("readout", [{"seite": "\\Wertprobe A.tml", "taste": "text"}], []),
+            "aktion": ("aktion", [], [{"seite": "\\Wertprobe A.tml", "taste": "aktion"}]),
+            "beide": ("beide", [{"seite": "\\Wertprobe B.tml", "taste": "beide"}],
+                      [{"seite": "\\Wertprobe B.tml", "taste": "beide"}]),
+            "unbenutzt": ("unbenutzt", [], []),
+        }
+        for key, (usage, reads, writes) in expected_usage.items():
+            with self.subTest(wert=key):
+                self.assertEqual(result["werte"][key], dict(verwendung=usage, definition=True,
+                    readout=len(reads), aktion=len(writes), readout_referenzen=reads, aktions_referenzen=writes))
+
+    def test_wertverwendung_exportverlust_und_liefersoll(self):
+        data = self.value_usage_data()
+        data["values"] = [value for value in data["values"] if value["STATE_ID"] in {"aktion", "beide"}]
+        exported = self.export("wertverlust.tpz2", data)
+        for expected, missing_unused, status in (
+                (["text", "aktion", "beide", "unbenutzt"], ["unbenutzt"], "unvollständig"),
+                (["text", "aktion", "beide"], [], "unvollständig"),
+                (None, [], "ungeprüft"),
+                ([], [], "vollständig")):
+            with self.subTest(soll=expected):
+                result = analyze_value_dependencies([exported], expected)
+                self.assertEqual(result["fehlende_benutzte_definitionen"], ["text"])
+                self.assertEqual(result["fehlende_unbenutzte_solldefinitionen"], missing_unused)
+                self.assertEqual(result["sollvollstaendigkeit"], status)
+                self.assertFalse(result["werte"]["text"]["definition"])
+                self.assertEqual(result["werte"]["text"]["verwendung"], "readout")
+                self.assertTrue(result["werte"]["aktion"]["definition"])
+                self.assertTrue(result["werte"]["beide"]["definition"])
+                if missing_unused:
+                    self.assertFalse(result["werte"]["unbenutzt"]["definition"])
+                    self.assertEqual(result["werte"]["unbenutzt"]["verwendung"], "unbenutzt")
+                else:
+                    self.assertNotIn("unbenutzt", result["werte"])
+
+    def test_wertverwendung_fehlende_aktionsdefinitionen(self):
+        data = self.value_usage_data()
+        data["values"] = [value for value in data["values"] if value["STATE_ID"] in {"text", "unbenutzt"}]
+        result = analyze_value_dependencies([self.export("fehlende-aktionen.tpz2", data)])
+        self.assertEqual(result["fehlende_benutzte_definitionen"], ["aktion", "beide"])
+        self.assertEqual(result["werte"]["aktion"]["aktion"], 1)
+        self.assertEqual(result["werte"]["beide"]["readout"], 1)
+        self.assertEqual(result["werte"]["beide"]["aktion"], 1)
+        self.assertEqual(result["fehlende_unbenutzte_solldefinitionen"], [])
+
+    def test_wertverwendung_gemeinsame_lieferung(self):
+        data = self.value_usage_data()
+        complete = self.export("vollstaendig.tpz2", data)
+        left = self.export("links.tpz2", dict(data, pages=data["pages"][:1], values=[]))
+        right = self.export("rechts.tpz2", dict(data, pages=data["pages"][1:]))
+        self.assertEqual(analyze_value_dependencies([left])["fehlende_benutzte_definitionen"], ["aktion", "text"])
+        self.assertEqual(analyze_value_dependencies([left, right]), analyze_value_dependencies([complete]))
+
+    def test_wertverwendung_nur_sichtbare_einfache_aktive_bezuege(self):
+        data = self.value_usage_data()
+        source = self.export("wertverwendung-unveraendert.tpz2", data)
+        page = json.loads(data["pages"][0])
+        tile = page["BUTTONS"][0][0]
+        event = tile["E"][0]
+        action = page["BUTTONS"][0][1]["A"][0]
+        tile["E"].extend([
+            dict(event, kIEn=False, kTxt="${value:inaktiv}"),
+            dict(event, kIEn=1, kTxt="${value:numerisch}"),
+            dict(event, KEY_TYPE="ANDERES_EVENT", kTxt="${value:anderes}"),
+            dict(event, kTxt="$local{state01}"),
+            dict(event, kTxt="Text ${value:zusammengesetzt}"),
+            dict(event, kTxt="${value:text} ${value:beide}"),
+        ])
+        tile["A"].extend([
+            dict(action, kIEn=False, kSI="inaktiv"),
+            dict(action, kIEn=1, kSI="numerisch"),
+            dict(action, KEY_TYPE="ANDERE_ACTION", kSI="anderes"),
+            dict(action, kSI="$local{state01}"),
+            dict(action, kSI="${value:ausdruck}"),
+            dict(action, kSI="text ${value:beide}"),
+            dict(action, kSI=123),
+            dict(action, kSI=""),
+        ])
+        page["BUTTONS"][14][14] = dict(T="versteckt", E=[dict(event, kTxt="${value:versteckt}")],
+                                        A=[dict(action, kSI="versteckt")])
+        data["pages"][0] = json.dumps(page)
+        exported = self.export("wertverwendung-eingeschraenkt.tpz2", data)
+        self.assertEqual(analyze_value_dependencies([exported]), analyze_value_dependencies([source]))
+
+    def test_wertverwendung_validiert_exporte_und_soll(self):
+        data = self.value_usage_data()
+        source = self.export("wertverwendung-validierung.tpz2", data)
+        with self.assertRaisesRegex(ValueError, "Ein oder zwei"):
+            analyze_value_dependencies([])
+        with self.assertRaisesRegex(ValueError, "Derselbe Export"):
+            analyze_value_dependencies([source, source])
+        duplicate = self.export("zweite-gleiche-seiten.tpz2", data)
+        with self.assertRaisesRegex(ValueError, "Seitenziel in mehreren Exporten"):
+            analyze_value_dependencies([source, duplicate])
+        left = self.export("linke-wertseite.tpz2", dict(data, pages=data["pages"][:1]))
+        changed = deepcopy(data)
+        changed["values"][0]["STATE_DEFAULT_VALUE"] = "ANDERS"
+        right = self.export("rechte-wertseite.tpz2", dict(changed, pages=data["pages"][1:]))
+        with self.assertRaisesRegex(ValueError, "Wertdefinition zwischen Exporten abweichend"):
+            analyze_value_dependencies([left, right])
+        with self.assertRaisesRegex(ValueError, "Liefersoll"):
+            analyze_value_dependencies([source], "text")
 
     def test_zwei_einzelexporte_mit_gemeinsamen_werten(self):
         high, wide = [self.export(f"getrennt-{index}.tpz2",

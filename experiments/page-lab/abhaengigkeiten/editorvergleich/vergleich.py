@@ -47,6 +47,24 @@ def readout_references(pages):
     return references
 
 
+def value_action_references(pages):
+    """Erfasst direkte aktive Wertzuweisungen an einfache Wert-IDs."""
+    references = {}
+    for title, page in pages.items():
+        for tile in visible_tiles(page, title):
+            actions = tile.get("A")
+            if not isinstance(actions, list):
+                continue
+            for action in actions:
+                if (not isinstance(action, dict) or action.get("KEY_TYPE") != "SET_CUSTOM_STATE_ACTION"
+                        or action.get("kIEn") is not True):
+                    continue
+                target = action.get("kSI")
+                if isinstance(target, str) and re.fullmatch(r"[^\s${}]+", target):
+                    references.setdefault(target, []).append(dict(seite=title, taste=tile.get("T", "")))
+    return references
+
+
 def collect(paths):
     pages, values, packages, errors = {}, {}, [], []
     for path in paths:
@@ -77,6 +95,48 @@ def collect(paths):
         if data["flows"]:
             errors.append(f"{path.name}: unerwartete Flows ({len(data['flows'])})")
     return pages, values, packages, errors
+
+
+def analyze_value_dependencies(exports, expected_ids=None):
+    """Untersucht die vier Verwendungsarten einfacher Wert-IDs in einer Lieferung.
+
+    Das optionale Liefersoll ist eine Liste, ein Tupel oder eine Menge von
+    Wert-IDs. Benutzte Werte ohne Definition werden unabhängig davon erfasst.
+    Die Sollvollständigkeit betrifft ausschließlich das ausdrücklich angegebene
+    Liefersoll. Andere Referenzarten und der Editorbestand bleiben ungeprüft.
+    """
+    require(len(exports) in (1, 2), "Ein oder zwei TPZ2-Exporte erforderlich")
+    require(len(set(path.resolve() for path in exports)) == len(exports),
+            "Derselbe Export darf nur einmal angegeben werden")
+    pages, values, _, errors = collect(exports)
+    require(not errors, "TPZ2: " + "; ".join(errors))
+    require(all(isinstance(key, str) and key for key in values), "TPZ2: ungültige Wert-ID")
+    if expected_ids is not None:
+        require(isinstance(expected_ids, (list, tuple, set, frozenset))
+                and all(isinstance(key, str) and key for key in expected_ids),
+                "Liefersoll: Liste von Wert-IDs erforderlich")
+    expected = set(expected_ids or ())
+    readouts = readout_references(pages)
+    actions = value_action_references(pages)
+    used = set(readouts) | set(actions)
+    defined = set(values)
+    usage_types = {(True, False): "readout", (False, True): "aktion",
+                   (True, True): "beide", (False, False): "unbenutzt"}
+    inventory = {}
+    for key in sorted(used | defined | expected):
+        read_refs = readouts.get(key, [])
+        action_refs = actions.get(key, [])
+        usage = usage_types[bool(read_refs), bool(action_refs)]
+        inventory[key] = dict(verwendung=usage, definition=key in defined,
+                              readout=len(read_refs), aktion=len(action_refs),
+                              readout_referenzen=read_refs, aktions_referenzen=action_refs)
+
+    completeness = "ungeprüft" if expected_ids is None else (
+        "unvollständig" if expected - defined else "vollständig")
+    return dict(werte=inventory,
+                fehlende_benutzte_definitionen=sorted(used - defined),
+                fehlende_unbenutzte_solldefinitionen=sorted(expected - used - defined),
+                sollvollstaendigkeit=completeness)
 
 
 def compare(source, exports, event_path=None, expected_path=None):
