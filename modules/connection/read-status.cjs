@@ -3,7 +3,7 @@
 const {z} = require('zod');
 const {version} = require('../../package.json');
 const {id} = require('../../apps/touch-portal-plugin/fxtest/core.cjs');
-const {localClient} = require('../../packages/bridge/client.cjs');
+const {localHealthClient} = require('../../packages/bridge/client.cjs');
 const {createHostService,hostTools,source,policy} = require('./service.cjs');
 const {catalog} = require('../../packages/protocol/capabilities.cjs');
 const {evaluateTool} = require('./tool-status.cjs');
@@ -105,7 +105,7 @@ async function createService(inspect,open,now) {
   return {call,close};
 }
 
-function createMode(open=localClient,now=()=>performance.now()) {
+function createMode(open=localHealthClient,now=()=>performance.now()) {
   const inventory = catalog(mode,source,[statusTool,toolStatus]);
   const inspect = args => ({mode,...inventory.inspect(args)});
   return {source,tools:inventory.tools,inspect,createService:()=>createService(inspect,open,now)};
