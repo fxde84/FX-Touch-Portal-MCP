@@ -156,3 +156,23 @@ Gastarbeit davon betroffen ist. Die eigenen synthetischen Ausgaben können
 für die Prüfung im getrennten Gast-Arbeitsordner erhalten bleiben.
 Abschließend den wiederhergestellten Desktop und freien Schreibzugriff
 bestätigen.
+
+## Wertlieferung separat offline prüfen
+
+```powershell
+python -X utf8 -B experiments/page-lab/abhaengigkeiten/editorvergleich/wertlieferung.py export.tpz2 --soll wert-ids.json
+python -X utf8 -B experiments/page-lab/abhaengigkeiten/editorvergleich/test_wertlieferung.py
+```
+
+Ein zweiter TPZ2-Dateipfad ergänzt dieselbe Lieferung. Die optionale
+Soll-Datei enthält unabhängig festgelegte Wert-IDs als JSON-Liste, zum
+Beispiel `["_fx_s01_01", "_fx_s01_02"]`. Die Ausgabe enthält die erkannten
+Readout- und direkten Wertaktionsreferenzen sowie fehlende Definitionen
+benutzter Werte und fehlende Definitionen ausdrücklich erwarteter unbenutzter
+Werte. Ohne Soll bleibt die Sollvollständigkeit ungeprüft. Ein ausdrücklich
+leeres Soll ist zulässig.
+
+Exit 0 bestätigt ein vollständiges explizites Soll ohne erkannte fehlende
+benutzte Definitionen. Exit 1 meldet eine erkannte Lücke oder ein ungeprüftes
+Soll, Exit 2 einen Eingabe- oder Archivfehler. Globale Ereignisse, weitere
+Referenzarten und der Editorbestand bleiben ungeprüft.

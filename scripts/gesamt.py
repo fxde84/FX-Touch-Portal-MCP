@@ -55,6 +55,8 @@ run(sys.executable, "-B", "experiments/page-lab/abhaengigkeiten/test_mcp_szenari
 print("Paketabhängigkeiten geprüft")
 run(sys.executable, "-B", "experiments/page-lab/abhaengigkeiten/editorvergleich/test_vergleich.py")
 print("Editor-Exportvergleich geprüft")
+run(sys.executable, "-B", "experiments/page-lab/abhaengigkeiten/editorvergleich/test_wertlieferung.py")
+print("Lokale Wertlieferprüfung geprüft")
 run(sys.executable, "-B", "experiments/background/seitenstand/desktop/test_leseprobe.py")
 print("Passive Seitenleseprobe geprüft")
 run("node", "--test", "experiments/display/test_hg09_storage_reader.cjs")
@@ -79,7 +81,7 @@ for command in checks:
 assert not temporary().difference(before), "Neue Testordner verblieben"
 version = json.loads((ROOT / "package.json").read_bytes())["version"]
 report = {"version": version, "labor": labor, "checks": checks, "modules": modules,
-          "additionalChecks": ["editor-export-comparison", "passive-page-reader", "storage-reader", "storage-probe"],
+          "additionalChecks": ["editor-export-comparison", "value-delivery", "passive-page-reader", "storage-reader", "storage-probe"],
           "reference": reference, "archives": archives, "tests": counts, "simulation": results,
           "live": {"configuration": "unchanged", "installation": "untested", "desktop": "untested",
                    "independentTarget": "untested", "tablet": "untested"}}
