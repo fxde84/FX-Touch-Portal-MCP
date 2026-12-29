@@ -1,17 +1,19 @@
-# Bildschirmausrichtung
+# Screen orientation
 
-| Ordner | Zweck |
+[Deutsch](README.de.md)
+
+| Folder | Purpose |
 |---|---|
-| [src](src) | MCP-Dienst für simulierte und empfangene Meldungen, lokale Zuordnung |
-| [pages](pages) | Generatoren für Testseiten, eingebettete HTML-Dateien und ältere Versuche |
-| [events](events/README.md) | Zuordnung von Drehereignis, Instanz und Ausrichtung |
-| [tests](tests) | MCP-Prozess, Ablaufzeit, Seitenmodelle, Archivprüfung und Browserlayout |
+| [src](src) | MCP service for simulated and received messages, local mapping |
+| [pages](pages) | Test page generators, embedded HTML and earlier experiments |
+| [events](events/README.md) | Rotation event, instance and orientation mapping |
+| [tests](tests) | MCP process, expiry, page models, archive validation and browser layout |
 
-Die Revisionsnummern der Testseiten und der Brücke sind unabhängig. Die r008-Seiten arbeiten mit einem globalen nativen Ereignis. Die r009-Tastenprobe untersucht die Gerätequelle beim Drücken. Das Brückenarchiv r005 dient zur Beobachtung.
+Page and bridge revisions are independent. The r008 pages use a native global event. The r009 button test explores which device triggered a press. The r005 bridge archive observes orientation.
 
-## Offline prüfen
+## Offline tests
 
-Im Projektstamm mit installierten Entwicklungsabhängigkeiten ausführen.
+Run from the root with development dependencies installed.
 
 ```powershell
 node modules/orientation/tests/test.cjs
@@ -21,13 +23,13 @@ python -B modules/orientation/pages/tasten_r009.py
 python -B modules/orientation/tests/test_tasten_r009.py
 ```
 
-Der zweite Befehl startet den Lesemodus mit einer künstlichen lokalen Sitzung. Er greift auf keine installierte Instanz zu. Die generierten Seiten liegen unter `.build/orientation/`. Bei einer vorhandenen abweichenden Ausgabe bleibt die Datei erhalten.
+The second command starts read mode with a synthetic local session. It accesses no installed instance. Generated pages go to `.build/orientation/`. Existing outputs with different contents are preserved.
 
-Der optionale Test `python -B modules/orientation/tests/test_export_r008.py` benötigt die lokalen Originalexporte im Verzeichnis `.local/exports/orientation/export-r008/`. Er gehört nicht zum automatischen Prüflauf. Das ZIP enthält eine TPZ2-Datei, eine TPE-Datei und die Importanleitung. Die native Ereignisdatei muss getrennt von den Seiten importiert werden.
+The optional `python -B modules/orientation/tests/test_export_r008.py` requires original local exports under `.local/exports/orientation/export-r008/`. It runs separately from automation. The ZIP contains a TPZ2, a TPE and import instructions. Import the native event separately from the pages.
 
-## Editorvergleich r009
+## r009 editor comparison
 
-Der Vergleich liest ein TPZ2 und den Generatorstand r009 im Speicher. Er gibt die Prüfsumme und abweichende Feldpfade aus. Die Archivdateien werden nicht geändert. Ohne Dateiangabe prüft er synthetische Gleichheits- und Abweichungsfälle. Nach Aufnahme der Datei in den versionierten Bestand führt der Laborlauf sie automatisch aus.
+The checker reads a TPZ2 and the r009 generator output in memory. It reports the checksum and differing field paths without modifying archives. Without a file argument it checks synthetic matches and differences. The lab runs this checker automatically once tracked.
 
 ```powershell
 python -B modules/orientation/tests/test_export_r009.py
@@ -35,23 +37,23 @@ python -B modules/orientation/tests/test_export_r009.py .build/orientation/FX-Ta
 python -B modules/orientation/tests/test_export_r009.py .local/exports/orientation/FX-Tastenprobe-r009-Editor.tpz2
 ```
 
-Die zweite Zeile verwendet das zuvor gebaute Generatorpaket. Die dritte benötigt einen tatsächlich gespeicherten Export aus einem isolierten Touch-Portal-Editor. Die Ergebnisse lauten 0 bei Strukturgleichheit, 1 bei Abweichungen und 2 bei unlesbarer oder unbekannter Datenstruktur.
+The second line uses the generated package. The third needs a saved export from an isolated Touch Portal editor. Exit 0 means matching structure, 1 indicates differences and 2 indicates unreadable or unknown structure.
 
-Verglichen werden ZIP-Einträge und CRC, Version, alle Seitenfelder, Kachelpositionen, Aktions- und Ereignisfolgen einschließlich Aktivierungsfelder, alle sechs Werte anhand ihrer eindeutigen IDs sowie Flows. Zu den entscheidenden Feldern gehören
+The comparison covers ZIP entries and CRC, version, page fields, tile positions, ordered actions and events including activation fields, six values by unique ID and flows. Key fields include
 
-- die lokale Druckquelle beim Merken und Drücken und die Vergleiche der beiden Gerätekennungen
-- der eigene native Buttonstatus, beide Statuszweige, ihre Titel und Farben sowie die Anzeige „Taste“
-- die getrennten A/B-Speicher, ihre Anzeigen und die Rücksetzwerte
-- Text, Position, Größe und direkte Zielaktion des Main-Knopfes.
+- the local press source when saving and pressing, plus both device ID comparisons
+- native button state, both state branches, titles, colors and the “Taste” display
+- separate A/B stores, displays and reset values
+- text, position, size and direct destination of the Main button.
 
-ZIP-Kompression, Reihenfolge der ZIP-Einträge, JSON-Schreibweise, Reihenfolge der Objektschlüssel und Reihenfolge der nach IDs verglichenen Werte beeinflussen den Strukturvergleich nicht. Die Reihenfolge von Kacheln, Aktionen und Ereignissen bleibt erhalten. Abweichende Feldtypen, fehlende oder zusätzliche Felder sowie geänderte IDs werden gemeldet. Die bei r008 beobachteten vier zusätzlichen inaktiven Visualisierungsfelder und andere Editor-Zusatzfelder sind für r009 noch ungeprüft. Sie werden bei r009 nicht automatisch als gleichwertig eingestuft.
+ZIP compression, entry ordering, JSON formatting, object key order and value order do not affect the comparison. Tile, action and event order remain significant. Changed types, missing or extra fields and altered IDs are reported. The four additional inactive visualization fields seen in r008 and other editor additions remain unverified for r009 and are treated as differences.
 
-### Isolierter Editor-Test
+### Isolated editor test
 
-1. Einen zugeteilten Gast mit getrenntem Testprofil und bekanntem Touch-Portal-Build verwenden. Einen Wiederherstellungspunkt für das Testprofil und dessen leeren Bestand sichern. Produktive Geräte und Profile ausschließen.
-2. Generatorpaket und dessen Prüfsumme festhalten. Im Gasteditor importieren und den Importdialog, die Anzahl angelegter Seiten/Werte und sichtbare Kachelstruktur erfassen. Bei Konflikten den Versuch unterbrechen.
-3. Die Seite im Editor öffnen. A merken, B merken, Taste 05, Leeren, die vier Anzeigefelder und „Zurück zu Main“ anhand ihrer Aktionen und Bindungen kontrollieren. Die Aktionen nur im Editor betrachten. Keine mobile Tastenausführung.
-4. Die importierte Seite einschließlich ihrer sechs Werte als separate TPZ2 exportieren. Den Export mit dem Prüfer auswerten. Bei Abweichungen den Feldpfad und die tatsächliche Editor-Darstellung prüfen, bevor eine Normalisierung oder eine Quelländerung entschieden wird.
-5. Den isolierten Testbestand einschließlich der neu angelegten Seite und Werte nach Abhängigkeitsprüfung entfernen bzw. den gesicherten Profilstand wiederherstellen und kontrollieren. Die Vorher-/Nachher-Prüfsummen und den bereinigten Vergleichsbefund lokal aufbewahren.
+1. Use a dedicated guest with a separate test profile and known Touch Portal build. Save a restore point and the empty baseline. Keep production devices and profiles separate.
+2. Record the generated package and checksum. Import in the guest editor and capture the dialog, counts of pages and values and visible grid. Stop on conflicts.
+3. Inspect the actions and bindings for “A merken”, “B merken”, “Taste 05”, “Leeren”, four display fields and “Zurück zu Main” in the editor only. Avoid mobile execution.
+4. Export the imported page and six values as a separate TPZ2. Run the checker. For differences, inspect field paths and editor display before deciding on normalization or source changes.
+5. Check dependencies before removing the test page and values or restore the saved profile and verify it. Keep checksums and the sanitized comparison locally.
 
-Ein erfolgreich abgeschlossener Editor-Test belegt den Desktop-Import und die erhaltene Struktur des Exports. Am Mobilgerät stehen weiterhin Druckquelle, Statuszweig, getrennte Speicher, sichtbare Anzeige je Gerät, Wiederöffnung und direkter Main-Rückweg unter realer Bedienung aus.
+A successful editor test confirms desktop import and export structure. Press source, state branches, separate stores, device displays, reopening and return to Main still require mobile testing.

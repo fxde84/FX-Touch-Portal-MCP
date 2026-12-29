@@ -1,4 +1,4 @@
-name: Offline-Prüfung
+name: Offline checks
 on:
   push:
     branches: [main, 'funktion/**', 'fix/**', 'doku/**']
@@ -8,6 +8,7 @@ permissions:
   contents: read
 jobs:
   pruefen:
+    name: Windows offline checks / Offline-Prüfung unter Windows
     runs-on: windows-latest
     timeout-minutes: 12
     steps:

@@ -1,47 +1,49 @@
-# HG09 · Befristeter Speicherproben-Leser
+# HG09 · Temporary storage probe reader
 
-Der Leser ergänzt die [Speicherprobe](hg09-speicher.md) um einen eigenen HTTP-Dienst. Er verwendet den vorhandenen Dokument-Handler. Der MCP-Host und die Farb-/Symbolprobe verwenden diesen Dienst nicht.
+[Deutsch](hg09-speicher-leser.de.md)
 
-## Lokal prüfen
+This reader adds a dedicated HTTP service to the [storage probe](hg09-speicher.md) using the existing document handler. The MCP host and the color and icon probe use separate services.
 
-Im Projektstamm ausführen.
+## Local checks
+
+Run from the repository root.
 
 ```powershell
 node --test experiments/display/test_hg09_storage_reader.cjs
 node experiments/display/test_hg09_storage.cjs
 ```
 
-Die erste Prüfung verwendet ausschließlich separat gestartete, wieder geschlossene Loopback-Instanzen. Der Chrome-Test ruft das Dokument wirklich über Loopback ab und sperrt alle anderen Seitenanfragen. Die zweite Prüfung fängt alle Browseranfragen ab. Beide Prüfungen verwenden künstliche Daten. Chrome behandelt Loopback als sicheren Kontext. Ob das iPhone-WebView eine Testmarke über privates HTTP erhält und behält, bleibt separat zu prüfen.
+The first test starts and closes isolated loopback instances. Chrome fetches the document via loopback and blocks all other page requests. The second test intercepts every browser request. Both use synthetic data. Chrome treats loopback as a secure context. Whether the iPhone WebView accepts and retains a marker over private HTTP needs a separate test.
 
-## Bindung und Lebensdauer
+## Binding and lifetime
 
-| Adresse | Port |
+| Address | Port |
 |---|---|
-| 127.0.0.1 | Vom Betriebssystem je Testinstanz vergeben |
-| Explizite IPv4-Adresse aus 10/8, 172.16/12 oder 192.168/16 | 48180 |
+| 127.0.0.1 | Assigned by the operating system for each test instance |
+| Explicit IPv4 address in 10/8, 172.16/12 or 192.168/16 | 48180 |
 
-Die Adresse muss lokal bindbar sein. Sobald die Instanz bereit ist, bleiben Host, Port und zufälliger Pfad bis zu ihrem Ende gleich. Der Dienst verwendet keine Wildcard-Adresse. Er nimmt ausschließlich GET ohne Nutzdaten am exakten Host und Pfad an. Er erzeugt keine Netzwerkfreigabe. Die Abrufzahl erfasst angenommene Dokumentanfragen einschließlich PC-Selbstabrufen. Sie enthält keine Gerätezuordnung und dient nicht als Sichtnachweis.
+The address must be available locally. Once ready, the host, port and random path stay fixed until shutdown. The service uses no wildcard address. It accepts only GET requests without a payload at the exact host and path. It creates no network share. The count includes accepted document requests from the PC itself. It cannot identify devices or prove what was displayed.
 
-Die Laufzeit beträgt höchstens 45 Minuten. Nach Ablauf, Abbruch oder Ende werden der Listener und offene Verbindungen geschlossen. Die Phasensteuerung ist im lokalen Node-Prozess verfügbar. Der HTTP-Dienst bietet dafür keinen Endpunkt.
+The maximum lifetime is 45 minutes. Expiry, cancellation or shutdown closes the listener and open connections. Phase control is available only in the local Node process.
 
-## Lokale Bedienung bei einem freigegebenen Versuch
+## Local controls for an authorized test
 
-Vor der Geräteprobe den vorhandenen Versuchsplan und die freigegebene Umgebung verwenden. Die Sitzungssteuerung wird ausdrücklich mit der vorgesehenen lokalen IPv4-Adresse gestartet, zum Beispiel für eine getrennte Loopback-Kontrolle:
+Use the approved test plan and environment. Start the session with the designated local IPv4 address. For a separate loopback check, use this example.
 
 ```powershell
 node experiments/display/hg09_storage_session.cjs 127.0.0.1
 ```
 
-Sie meldet `BEREIT` und wartet auf Eingaben im lokalen Terminal.
+The session prints `BEREIT` and waits for input in the local terminal.
 
-| Eingabe | Zweck |
+| Input | Purpose |
 |---|---|
-| `adresse` | Einmalig die lokale Versuchsadresse abrufen |
-| `anzahl` | Angenommene Dokumentabrufe zählen |
-| `loeschen` | Das folgende Dokument zur Bereinigung vorbereiten |
-| `lesen` | Nach einem angenommenen Bereinigungsabruf zur Lesekontrolle wechseln |
-| `ende` | Die Sitzung schließen |
+| `adresse` | Retrieve the local test address once |
+| `anzahl` | Count accepted document requests |
+| `loeschen` | Prepare the next document for cleanup |
+| `lesen` | Switch to verification after an accepted cleanup request |
+| `ende` | Close the session |
 
-Die Adresse nur lokal verwenden. Es werden weder Anfragen noch wechselnde Markierungen protokolliert. Vor dem Geräteversuch eine getrennte Kontrollinstanz schließen und eine neue Instanz starten. Der erste gültige Dokumentabruf verbraucht die Schreibphase. Bei der späteren Probe die erste sichtbare Anzeige `SETZEN #1` verlangen und nach jedem Phasenwechsel die sichtbaren Felder ablesen. Ein angenommener Bereinigungsabruf belegt nur, dass der Leser das Dokument bereitgestellt hat. Zum Bereinigungsnachweis müssen `LÖSCHEN` und danach `LESEN` mit `LEER` in den zuvor nutzbaren Speichern sichtbar sein.
+Use the address locally. Requests and changing markers are never logged. Close the separate control instance and start a fresh instance before the device test. The first valid document request consumes the write phase. Require `SETZEN #1` on the first visible display and read the fields after every phase change. A successful cleanup request only proves the reader served the document. Verify cleanup by observing `LÖSCHEN` and then `LESEN` with `LEER` in all previously usable stores.
 
-Bei Ablauf, Abbruch oder unerwartetem Verlust der Sitzung kann eine bedeutungslose Testmarke im Browser zurückbleiben. Die Bereinigung in einem nicht mehr erreichbaren früheren Fenster bleibt ungeklärt. Vor dem regulären Ende die Lesekontrolle abwarten, die ursprüngliche WebView-Adresse wiederherstellen und prüfen. Anschließend den Dienst schließen und den Port kontrollieren.
+Expiry, cancellation or unexpected session loss can leave a meaningless marker in the browser. Cleanup in an unreachable earlier window remains uncertain. Before normal shutdown, wait for the verification read, restore and check the original WebView address, then close the service and check the port.

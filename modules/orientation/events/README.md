@@ -1,13 +1,15 @@
-# Drehereignis und Gerätequelle
+# Rotation events and device identity
 
-Die native Navigation und die Meldung an die Brücke haben getrennte Aufgaben.
+[Deutsch](README.de.md)
 
-| Quelle | Verwendung |
+Native navigation and bridge notifications serve different purposes.
+
+| Source | Use |
 |---|---|
-| `When Device Rotates` | Im selben Ereignis `Instance Name` und `Orientation` erfassen. Bei r008 verwendet die gerätespezifische Navigation die auslösende Instanz. |
-| `Orientation` | `1` bezeichnet Hochformat und `2` Querformat. Der Empfänger behandelt andere Angaben als unbekannt. |
-| `OnPressedDeviceId` | Kennung aus dem Tastendruck bei r009. Eine Gleichheit mit dem Instanznamen ist nicht belegt. |
+| `When Device Rotates` | Read `Instance Name` and `Orientation` in the same event. r008 routes navigation to the triggering instance. |
+| `Orientation` | `1` means portrait and `2` landscape. Other values are unknown. |
+| `OnPressedDeviceId` | Device ID from an r009 button press. Equivalence with the instance name remains unverified. |
 
-Der [Beobachter](../../../apps/touch-portal-plugin/fxtest/orientation.cjs) des r005-Prüfarchivs erwartet die Aktion `de.fxde84.fxtest.orientation.observe` mit genau zwei Feldern für Instanz und Ausrichtung. Die Zuordnung zu `phone` und `tablet` ist sitzungsgebunden. Eine Meldung läuft nach drei Sekunden ab. Der Leseweg löst keinen Seitenwechsel aus.
+The r005 archive [observer](../../../apps/touch-portal-plugin/fxtest/orientation.cjs) expects the action `de.fxde84.fxtest.orientation.observe` with exactly two fields for instance and orientation. Mapping to `phone` and `tablet` is session-specific. Messages expire after three seconds. Reading a message never changes the page.
 
-Der isolierte Test belegt die Verarbeitung künstlicher Meldungen. Die Übergabe aus dem Windows-Ereignis an das installierte Plugin und die Geräteanzeige sind eigene Prüfschritte.
+The isolated test confirms handling of synthetic messages. Delivery from a Windows event to the installed plugin and the device display require separate checks.

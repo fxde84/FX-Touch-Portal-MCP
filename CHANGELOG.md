@@ -1,12 +1,20 @@
-# Änderungen
+# Changelog
 
-## 0.5.0 · Entwicklungsstand
+[Deutsch](CHANGELOG.de.md)
 
-- Quellen nach Anwendung, Modul und Integration geordnet. Generatoren verwenden getrennte Buildverzeichnisse.
-- Lokalen Client aus dem Hintergrundexperiment gelöst. Paketpfade innerhalb der Plugin-Archive und die beiden öffentlichen Startdateien bleiben erhalten.
+## Unreleased
 
-- Gemeinsamer MCP-Transport für Server und Seitenlabore.
-- Statusabfrage und aktiver Verbindungstest getrennt. Das Feld `roundtrip` entfällt als Eingabe.
-- Werkzeugübersicht pro Modus und isolierte Warteschlange für Simulationstests.
-- Eigenständige Referenzquellen und getrennte Archivberichte für r003 und r005.
-- Automatisierte Windows-Prüfung für den Hauptbranch, Entwicklungsbranches und Pull Requests.
+- Added `--fachmodule-simulation` for tool status, synthetic page changes and page package checks.
+- Added read-only r002 connection status, including profiles without `events.dat`.
+- Added offline checks for editor exports, missing value definitions, page observations and temporary WebView storage.
+- Added English and German documentation. English is the default.
+
+## 0.5.0 · Development version
+
+- Organized sources by application, module and integration. Generators now use separate build directories.
+- Moved the local client out of the background experiment. Plugin archive paths and both public entry points are unchanged.
+- Shared the MCP transport between the server and page labs.
+- Separated status checks from active connection tests. Removed the `roundtrip` input.
+- Listed tools by mode and added an isolated job queue for simulation tests.
+- Separated reference sources and archive reports for r003 and r005.
+- Added automated Windows checks for the main branch, development branches and pull requests.

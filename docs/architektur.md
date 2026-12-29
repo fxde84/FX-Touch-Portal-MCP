@@ -1,51 +1,53 @@
-# Architektur und Prüfgrenzen
+# Architecture and test coverage
 
-## Vom Werkzeug zur Gegenstelle
+[Deutsch](architektur.de.md)
 
-1. Der Client startet [mcp.cjs](../mcp.cjs) mit genau einem Betriebsmodus. Die [Modusauswahl](../apps/mcp-server/index.cjs) entscheidet, welche Module verfügbar sind. Der Standardaufruf ohne Modus wird abgelehnt.
-2. [stdio](../packages/protocol/stdio.cjs) übernimmt Werkzeugliste, Aufrufe, Abbruch und Prozessende. Die beiden Seitenlabore nutzen denselben Transport mit eigenen Simulationen.
-3. Das jeweilige [Fachmodul](../modules) prüft seine festen Eingabefelder. In der Simulation sind nur registrierte Adapter und benannte Prüfungen zulässig. [Die CLI](../apps/cli/index.cjs) arbeitet ausschließlich mit der allgemeinen Simulation.
-4. Der [Verbindungsdienst](../modules/connection/service.cjs) nutzt die lokale r002-Prüfung. Der [lokale Client](../packages/bridge/client.cjs) prüft Sitzung und Referenzdateien. Der [Paketbau](../tools/verification/pruefen.py) übernimmt die Quellen aus [apps/touch-portal-plugin](../apps/touch-portal-plugin) und behält den internen Paketpfad `fxtest/`, die Komponenten-ID und die Profilverträge bei.
+## From tool call to peer
 
-## Fachmodule im Simulationsmodus
+1. The client starts [mcp.cjs](../mcp.cjs) with exactly one mode. The [mode selector](../apps/mcp-server/index.cjs) determines which modules are available. Starting without a mode fails.
+2. [stdio](../packages/protocol/stdio.cjs) handles tool listing, calls, cancellation and process shutdown. Both page labs use the same transport with their own simulations.
+3. Each [module](../modules) validates its fixed input fields. Simulation accepts registered adapters and named tests only. The [CLI](../apps/cli/index.cjs) uses general simulation exclusively.
+4. The [connection service](../modules/connection/service.cjs) uses the local r002 check. The [local client](../packages/bridge/client.cjs) validates the session and reference files. The [package builder](../tools/verification/pruefen.py) uses [plugin sources](../apps/touch-portal-plugin) and preserves the internal `fxtest/` path, component ID and profile contracts.
 
-Der zusätzliche Modus `--fachmodule-simulation` nutzt einen eigenen [Dienst](../modules/fachmodule/service.cjs) mit dem gemeinsamen Werkzeugkatalog. `get_capabilities` erzeugt keine Gegenstelle. Der synthetische Verbindungsdienst wird erst bei `get_status` oder `run_connection_test` geöffnet. Der zuletzt beobachtete Probeaufruf wird pro Serversitzung gespeichert. `get_tool_status` bewertet den tatsächlichen Katalog mit [evaluateTool](../modules/connection/tool-status.cjs) und meldet das Ergebnis in `assessment`. `evidence` enthält den Namen und die Empfangszeit der zuletzt beobachteten Probe oder `null`. Die Zeit beschreibt eine Beobachtung in der Vergangenheit.
+## Simulation modules
 
-Die Modi und Ergebnisse sind über `source: simulation`, `mode: fachmodule-simulation` und `receivedAt` gekennzeichnet. Bei einer erfolgreichen Verbindungsprobe wird `valid: true` ausdrücklich gesetzt. Seitenmeldungen und Paketstatus verändern die beobachtete Verbindungsprobe nicht.
+The `--fachmodule-simulation` mode uses a dedicated [service](../modules/fachmodule/service.cjs) and the shared tool catalog. `get_capabilities` only lists tools. The simulated connection service opens on `get_status` or `run_connection_test`. The server stores the last observed test per session. `get_tool_status` evaluates the actual catalog with [evaluateTool](../modules/connection/tool-status.cjs) and reports the result in `assessment`. The `evidence` field contains the name and receipt time of the last test or `null`. The timestamp describes a past observation.
 
-- [Seitenmeldungen](../experiments/background/seitenstand/mcp.cjs) erzeugen für jedes der sechs Szenarien ein neues Modell. Editor und sichtbare Geräteanzeige bleiben unbekannt.
-- [Paketabhängigkeiten](../experiments/page-lab/abhaengigkeiten/mcp.cjs) verwenden fünf synthetische Szenarien und einen lokalen Python-Interpreter. Die Ausführung ist auf zehn Sekunden und 16 KiB Prozessausgabe begrenzt. Abbruch und Abschluss bereinigen die temporären Dateien. Die Werkzeugargumente beschreiben ausschließlich das Szenario.
-- Ein belegter Dienst lehnt weitere Ausführungen mit `busy` ab. Der Werkzeugkatalog kann weiterhin gelesen werden. Abbruch oder Ende der Serversitzung beendet laufende Ausführungen und gibt die Gegenstelle frei.
+Results carry `source: simulation`, `mode: fachmodule-simulation` and `receivedAt`. A successful connection test explicitly sets `valid: true`. Page messages and package results leave the observed connection test unchanged.
 
-## Rein lesender Verbindungsstatus
+- [Page messages](../experiments/background/seitenstand/mcp.cjs) use a fresh model for each of six scenarios. Editor contents and the visible device display remain unknown.
+- [Package dependencies](../experiments/page-lab/abhaengigkeiten/mcp.cjs) use five synthetic scenarios and a local Python interpreter. Execution is limited to ten seconds and 16 KiB of process output. Completion and cancellation clean up temporary files. Tool arguments specify only the scenario.
+- A busy service rejects further executions with `busy` while the tool catalog remains readable. Cancellation or server shutdown ends running tasks and releases the peer.
 
-[Der Dienst](../modules/connection/read-status.cjs) für `--verbindungsstatus-live` verwendet den bestehenden r002-Hostdienst mit dem festen Profil `health`. Ausschließlich `get_status` kann die Statusabfrage anstoßen. Der Dienst übernimmt begrenzte Antwortfelder, Fehlercodes und die Reihenbegrenzung des Hostdienstes. Referenz- und Sitzungsprüfung bleiben Bestandteil des lokalen Clients. Die Angaben `manifest: 2` und `api: 10` stammen aus dem r002-Referenzvertrag. Die tatsächliche SDK-Version des Desktops bleibt ungeprüft. Nach einem Verbindungsfehler wird die Abfrage im laufenden Dienst beendet.
+## Read-only connection status
 
-Der lokale Health-Client prüft vor und nach jeder Abfrage die drei r002-Referenzdateien, die Sitzung und den Zustand der Ereignisdatei. Ein existierender regulärer Dateiinhalt einschließlich einer leeren Datei wird mit SHA-256 erfasst. Eine tatsächlich fehlende `events.dat` in einem vorhandenen Profilordner ist ein eigener zulässiger Ausgangszustand. Zugriffsfehler, ungültige Dateitypen und Zustandswechsel führen zum Verbindungsfehler. Der Bindungsfingerprint über die Messreihen einer Serversitzung enthält diesen Dateizustand und die Sitzung. Eine neue Serversitzung kann einen neuen gültigen Ausgangszustand aufnehmen. Zwischen den punktuellen Vergleichen vollständig rückgängig gemachte Änderungen sind nicht erkennbar. Für die Rundlaufpfade gilt weiterhin die bestehende Ereignisdateivoraussetzung.
+The [service](../modules/connection/read-status.cjs) for `--verbindungsstatus-live` uses the r002 host service with the fixed `health` profile. Only `get_status` starts a status check. The service inherits bounded response fields, error codes and series limits. The local client checks reference files and sessions. The r002 contract specifies `manifest: 2` and `api: 10`. The actual desktop SDK version remains unverified. A connection error stops further checks in the running service.
 
-`get_tool_status` verwendet den tatsächlich angebotenen Werkzeugkatalog und die letzte in dieser Serversitzung beobachtete Antwort. `assessment.connection` beschreibt diese vergangene Beobachtung, `evidence` kennzeichnet sie mit Zeitpunkt und `scope: historical`. Der aktuelle Verbindungszustand (`currentConnection`) bleibt ohne neue Abfrage unbekannt. Eine beobachtete fehlgeschlagene Statusabfrage ersetzt einen vorherigen positiven Befund. Ein Leerlauf, eine Abweisung aufgrund von Eingabe oder Ratenbegrenzung sowie die Werkzeugerkennung lösen keine neue Messung aus. Kopplungsantworten belegen die lokale Brücke, die Gerätewirkung bleibt separat zu prüfen.
+Before and after every query, the health client checks three r002 reference files, the session and the event file state. It hashes regular files with SHA-256, including empty files. A missing `events.dat` in an existing profile directory is a distinct valid baseline. Access errors, invalid file types and state changes cause connection errors. The binding fingerprint across series in a server session includes the file state and session. A new session can accept a new valid baseline. Changes fully reversed between observations are undetectable. Round trips still require the event file.
 
-## Kompatibilität
+`get_tool_status` uses the actual tool catalog and the last response observed in this session. `assessment.connection` describes that observation, with timestamp and `scope: historical` in `evidence`. Without a fresh query, `currentConnection` remains unknown. A failed status check replaces a previous success. Idle time, input rejection, rate limiting and tool discovery trigger no measurement. Pairing responses confirm the local bridge. Device effects require separate checks.
 
-| Komponente | Stand | Aussage |
+## Compatibility
+
+| Component | Version | Meaning |
 |---|---|---|
-| Server und CLI | 0.5.0 | Softwareversion aus package.json |
-| Lokaler Rundlauf | r002, Manifest 2, API 10 | Erwartet die exakte Referenzinstallation einschließlich eingerichtetem Ereignis und aktiver Sitzung |
-| Vergleichsarchiv | r003 | Historische Quellen unter [references/r003](../references/r003) |
-| Simulationsmodell | r004 | Synthetische Daten für das bisherige Profilmodell |
-| Drehungsarchiv | r005, Manifest 3, API 10 | Zusätzliche Aktion für Ausrichtung, isoliert geprüft |
+| Server and CLI | 0.5.0 | Version in package.json |
+| Local round trip | r002, manifest 2, API 10 | Requires the exact reference installation, configured event and active session |
+| Comparison archive | r003 | Historical sources in [references/r003](../references/r003) |
+| Simulation model | r004 | Synthetic data for the previous profile model |
+| Orientation archive | r005, manifest 3, API 10 | Additional orientation action tested in isolation |
 
-Die Pakete verwenden dieselbe Plugin-ID. Ein Wechsel kann eine bestehende Einrichtung ersetzen. Kein Archiv aus dem Prüflauf wird automatisch installiert. Die Referenzen enthalten Windows-Startbefehle. Ein anderer Node-Pfad kann den Pakethash ändern. Der Bericht weist den r002-Vergleich separat aus.
+Packages share a plugin ID. Switching packages can replace an existing setup. The suite never installs archives automatically. References contain Windows launch commands. A different Node path can change the package hash. The report lists the r002 comparison separately.
 
-## Wechsel von 0.4.0
+## Upgrading from 0.4.0
 
-- `get_status({})` liest die Kopplung. Das frühere Feld `roundtrip` wird abgewiesen.
-- `run_connection_test({})` löst im r002-Betrieb das Ereignis „FX Rundlauf“ aus. Berechtigungen dafür getrennt konfigurieren.
-- Im Hostmodus ist bei beiden Aufrufen optional `series` zulässig. Die Zählung beginnt bei 1. Beide Werkzeuge teilen sich das Limit von fünf Aufrufen je 60 Sekunden und die Pause von fünf Sekunden nach jeder Antwort.
-- Nach einer Umstellung den MCP-Prozess neu starten. Für eine rein lesende Einbindung nur `get_capabilities` und `get_status` zulassen.
+- `get_status({})` reads pairing status. The former `roundtrip` field is rejected.
+- `run_connection_test({})` triggers the “FX Rundlauf” event in r002 mode. Configure separate permissions.
+- In host mode both calls accept optional `series`, starting at 1. Both tools share the limit of five calls per 60 seconds and a five-second pause after each response.
+- Restart the MCP process after switching. For read-only integration, allow only `get_capabilities` and `get_status`.
 
-## Prüfbereiche
+## Test coverage
 
-Die Tests unter `tests/` prüfen Verträge und Transport. Die [Experimente](../experiments) enthalten Versuche zu Anzeige, Fokus, Haltesignalen und Seitenaufbau. Das [Drehungsmodul](../modules/orientation) trennt Dienst, Seitengeneratoren, Ereignisse und Prüfungen. Ältere Skripte für direkte Desktop-Aufrufe sind kein Teil des automatischen Live-Betriebs. Die Gesamtprüfung nutzt ausgewählte Offline-Einstiege und erstellt Seitenarchive in einer temporären Kopie. Originalexporte und Geräteabnahmen sind separat erforderlich.
+The `tests/` directory covers contracts and transport. [Experiments](../experiments) explore display, focus, hold signals and page layout. The [orientation module](../modules/orientation) separates service, page generators, events and tests. Older direct desktop scripts are outside automated live operations. The full suite uses selected offline entry points and builds page archives in a temporary copy. Original exports and device checks are separate.
 
-Neue Touch-Portal-Seiten benötigen in beiden Ausrichtungen eine sichtbare Taste „Zurück zu Main“ mit direktem Ziel `(main)`.
+New Touch Portal pages need a visible “Zurück zu Main” button pointing directly to `(main)` in both orientations.

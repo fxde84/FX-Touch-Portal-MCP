@@ -1,15 +1,12 @@
-# S01 · Abhängigkeiten von Seitenpaketen
+# S01 · Page package dependencies
 
-Eine TPZ2 mit zwei Seiten und neun Werten bildet zusammen mit einer getrennten
-TPE ein synthetisches Beispiel für die Auslieferungsstruktur der nativen
-Instanznavigation r008. Die erwarteten Zuordnungen stehen unabhängig von den
-erzeugten Dateien in [soll.json](soll.json). Die Seiten haben jeweils einen
-sichtbaren Knopf „Zurück zu Main“ mit unmittelbarem Ziel `\(main).tml`.
-Bei einer späteren Verwendung der Automatik wäre vor dem Verlassen Stop nötig.
+[Deutsch](README.de.md)
 
-## Lauf
+A TPZ2 with two pages and nine values plus a separate TPE form a synthetic example of the r008 native instance navigation package. [soll.json](soll.json) defines the expected mappings independently of the generated files. Both pages have a visible “Zurück zu Main” button pointing directly to `\(main).tml`. In an automated setup, select Stop before leaving.
 
-Im Projektstamm mit Python 3.12 ausführen.
+## Run
+
+Use Python 3.12 from the repository root.
 
 ```powershell
 python -B experiments/page-lab/abhaengigkeiten/test_abhaengigkeiten.py
@@ -17,72 +14,40 @@ python -B experiments/page-lab/abhaengigkeiten/beispiele.py
 python -B experiments/page-lab/abhaengigkeiten/pruefen.py .build/page-lab/abhaengigkeiten/seiten.tpz2 --tpe .build/page-lab/abhaengigkeiten/passend.tpe --soll experiments/page-lab/abhaengigkeiten/soll.json
 ```
 
-Der Generator benötigt ein noch nicht vorhandenes Ausgabeverzeichnis
-`.build/page-lab/abhaengigkeiten`. Die Tests erzeugen jeweils frische Dateien
-in temporären Verzeichnissen und räumen diese nach der Dateiprüfung auf.
-Für die Gegenproben den TPE-Pfad weglassen, durch `fremd.tpe` ersetzen oder
-die Option `--soll` weglassen.
+The generator requires a new output directory at `.build/page-lab/abhaengigkeiten`. Tests create fresh files in temporary directories and clean them up after checking. For negative cases, omit the TPE path, use `fremd.tpe`, or omit `--soll`.
 
-| Dateien und Vorgabe | Erwarteter Status |
+| Files and expectations | Expected status |
 |---|---|
-| Passende TPE und Soll | `passend` |
-| Keine TPE, Soll vorhanden | `fehlend` mit Ereignisname |
-| Fremde TPE und Soll | `fremd` mit fehlender und fremder Ereigniszuordnung |
-| Keine Sollvorgabe | `unbekannt`, auch bei vorhandener TPE |
+| Matching TPE and expectations | `passend` |
+| No TPE, expectations supplied | `fehlend` with event name |
+| Unrelated TPE and expectations | `fremd` with missing and unrelated event mappings |
+| No expectations | `unbekannt`, even with a TPE |
 
-Der Status `abweichend` meldet weitere Abweichungen bei vorhandener
-Ereignisidentität. Dazu gehören die Bindung an den Moduswert, der AUTO-Zweig,
-die dynamische Instanz, beide Richtungsziele und die Rückwege. Das Ergebnis
-enthält die gefundenen Seitenziele, Wert-IDs, Ereignisnamen und Abweichungen.
-Die Rückgabewerte der Kommandozeile sind 0 für passend, 1 für alle übrigen
-Statuswerte und 2 für einen Datei- oder Lesefehler.
+`abweichend` reports further differences when the event identity matches. These include the mode value, AUTO branch, dynamic instance, both orientation targets and return paths. Results include page targets, value IDs, event names and differences. CLI exit codes are 0 for a match, 1 for any other status and 2 for file or read errors.
 
-## Geltungsbereich
+## Scope
 
-Der Prüfer ist auf das synthetische S01-Dateiformat zugeschnitten. Er erwartet
-die beiden JSON-Dateien der TPZ2 ohne Bildanhänge, Seiten im Wurzelordner und
-das native Drehereignis mit dem sieben Aktionen umfassenden Aufbau des
-Beispiels. Das gespeicherte Tastenraster muss 15 Zeilen mit jeweils 15
-Objekten (einschließlich leerer Objekte) enthalten. Die sichtbaren Zeilen-
-und Spaltenzahlen müssen Ganzzahlen von 1 bis 15 sein. Fehler der
-Rasterstruktur führen zu Rückgabewert 2 mit Seitenzuordnung.
-Aus dem Seitenpaket allein lässt sich der Bedarf an externen
-globalen Ereignissen grundsätzlich nicht als vollständig bestimmen.
+The checker targets synthetic S01 files. It expects two TPZ2 JSON files without image attachments, root-level pages and a native rotation event with seven actions. The saved grid must have 15 rows of 15 objects, including empty objects. Visible row and column counts must be integers from 1 to 15. Grid errors return 2 and identify the page. A page package alone cannot establish all external global event dependencies.
 
-Die Dateien sind Laborbeispiele für einen strukturellen Vergleich. Das
-vollständige Touch-Portal-Dateiformat, ein Import, die Ausführung der
-Aktionsfolge und die Wirkung auf Geräten liegen außerhalb des Prüfumfangs.
+These lab fixtures support structural comparisons. The full Touch Portal format, imports, action execution and device behavior require separate checks.
 
-## MCP-Adapter (S02)
+## MCP adapter (S02)
 
-`mcp.cjs` exportiert den lesenden Werkzeugdescriptor `validate_page_package`
-und `call(args, signal)`. Der Adapter prüft ausschließlich die folgenden
-festen Szenarien mit dem vorhandenen Python-Generator und Dateiprüfer.
+`mcp.cjs` exports the read-only `validate_page_package` descriptor and `call(args, signal)`. It runs only these scenarios with the Python generator and file checker.
 
-| `scenario` | Ergebnis |
+| `scenario` | Result |
 |---|---|
-| `matching` | `valid: true`, Bericht `passend` |
-| `missing` | `valid: true`, Bericht `fehlend` |
-| `foreign` | `valid: true`, Bericht `fremd` |
-| `unknown` | `valid: true`, Bericht `unbekannt` |
+| `matching` | `valid: true`, report `passend` |
+| `missing` | `valid: true`, report `fehlend` |
+| `foreign` | `valid: true`, report `fremd` |
+| `unknown` | `valid: true`, report `unbekannt` |
 | `invalid-raster` | `valid: false`, `invalid-package` |
 
-Der Python-Interpreter wird durch die lokale Host-Variable `FX_TP_PYTHON`
-gewählt, mit `python` als Standard. Der Aufruf akzeptiert ausschließlich
-das Feld `scenario`. Der feste Python-Einstieg läuft in einem eigenen
-temporären Unterverzeichnis von `.build/page-lab`. Pro Adapter wird jeweils
-ein Kindprozess direkt gestartet und bei Abbruch, nach zehn Sekunden oder
-bei mehr als 16 KiB Gesamtausgabe beendet. Nach seinem Ende wird das
-temporäre Verzeichnis entfernt.
+The host variable `FX_TP_PYTHON` selects the interpreter, defaulting to `python`. The only accepted field is `scenario`. The fixed Python entry point runs in a temporary directory under `.build/page-lab`. Each adapter launches one child process directly and stops it on cancellation, after ten seconds or above 16 KiB total output. The temporary directory is removed after exit.
 
-Fehlerkennungen außerhalb der Paketbewertung sind `invalid-input`,
-`cancelled`, `busy`, `timeout`, `limit` und `package-check-failed`
-für fehlgeschlagene Prozess-, Datei- oder Antwortverarbeitung. Der Adapter
-prüft die ausgelesenen Berichte gegen die festen synthetischen Inhalte.
-Nur diese bekannten Berichte gelangen zum MCP-Aufrufer.
+Errors outside package assessment include `invalid-input`, `cancelled`, `busy`, `timeout`, `limit` and `package-check-failed` for process, file or response errors. Only reports validated against the fixed synthetic contents reach the MCP caller.
 
-Isolierte Fachtests im Projektstamm mit dem für den Host vorgesehenen
-Python-Interpreter ausführen.
+Run isolated tests from the root with the host's intended Python interpreter.
 
 ```powershell
 $s02Python = if ($env:FX_TP_PYTHON) { $env:FX_TP_PYTHON } else { 'python' }
@@ -91,8 +56,4 @@ $s02Python = if ($env:FX_TP_PYTHON) { $env:FX_TP_PYTHON } else { 'python' }
 node --test experiments/page-lab/abhaengigkeiten/mcp.test.cjs
 ```
 
-Diese Tests rufen den Adapter direkt auf. Die gemeinsame MCP-Integration
-und Prüfung über den stdio-Transport erfolgen separat.
-
-Der [Editorvergleich](editorvergleich/README.md) bereitet den getrennten
-Import-/Exportversuch mit denselben synthetischen Dateien vor.
+These tests call the adapter directly. Shared MCP integration and stdio transport are tested separately. The [editor comparison](editorvergleich/README.md) prepares a separate import and export trial with the same fixtures.

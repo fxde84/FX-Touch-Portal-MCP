@@ -1,44 +1,46 @@
-# HG09 · Speicherprobe im iPhone-WebView
+# HG09 · Storage probe in the iPhone WebView
 
-Ziel ist die Wiedererkennung einer bedeutungslosen Testmarke im gleichen WebView. Die Probe speichert keine Gerätekennung, Anmeldedaten oder Schlüssel. Sie sendet keine Messwerte zurück. Die Anzeige wird am iPhone abgelesen.
+[Deutsch](hg09-speicher.de.md)
 
-## Einordnung
+The test looks for a meaningless marker in the same WebView. It stores no device identifiers, credentials or keys and sends no measurements back. Read the results on the iPhone.
 
-Die [Touch-Portal-Anleitung](https://www.touch-portal.com/blog/post/tutorials/create-your-first-webview.php) beschreibt Startadresse und Navigation, ohne eine Speicherfrist zuzusichern. [Apple](https://developer.apple.com/documentation/webkit/wkwebviewconfiguration/websitedatastore) unterstützt dauerhafte und flüchtige Datenspeicher. Welche Konfiguration diese App verwendet, ist offen. Die frühere Tablet-Probe r003 meldete flüchtige Werte. Sie ersetzt keine iPhone-Probe über HTTP.
+## Background
 
-| Feld | Aussage |
+The [Touch Portal tutorial](https://www.touch-portal.com/blog/post/tutorials/create-your-first-webview.php) describes the initial address and navigation without guaranteeing a retention period. [Apple](https://developer.apple.com/documentation/webkit/wkwebviewconfiguration/websitedatastore) supports persistent and temporary data stores. The app configuration is unknown. The earlier r003 tablet test reported temporary values. An iPhone test over HTTP is still needed.
+
+| Field | Meaning |
 |---|---|
-| Lokal | [localStorage](https://developer.mozilla.org/en-US/docs/Web/API/Web_Storage_API) ist ein Kandidat für einen unkritischen Zuordnungshinweis. |
-| Sitzung | sessionStorage dient als Vergleich innerhalb desselben Fensters. |
-| DB | IndexedDB ist ein Kandidat für strukturierte Daten und später für ein [CryptoKey-Objekt](https://www.w3.org/TR/webcrypto-2/). Hier wird nur Text geprüft. |
-| Sicher | Zeigt den Browserwert isSecureContext. Für die private HTTP-Adresse ist NEIN zu erwarten. |
-| Crypto | Prüft nur die Verfügbarkeit von [crypto.subtle](https://developer.mozilla.org/en-US/docs/Web/API/Crypto/subtle). Die Unterstützung einzelner Algorithmen bleibt offen. |
+| Lokal | [localStorage](https://developer.mozilla.org/en-US/docs/Web/API/Web_Storage_API) could hold a low-risk association hint. |
+| Sitzung | sessionStorage provides a comparison within one window. |
+| DB | IndexedDB may hold structured data and later a [CryptoKey object](https://www.w3.org/TR/webcrypto-2/). This test uses text only. |
+| Sicher | Browser value of isSecureContext. Expect NEIN for private HTTP. |
+| Crypto | Availability of [crypto.subtle](https://developer.mozilla.org/en-US/docs/Web/API/Crypto/subtle). Individual algorithms remain untested. |
 
-[WebKit kann Websitedaten entfernen](https://webkit.org/blog/14403/updates-to-storage-policy/). Eine gefundene Marke genügt daher weder als alleiniger Nachweis für eine Gerätebindung noch als Garantie dauerhafter Verfügbarkeit. Bei fehlender Bindung bleibt die Steuerung gesperrt. Ein Schlüsseltest erfordert einen getrennten Versuch mit vertrauenswürdigem HTTPS und stabiler Adresse. Keine privaten Schlüssel als Text in Webspeichern ablegen.
+[WebKit may remove website data](https://webkit.org/blog/14403/updates-to-storage-policy/). Finding a marker alone cannot prove device binding or permanent availability. Controls remain blocked without a binding. Key testing requires a separate trial with trusted HTTPS and a stable address. Keep private keys out of web storage text fields.
 
-## Offline nachstellen
+## Offline reproduction
 
-Im Projektstamm `node experiments/display/test_hg09_storage.cjs` starten. Chrome erhält die Dokumente über abgefangene Anfragen. Es gibt keinen Netzwerkdienst. Der Kontrollwechsel zu HTTPS oder einem anderen Port prüft getrennte Speicherbereiche. Ein neuer Tab und ein isolierter Browserkontext sind Modelle. Ein iOS-App-Neustart ist damit nicht geprüft.
+Run `node experiments/display/test_hg09_storage.cjs` from the root. Chrome receives documents through intercepted requests without a network service. Changing to HTTPS or a different port tests separate storage areas. A new tab and an isolated browser context only model browser behavior. Restarting the iOS app requires a separate test.
 
-## Ablauf für einen späteren Geräteversuch
+## Future device test
 
-Vorher mit der Gerätekoordination und dem Nutzer abstimmen. Nur das iPhone an der regulären Installation verwenden. Bei unklarer Trennung abbrechen. Keine neue Touch-Portal-Seite anlegen. Originaladresse der bestehenden Webprobe lokal prüfen und für den Rückweg festhalten.
+Coordinate with the user and device owner in advance. Use only the iPhone with the regular installation. Stop if isolation is unclear. Use the existing test page and record its original address for restoration.
 
-1. Einen separaten befristeten Leser wie bei HG09 an genau einer privaten PC-Adresse vorbereiten. Den [Handler](hg09_storage_handler.cjs) einmal mit Host einschließlich Port und einem zufälligen Pfad aus Schrägstrich und 32 kleinen Hexzeichen erzeugen. Nur `handle` an den lokalen Leser übergeben. Laufzeit maximal 45 Minuten. Keine Rohprotokolle. Vorprüfungen mit einer separaten Instanz durchführen, da der erste erfolgreiche GET die Schreibphase verbraucht.
-2. Adresse einmalig im vorhandenen WebView setzen. Host, Port, Protokoll und Pfad für den gesamten Versuch beibehalten. Je Schritt genau eine Aktion ausführen und die Rückmeldung abwarten. Die erste Anzeige muss SETZEN #1 zeigen. Fehlt diese oder gibt es unerwartete Abrufe, keine erfolgreiche Speicherung ableiten und zur Bereinigung gehen.
-3. Im WebView auf „Neu laden“ tippen. LESEN mit höherer Nummer erwarten. Auf die endgültige DB-Anzeige warten. Bei unveränderter Nummer ist kein frischer Abruf belegt.
-4. Nur am iPhone manuell die Webprobe verlassen und wieder öffnen. Nummer und Felder erfassen. Falls das Dokument fortbesteht, zusätzlich gezielt neu laden und getrennt protokollieren.
-5. Nach Absprache nur die iPhone-App vollständig beenden, neu starten und dieselbe Webprobe öffnen. Leser und Adresse unverändert lassen. Ergebnisse erneut erfassen. Ein Treffer belegt nur diesen Neustart.
-6. Zur Bereinigung lokal `remove()` setzen und neu laden. LÖSCHEN mit LEER für die vorher nutzbaren Speicher abwarten. Anschließend `verify()` setzen und erneut laden. LESEN muss LEER bestätigen. Bei FEHLER, BLOCK, ZEIT oder FREMD bleibt die Bereinigung ungeklärt. Keine fremden Daten oder kompletten Website-Speicher löschen.
-7. Ursprüngliche Adresse wiederherstellen und kontrollieren. Leser beenden und geschlossenen Port prüfen. Auch beim Abbruch so verfahren. Bei vorzeitigem Prozessverlust kann eine inhaltslose Testmarke zurückbleiben.
+1. Prepare a separate [temporary reader](hg09-speicher-leser.md) on one private PC address. Create the [handler](hg09_storage_handler.cjs) once with host, port and a random path consisting of a slash and 32 lowercase hex digits. Pass only `handle` to the reader. Limit the session to 45 minutes. Keep raw logs disabled. Use a separate instance for prechecks because the first successful GET consumes the write phase.
+2. Set the address once in the existing WebView. Keep host, port, protocol and path fixed. Perform one action at a time and wait for feedback. The first display must show SETZEN #1. If this is missing or unexpected requests occur, go to cleanup.
+3. Tap “Neu laden” and expect LESEN with a higher number. Wait for the final DB display. An unchanged number leaves a fresh request unconfirmed.
+4. Leave and reopen the test page manually on the iPhone. Record the number and fields. If the document persists, reload explicitly and record that result separately.
+5. With permission, fully close and restart only the iPhone app and reopen the same page. Keep reader and address unchanged. Record the results. A match proves survival through this restart only.
+6. Set `remove()` locally and reload. Wait for LÖSCHEN and LEER in previously usable stores. Set `verify()` and reload again. LESEN must confirm LEER. FEHLER, BLOCK, ZEIT or FREMD leave cleanup uncertain. Avoid deleting unrelated data or entire site stores.
+7. Restore and verify the original address. Close the reader and check the port, including after cancellation. Premature process loss can leave an empty test marker.
 
-| Beobachtung | Nummer | Lokal | Sitzung | DB | Sicher | Crypto |
+| Observation | Number | Local | Session | DB | Secure | Crypto |
 |---|---|---|---|---|---|---|
-| Setzen | | | | | | |
-| Neu laden | | | | | | |
-| Wieder öffnen | | | | | | |
-| App-Neustart | | | | | | |
-| Löschen | | | | | | |
-| Lesekontrolle | | | | | | |
+| Set | | | | | | |
+| Reload | | | | | | |
+| Reopen | | | | | | |
+| App restart | | | | | | |
+| Delete | | | | | | |
+| Verify | | | | | | |
 
-OK bedeutet, dass die erwartete Marke gelesen wurde. LEER bedeutet, dass sie fehlt. FREMD zeigt abweichende Daten an. FEHLER, BLOCK und ZEIT erlauben keine Aussage zur Haltbarkeit. Abrufzähler, sichtbare Anzeige und PC-Bedienung getrennt dokumentieren.
+OK means the expected marker was read. LEER means absent. FREMD means unexpected data. FEHLER, BLOCK and ZEIT leave persistence unknown. Record the request counter, visible display and PC controls separately.
