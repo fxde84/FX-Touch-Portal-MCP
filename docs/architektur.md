@@ -46,6 +46,14 @@ Packages share a plugin ID. Switching packages can replace an existing setup. Th
 - In host mode both calls accept optional `series`, starting at 1. Both tools share the limit of five calls per 60 seconds and a five-second pause after each response.
 - Restart the MCP process after switching. For read-only integration, allow only `get_capabilities` and `get_status`.
 
+## Round-trip verification
+
+The desktop test sent five requests through Codex to the installed r002 bridge. All five returned `roundtrip: passed`. The user could continue typing and using the mouse. The visible phone page stayed in place. This test covered the existing round-trip event. A separate counter test still needs an independent reading before and after the event to verify exactly one increment.
+
+An offline transport test sent a fixed 384-byte payload from a separate local process through stdout. The receiver checked six consecutive chunks totaling 750 bytes, including the response metadata. It verified the decoded bytes against an independently generated reference, confirmed process exit and an empty Windows job, then created the destination exclusively. It checked the file identity and contents before removal and verified that the parent directory was empty.
+
+All 22 negative cases were blocked. Both a pre-existing destination and one created between the initial check and the write retained their identity and contents. A late response could not authorize a write. The receiver generated the chunk offsets and completion flags locally. The guest transport still needs independent verification of those fields, process exit and timeout behavior.
+
 ## Test coverage
 
 The `tests/` directory covers contracts and transport. [Experiments](../experiments) explore display, focus, hold signals and page layout. The [orientation module](../modules/orientation) separates service, page generators, events and tests. Older direct desktop scripts are outside automated live operations. The full suite uses selected offline entry points and builds page archives in a temporary copy. Original exports and device checks are separate.

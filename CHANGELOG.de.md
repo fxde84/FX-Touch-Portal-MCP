@@ -4,6 +4,8 @@
 
 ## Unveröffentlicht
 
+- Den Desktop-Rundlauf mit r002 und die getrennten Offline-Prüfungen für Transport und Rückbau dokumentiert.
+
 - `--fachmodule-simulation` für Werkzeugstatus, synthetische Seitenwechsel und Paketprüfungen ergänzt.
 - Rein lesenden r002-Verbindungsstatus auch für Profile ohne `events.dat` ergänzt.
 - Offline-Prüfungen für Editor-Exporte, fehlende Wertdefinitionen, Seitenbeobachtungen und befristeten WebView-Speicher ergänzt.

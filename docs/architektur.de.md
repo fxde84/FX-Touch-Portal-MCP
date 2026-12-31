@@ -46,6 +46,14 @@ Die Pakete verwenden dieselbe Plugin-ID. Ein Wechsel kann eine bestehende Einric
 - Im Hostmodus ist bei beiden Aufrufen optional `series` zulässig. Die Zählung beginnt bei 1. Beide Werkzeuge teilen sich das Limit von fünf Aufrufen je 60 Sekunden und die Pause von fünf Sekunden nach jeder Antwort.
 - Nach einer Umstellung den MCP-Prozess neu starten. Für eine rein lesende Einbindung nur `get_capabilities` und `get_status` zulassen.
 
+## Prüfung des Rundlaufs
+
+Beim Desktop-Test erreichten fünf Anfragen über Codex die installierte Brücke r002. Alle fünf lieferten `roundtrip: passed`. Der Nutzer konnte weiter tippen und die Maus bedienen. Die sichtbare Telefonseite blieb erhalten. Der Test erfasste das bestehende Rundlaufereignis. Für den separaten Zählertest sind vor und nach dem Ereignis unabhängige Messungen nötig, um genau eine Erhöhung nachzuweisen.
+
+Im Offline-Transporttest sendete ein eigener lokaler Prozess 384 festgelegte Nutzbytes über stdout. Der Empfänger prüfte sechs aufeinanderfolgende Abschnitte mit insgesamt 750 Byte einschließlich der Antwortfelder. Er verglich die dekodierten Bytes mit einer unabhängig erzeugten Referenz, bestätigte das Prozessende und einen leeren Windows-Job und legte erst dann die Zieldatei exklusiv an. Vor dem Entfernen prüfte er Dateiidentität und Inhalt. Anschließend bestätigte er den leeren Elternordner.
+
+Alle 22 Gegenfälle blieben gesperrt. Ein bereits vorhandenes Ziel und ein zwischen Prüfung und Schreibversuch entstandenes Ziel behielten ihre Identität und ihren Inhalt. Eine verspätete Antwort löste keinen Schreibvorgang aus. Der Empfänger erzeugte die Abschnittspositionen und Abschlussmarkierungen lokal. Für den Gasttransport stehen unabhängige Nachweise dieser Felder, des Prozessendes und des Verhaltens bei Zeitüberschreitung aus.
+
 ## Prüfbereiche
 
 Die Tests unter `tests/` prüfen Verträge und Transport. Die [Experimente](../experiments) enthalten Versuche zu Anzeige, Fokus, Haltesignalen und Seitenaufbau. Das [Drehungsmodul](../modules/orientation) trennt Dienst, Seitengeneratoren, Ereignisse und Prüfungen. Ältere Skripte für direkte Desktop-Aufrufe sind kein Teil des automatischen Live-Betriebs. Die Gesamtprüfung nutzt ausgewählte Offline-Einstiege und erstellt Seitenarchive in einer temporären Kopie. Originalexporte und Geräteabnahmen sind separat erforderlich.

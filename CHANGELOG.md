@@ -4,6 +4,8 @@
 
 ## Unreleased
 
+- Documented the r002 desktop round trip and the separate offline transport and cleanup checks.
+
 - Added `--fachmodule-simulation` for tool status, synthetic page changes and page package checks.
 - Added read-only r002 connection status, including profiles without `events.dat`.
 - Added offline checks for editor exports, missing value definitions, page observations and temporary WebView storage.

@@ -8,6 +8,7 @@
 2. Extend the comparison of a TPZ2 archive with a fixed baseline. Report changes, conflicts and repeated imports separately.
 3. Before importing, confirm Touch Portal support, backup and recovery steps, verification after recovery and preservation of the active device page.
 4. Test selected local functions separately before enabling background jobs. Measure time limits, cancellation and desktop focus.
+5. Verify the fixed guest response, process exit and cleanup in an isolated transfer test. Check both directions separately before testing the counter and the 15-second deadline in Touch Portal.
 
 ## Distribution
 
