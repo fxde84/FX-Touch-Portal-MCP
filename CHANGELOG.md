@@ -4,6 +4,8 @@
 
 ## Unreleased
 
+- Added `dispatch` to live r002 connection tests to distinguish a prevented ping, an uncertain outcome and a confirmed round trip.
+
 - Documented the r002 desktop round trip and the separate offline transport and cleanup checks.
 
 - Added `--fachmodule-simulation` for tool status, synthetic page changes and page package checks.

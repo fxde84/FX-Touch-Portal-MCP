@@ -10,6 +10,56 @@ const {createInterface} = require('node:readline');
 const {bridge,query,session,ids} = require('../apps/touch-portal-plugin/fxtest/core.cjs');
 const {simulate} = require('../simulation/simulation.cjs');
 const {createService} = require('../simulation/service.cjs');
+const {createService:createLive,createHostService} = require('../modules/connection/service.cjs');
+const {fixture} = require('../experiments/background/mcp-test.cjs');
+
+test('r002 · Versandstatus am lokalen Socket und nach der Dateiprüfung',async()=>{
+  const saved={APPDATA:process.env.APPDATA,LOCALAPPDATA:process.env.LOCALAPPDATA};
+  try{
+    for(const create of [createLive,createHostService]){
+      for(const fault of ['refused','lost','changed','ok']){
+        await fixture('ok',async({env,session,events})=>{
+          Object.assign(process.env,env);
+          let writes=0;
+          const server=net.createServer(socket=>{
+            socket.on('error',()=>{});
+            createInterface({input:socket}).once('line',line=>{
+              if(JSON.parse(line).name==='health'){
+                socket.end('{"paired":true}\n');
+                return;
+              }
+              writes++;
+              if(fault==='lost')return socket.destroy();
+              if(fault==='changed')fs.appendFileSync(events,'changed');
+              socket.end('{"name":"ping","reply":true,"values":{}}\n');
+            });
+          });
+          server.listen(0,'127.0.0.1');
+          await once(server,'listening');
+          const {port}=server.address();
+          const api=await create();
+          try{
+            fs.writeFileSync(session,JSON.stringify({port,secret:'0'.repeat(48)}));
+            if(fault==='refused')await new Promise(resolve=>server.close(resolve));
+            const result=await api.call('run_connection_test',{});
+            assert.equal(result.dispatch,fault==='refused'?'not-sent':fault==='ok'?'confirmed':'unknown');
+            assert.equal(result.valid,fault==='ok');
+            if(fault!=='ok')assert.equal((await api.call('run_connection_test',{})).error,'cancelled');
+            assert.equal(writes,fault==='refused'?0:1);
+          }finally{
+            api.close();
+            if(server.listening)server.close();
+          }
+        });
+      }
+    }
+  }finally{
+    for(const [name,value] of Object.entries(saved)){
+      if(value===undefined)delete process.env[name];
+      else process.env[name]=value;
+    }
+  }
+});
 
 test('B03/MCP05 · Sitzungswechsel, direkte Schreibversuche und manipulierte Testdatei',async t=>{
   const first = await simulate();

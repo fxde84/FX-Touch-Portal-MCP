@@ -4,6 +4,8 @@
 
 ## Unveröffentlicht
 
+- Bei Live-Verbindungstests mit r002 unterscheidet `dispatch` jetzt einen verhinderten Ping, einen unklaren Ausgang und einen bestätigten Rundlauf.
+
 - Den Desktop-Rundlauf mit r002 und die getrennten Offline-Prüfungen für Transport und Rückbau dokumentiert.
 
 - `--fachmodule-simulation` für Werkzeugstatus, synthetische Seitenwechsel und Paketprüfungen ergänzt.

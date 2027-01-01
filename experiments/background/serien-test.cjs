@@ -33,6 +33,7 @@ async function boundaries(){
       time=at;
       const result=await get(svc);
       assert.equal(result.sequence,index+1);
+      assert.equal(result.dispatch,'confirmed');
       assert.equal(result.series,1);
     }
     assert.equal((await get(svc)).error,'limit');
@@ -71,7 +72,9 @@ async function boundaries(){
     time+=60000;
     assert.equal((await get(blocked,2)).error,'busy');
     complete(ping);
-    assert.equal((await pending).error,'timeout');
+    const late=await pending;
+    assert.equal(late.error,'timeout');
+    assert.equal(late.dispatch,'unknown');
     assert.equal((await get(blocked,2)).error,'cancelled');
   }finally{blocked.close();}
 
@@ -131,6 +134,7 @@ async function stdio(){
         assert.equal(data.revision,'host-r002');
         assert.equal(data.paired,true);
         assert.equal(data.roundtrip,'passed');
+        assert.equal(data.dispatch,'confirmed');
         assert.equal(data.valid,true);
         assert.equal(data.series,second?2:1);
         assert.equal(data.sequence,second?i-5:i);

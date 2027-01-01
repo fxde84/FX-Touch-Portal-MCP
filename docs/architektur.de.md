@@ -43,6 +43,7 @@ Die Pakete verwenden dieselbe Plugin-ID. Ein Wechsel kann eine bestehende Einric
 
 - `get_status({})` liest die Kopplung. Das frühere Feld `roundtrip` wird abgewiesen.
 - `run_connection_test({})` löst im r002-Betrieb das Ereignis „FX Rundlauf“ aus. Berechtigungen dafür getrennt konfigurieren.
+  In beiden Live-Modi beschreibt `dispatch` diesen Aufruf. Bei `not-sent` endete der Ping vor dem Schreiben auf den Socket oder r002 wies ihn vor der Ereignisauslösung ausdrücklich mit `busy` ab. Bei `unknown` wurde das Schreiben versucht und eine bestätigte Antwort fehlt, etwa bei Verlust, Fristüberschreitung oder fehlgeschlagener Nachprüfung. Einen unklaren Aufruf nicht wiederholen. `confirmed` setzt eine passende fristgerechte Antwort und erfolgreiche Nachprüfungen voraus. Damit ist der Rundlauf bestätigt. Die Anzahl der Ereignisauslösungen erfordert einen eigenen Nachweis.
 - Im Hostmodus ist bei beiden Aufrufen optional `series` zulässig. Die Zählung beginnt bei 1. Beide Werkzeuge teilen sich das Limit von fünf Aufrufen je 60 Sekunden und die Pause von fünf Sekunden nach jeder Antwort.
 - Nach einer Umstellung den MCP-Prozess neu starten. Für eine rein lesende Einbindung nur `get_capabilities` und `get_status` zulassen.
 

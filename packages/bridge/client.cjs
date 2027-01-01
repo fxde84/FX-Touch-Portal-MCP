@@ -44,14 +44,16 @@ function createClient(binding,healthOnly){
     if(binding.fingerprint && binding.fingerprint!==fingerprint)throw Error();
     binding.fingerprint=fingerprint;
   }
-  return async(name,signal)=>{
+  const query=async(name,signal,beforeWrite)=>{
     if(!allowed.includes(name)||readEvents()!==startEvents||!matches()||
        (healthOnly&&!same(session,readSession())))throw Error();
-    const response=await core.query(dir,name,false,signal,session);
+    const response=await core.query(dir,name,false,signal,session,name==='ping'?beforeWrite:undefined);
     if(!same(session,readSession())||readEvents()!==startEvents||
        (healthOnly&&!matches()))throw Error();
     return response;
   };
+  query.tracksWrite=true;
+  return query;
 }
 
 function localClient(binding){return createClient(binding,false);}

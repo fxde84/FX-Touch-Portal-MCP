@@ -43,6 +43,7 @@ Packages share a plugin ID. Switching packages can replace an existing setup. Th
 
 - `get_status({})` reads pairing status. The former `roundtrip` field is rejected.
 - `run_connection_test({})` triggers the “FX Rundlauf” event in r002 mode. Configure separate permissions.
+  In both live modes, `dispatch` describes this call. `not-sent` means the ping stopped before the socket write or r002 explicitly rejected it as busy before triggering the event. `unknown` means the write was attempted without a verified reply, including a lost or late reply or a failed follow-up check. Do not retry an uncertain call. `confirmed` requires a matching reply within the deadline and successful follow-up checks. It confirms the round trip, not the number of event executions.
 - In host mode both calls accept optional `series`, starting at 1. Both tools share the limit of five calls per 60 seconds and a five-second pause after each response.
 - Restart the MCP process after switching. For read-only integration, allow only `get_capabilities` and `get_status`.
 

@@ -29,7 +29,11 @@ function lines(socket,limit,handle){
     if(Buffer.byteLength(buf)>limit)return socket.destroy();
   });
 }
-function send(s,p){s.write(JSON.stringify(p)+'\n')}
+function send(s,p,beforeWrite){
+  const line=JSON.stringify(p)+'\n';
+  beforeWrite?.();
+  s.write(line);
+}
 function bridge(dir,port=12136,timeout=6000,{catalog=base,diagnostics=false,readOnly=false}={}){
   const {profiles,evaluate}=catalog;
   fs.mkdirSync(dir,{recursive:true});
@@ -141,8 +145,8 @@ function bridge(dir,port=12136,timeout=6000,{catalog=base,diagnostics=false,read
   });
   return stop;
 }
-function query(dir,name,confirm=false,signal,expected){
-  return requestLocal(dir,{name,confirm},signal,expected);
+function query(dir,name,confirm=false,signal,expected,beforeWrite){
+  return requestLocal(dir,{name,confirm},signal,expected,beforeWrite);
 }
 function readOrientation(dir,device,signal){
   return requestLocal(dir,{name:orientation.profile,device},signal);
@@ -150,13 +154,20 @@ function readOrientation(dir,device,signal){
 function assignOrientation(dir,phone,tablet,expected){
   return requestLocal(dir,{name:'orientation.assign',phone,tablet},undefined,expected);
 }
-function requestLocal(dir,request,signal,expected){
+function requestLocal(dir,request,signal,expected,beforeWrite){
   return new Promise((resolve,reject)=>{
     signal?.throwIfAborted();
     const {secret,port}=JSON.parse(fs.readFileSync(session(dir)));
     if(expected&&(expected.secret!==secret||expected.port!==port))throw Error('session');
     if(typeof secret!=='string'||!/^[a-f0-9]{48}$/.test(secret)||!Number.isInteger(port)||port<1||port>65535)throw Error('session');
-    const s=net.connect(port,'127.0.0.1',()=>send(s,{secret,...request}));
+    const s=net.connect(port,'127.0.0.1',()=>{
+      if(s.destroyed||signal?.aborted)return;
+      try{
+        send(s,{secret,...request},beforeWrite);
+      }catch(error){
+        s.destroy(error);
+      }
+    });
     const cancel=()=>s.destroy(Error('cancelled'));
     signal?.addEventListener('abort',cancel,{once:true});
     s.once('close',()=>signal?.removeEventListener('abort',cancel));

@@ -5,7 +5,7 @@ const path=require('node:path');
 const assert=require('node:assert/strict');
 const {spawnSync}=require('node:child_process');
 const {simulate}=require('../../simulation/simulation.cjs');
-const {createService,policy}=require('../../modules/connection/service.cjs');
+const {createService,createHostService,policy}=require('../../modules/connection/service.cjs');
 const {connection,series}=require('./mcp-serie.cjs');
 const {setTimeout:wait}=require('node:timers/promises');
 const root=path.resolve(__dirname,'../..');
@@ -40,10 +40,53 @@ async function fixture(fault,fn) {
   }
 }
 
+async function checkDispatch(){
+  const ping={name:'ping',reply:true,values:{}};
+  for(const create of [createService,createHostService]){
+    for(const [fault,dispatch] of [
+      ['health','not-sent'],['connect','not-sent'],['lost','unknown'],
+      ['late','unknown'],['bad','unknown'],['busy','not-sent'],['ok','confirmed']
+    ]){
+      let time=0,writes=0;
+      const query=async(name,signal,beforeWrite)=>{
+        if(name==='health'){
+          assert.equal(beforeWrite,undefined);
+          if(fault==='health')throw Error('offline');
+          return {paired:true};
+        }
+        if(fault==='connect')throw Error('offline');
+        beforeWrite();
+        writes++;
+        if(fault==='lost')throw Error('closed');
+        if(fault==='late')time=policy.lifetimeMs;
+        if(fault==='bad')return {...ping,extra:true};
+        if(fault==='busy')return {error:'busy'};
+        return ping;
+      };
+      query.tracksWrite=true;
+      const api=await create(()=>query,()=>time);
+      try{
+        const result=await api.call('run_connection_test',{});
+        assert.equal(result.dispatch,dispatch,fault);
+        assert.equal(result.valid,fault==='ok');
+        assert.equal(result.roundtrip,fault==='health'?'untested':fault==='ok'?'passed':'failed');
+        if(fault==='late')assert.equal(result.error,'timeout');
+        if(fault!=='ok'){
+          const stopped=await api.call('run_connection_test',{});
+          assert.equal(stopped.error,'cancelled');
+          assert.equal(stopped.dispatch,'not-sent');
+        }
+        assert.equal(writes,['health','connect'].includes(fault)?0:1);
+      }finally{api.close();}
+    }
+  }
+}
+
 async function run(){
   const check=process.argv[2]==='--check';
   assert.ok(process.argv.length===3 && (check || process.argv[2]==='--simulation'));
   const rows=[];
+  await checkDispatch();
   const pass=name=>rows.push(name);
   const args={};
   const get=client=>client.call('run_connection_test',args);
@@ -118,7 +161,10 @@ async function run(){
       assert.equal(health.sequence,1);
       assert.equal(health.paired,true);
       assert.equal(health.roundtrip,'untested');
-      assert.equal((await get(client)).error,'rate-limit');
+      assert.equal('dispatch' in health,false);
+      const limited=await get(client);
+      assert.equal(limited.error,'rate-limit');
+      assert.equal(limited.dispatch,'not-sent');
       assert.equal(sim.calls,0);
       pass('health-no-ping');
     } finally {assert.deepEqual(await client.close(),{closed:true,errors:0});}
@@ -142,7 +188,9 @@ async function run(){
         if(fault==='missing-session')fs.unlinkSync(session);
         await client.init();
         if (fault!=='missing-session'){
-          assert.equal((await get(client)).roundtrip,'passed');
+          const success=await get(client);
+          assert.equal(success.roundtrip,'passed');
+          assert.equal(success.dispatch,'confirmed');
           if(fault==='session')fs.writeFileSync(session,JSON.stringify({secret:'0'.repeat(48),port:1}));
           if(fault==='manifest')fs.appendFileSync(path.join(mod,'entry.tp'),'PRIVATE_MARKER');
           if(fault==='events')fs.appendFileSync(events,'PRIVATE_MARKER');
@@ -151,6 +199,7 @@ async function run(){
         const result=await get(client);
         clean(result);
         assert.equal(result.error,'bridge-offline');
+        assert.equal(result.dispatch,'not-sent');
         assert.equal((await get(client)).error,'cancelled');
         assert.equal(sim.calls,fault==='missing-session'?0:1);
         pass('guard-'+fault);

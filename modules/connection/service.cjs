@@ -41,7 +41,8 @@ async function build(open,now,host) {
     const respond = data => ({source,mode:host?'host-rundlauf':'live-rundlauf',
       revision:host?'host-r002':'mcp-live-r001',...(host?{series}:{}),
       receivedAt:new Date().toISOString(),...data});
-    const fail = (error,status) => respond({...status,valid:false,error});
+    const dispatch = name==='run_connection_test' ? {dispatch:'not-sent'} : {};
+    const fail = (error,status) => respond({...dispatch,...status,valid:false,error});
     if (name!=='get_status' && name!=='run_connection_test') return fail('permission-denied');
     const input = (host?hostSchema:schema).safeParse(args);
     if (!input.success) return fail('invalid-input');
@@ -98,10 +99,17 @@ async function build(open,now,host) {
       status.paired=true;
       if (name==='run_connection_test') {
         status.roundtrip='failed';
-        const ping=await query('ping',signal);
+        // Ältere Adapter kennen die Schreibgrenze nicht. Ab Aufruf bleibt die Wirkung offen.
+        let beforeWrite;
+        if (query.tracksWrite) beforeWrite=()=>{status.dispatch='unknown';};
+        else status.dispatch='unknown';
+        const ping=await query('ping',signal,beforeWrite);
         signal.throwIfAborted();
         if (now()>=expires) return stop('timeout');
+        // r002 antwortet mit busy, bevor es das Ereignis auslöst.
+        if (same(ping,{error:'busy'})) status.dispatch='not-sent';
         if (!same(ping,{name:'ping',reply:true,values:{}})) return stop(failure(ping));
+        status.dispatch='confirmed';
         status.roundtrip='passed';
       }
       return respond({...status,valid:true});

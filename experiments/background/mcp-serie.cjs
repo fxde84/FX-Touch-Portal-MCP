@@ -66,7 +66,7 @@ async function series(env) {
       if (!Number.isFinite(Date.parse(receivedAt)) || !same(rest,{
         source:'r002',mode:'live-rundlauf',revision:'mcp-live-r001',version,
         component:'de.fxde84.fxtest',manifest:2,api:10,sequence:i,paired:true,
-        roundtrip:'passed',target:'untested',tablet:'untested',valid:true
+        dispatch:'confirmed',roundtrip:'passed',target:'untested',tablet:'untested',valid:true
       })) throw Error();
       report.paired++;
       report.roundtrips++;
